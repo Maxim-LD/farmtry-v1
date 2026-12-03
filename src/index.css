@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  /* FarmTry Design System Colors (Figma 0:1) */
+  --color-brand-primary: #1E4D2B;
+  --color-brand-gold: #F9A825;
+  --color-brand-leaf: #63AF32;
+  --color-brand-deep: #0F2A1A;
+  --color-brand-light: #F2F8F3;
+
+  /* Typography (Figma 0:1) */
+  --font-heading: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: #0f172a;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
