@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { api, ApiClientError } from '@/lib/api';
 import { normalizeNigerianPhone } from '@/lib/format';
@@ -54,7 +54,14 @@ const NIGERIA_ZONES = [
 export function GetStartedPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const { showToast } = useToast();
+
+  const navState =
+    (location.state as { from?: { pathname?: string; search?: string }; reason?: string } | null) ??
+    null;
+  const isCheckoutRedirect =
+    navState?.reason === 'checkout' || navState?.from?.pathname === '/checkout';
 
   const [activeTab, setActiveTab] = useState<AccountTab>(() =>
     parseInitialTab(searchParams.get('role')),
@@ -139,6 +146,8 @@ export function GetStartedPage() {
           email: email.trim().toLowerCase(),
           phone: normalizedPhone || undefined,
           role: activeTab,
+          from: navState?.from,
+          reason: navState?.reason,
         },
       });
     } catch (err) {
@@ -201,6 +210,13 @@ export function GetStartedPage() {
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
+          {isCheckoutRedirect && (
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs font-medium leading-4 text-emerald-900">
+              Create an account to complete payment for your saved items. Your guest cart and
+              wishlist will carry over automatically after verification.
+            </div>
+          )}
+
           <div className="rounded-lg border border-[#1e4d2b]/10 bg-[#eaf3eb] p-3 text-xs font-medium leading-4 text-[#1e4d2b]">
             {TAB_CONFIG[activeTab].alertText}
           </div>
@@ -414,7 +430,11 @@ export function GetStartedPage() {
 
         <p className="mt-6 text-center text-xs text-slate-500">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-[#1e4d2b] hover:underline">
+          <Link
+            to="/login"
+            state={navState ?? undefined}
+            className="font-semibold text-[#1e4d2b] hover:underline"
+          >
             Log In
           </Link>
         </p>

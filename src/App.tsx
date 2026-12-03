@@ -50,10 +50,12 @@ export function App() {
         <CartProvider>
           <BrowserRouter>
             <Routes>
-              {/* Phase 3A: Public Marketplace (also serves as Landing Page '/') */}
+              {/* Phase 3A: Public Marketplace & Guest Cart / Wishlist */}
               <Route path="/" element={<MarketplaceHomePage />} />
               <Route path="/marketplace" element={<MarketplaceHomePage />} />
               <Route path="/marketplace/:id" element={<ProductDetailPage />} />
+              <Route path="/cart" element={<CartPage />} />
+              <Route path="/wishlist" element={<WishlistPage />} />
 
               {/* Phase 2: Unified Web Authentication */}
               <Route path="/get-started" element={<GetStartedPage />} />
@@ -63,9 +65,7 @@ export function App() {
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route element={<ProtectedRoute allowedRoles={['BUYER', 'CONSUMER']} />}>
-                <Route path="/cart" element={<CartPage />} />
                 <Route path="/checkout" element={<CheckoutPage />} />
-                <Route path="/wishlist" element={<WishlistPage />} />
                 <Route path="/orders" element={<ConsumerOrdersPage />} />
               </Route>
 

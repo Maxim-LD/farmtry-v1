@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,8 +12,9 @@ import {
   ShoppingCart,
   Trash2,
 } from 'lucide-react';
-import { ApiClientError } from '@/lib/api';
+import { getSoftErrorMessage } from '@/lib/api';
 import { formatNgn } from '@/lib/format';
+import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/components/ui/Toast';
 import { Spinner } from '@/components/ui/Spinner';
@@ -24,9 +25,12 @@ import fallbackProduceImg from '@/assets/marketplace/fallback-produce.png';
 const INSURANCE_THRESHOLD_NGN = 70000;
 
 export function CartPage() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const {
     cart,
     isLoadingCart,
+    isGuest,
     setCartItemQuantity,
     removeFromCart,
     clearCart,
@@ -49,8 +53,7 @@ export function CartPage() {
     try {
       await setCartItemQuantity(listingId, nextQty);
     } catch (err) {
-      const msg = err instanceof ApiClientError ? err.message : 'Unable to update quantity.';
-      showToast(msg, 'error');
+      showToast(getSoftErrorMessage(err, 'Unable to update quantity.'), 'error');
     } finally {
       setBusyListingId(null);
     }
@@ -62,8 +65,7 @@ export function CartPage() {
       await removeFromCart(listingId);
       showToast('Item removed from cart.', 'info');
     } catch (err) {
-      const msg = err instanceof ApiClientError ? err.message : 'Unable to remove item.';
-      showToast(msg, 'error');
+      showToast(getSoftErrorMessage(err, 'Unable to remove item.'), 'error');
     } finally {
       setBusyListingId(null);
     }
@@ -72,12 +74,25 @@ export function CartPage() {
   const handleSaveForLater = async (listingId: string) => {
     setBusyListingId(listingId);
     try {
-      await toggleWishlist(listingId);
+      const cartItem = cart.items.find((i) => i.listingId === listingId);
+      await toggleWishlist(
+        listingId,
+        cartItem
+          ? {
+              id: cartItem.listingId,
+              title: cartItem.title,
+              category: cartItem.category,
+              unit: cartItem.unit,
+              pricePerUnit: cartItem.pricePerUnit,
+              quantityAvailable: cartItem.quantityAvailable,
+              photoUrl: cartItem.photoUrl,
+            }
+          : undefined,
+      );
       await removeFromCart(listingId);
       showToast('Saved to wishlist and removed from cart.', 'success');
     } catch (err) {
-      const msg = err instanceof ApiClientError ? err.message : 'Unable to save item.';
-      showToast(msg, 'error');
+      showToast(getSoftErrorMessage(err, 'Unable to save item.'), 'error');
     } finally {
       setBusyListingId(null);
     }
@@ -89,11 +104,21 @@ export function CartPage() {
       await clearCart();
       showToast('Cart cleared.', 'info');
     } catch (err) {
-      const msg = err instanceof ApiClientError ? err.message : 'Unable to clear cart.';
-      showToast(msg, 'error');
+      showToast(getSoftErrorMessage(err, 'Unable to clear cart.'), 'error');
     } finally {
       setIsClearing(false);
     }
+  };
+
+  const handleProceedToCheckout = () => {
+    if (!user) {
+      showToast('Sign in or create an account to complete payment for your items.', 'info');
+      navigate('/login', {
+        state: { from: { pathname: '/checkout' }, reason: 'checkout' },
+      });
+      return;
+    }
+    navigate('/checkout');
   };
 
   return (
@@ -386,13 +411,45 @@ export function CartPage() {
                 </div>
 
                 {cart.items.length > 0 ? (
-                  <Link
-                    to="/checkout"
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#023616] px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1e4d2b]"
-                  >
-                    <span>Proceed to Checkout</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  isGuest ? (
+                    <div className="space-y-2.5">
+                      <button
+                        type="button"
+                        onClick={handleProceedToCheckout}
+                        className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#023616] px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1e4d2b] cursor-pointer"
+                      >
+                        <span>Sign In to Pay &amp; Checkout</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                      <p className="text-center text-[11px] text-slate-600">
+                        Your saved items carry over automatically after{' '}
+                        <Link
+                          to="/get-started"
+                          state={{ from: { pathname: '/checkout' }, reason: 'checkout' }}
+                          className="font-semibold text-[#1e4d2b] underline"
+                        >
+                          sign up
+                        </Link>{' '}
+                        or{' '}
+                        <Link
+                          to="/login"
+                          state={{ from: { pathname: '/checkout' }, reason: 'checkout' }}
+                          className="font-semibold text-[#1e4d2b] underline"
+                        >
+                          sign in
+                        </Link>
+                        .
+                      </p>
+                    </div>
+                  ) : (
+                    <Link
+                      to="/checkout"
+                      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#023616] px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1e4d2b]"
+                    >
+                      <span>Proceed to Checkout</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  )
                 ) : (
                   <button
                     type="button"

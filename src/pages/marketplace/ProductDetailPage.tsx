@@ -64,10 +64,12 @@ export function ProductDetailPage() {
     void loadListing();
   }, [loadListing]);
 
-  const ensureCanShop = (action: string) => {
+  const ensureCanCheckout = () => {
     if (!user) {
-      showToast(`Please sign in to ${action}.`, 'info');
-      navigate('/login');
+      showToast('Sign in or create an account to complete payment for your items.', 'info');
+      navigate('/login', {
+        state: { from: { pathname: '/checkout' }, reason: 'checkout' },
+      });
       return false;
     }
     if (user.role !== 'BUYER' && user.role !== 'CONSUMER') {
@@ -77,13 +79,14 @@ export function ProductDetailPage() {
     return true;
   };
 
-  const handleAddToCart = async (goToCart: boolean) => {
-    if (!listing || !ensureCanShop('add items to your cart')) return;
+  const handleAddToCart = async (goToCheckout: boolean) => {
+    if (!listing) return;
     setIsUpdatingCart(true);
     try {
-      await addToCart(listing.id, quantity);
-      if (goToCart) {
-        navigate('/cart');
+      await addToCart(listing.id, quantity, listing);
+      if (goToCheckout) {
+        if (!ensureCanCheckout()) return;
+        navigate('/checkout');
       } else {
         showToast(`${quantity} × ${listing.title} added to cart.`, 'success');
       }
@@ -96,9 +99,9 @@ export function ProductDetailPage() {
   };
 
   const handleToggleWishlist = async () => {
-    if (!listing || !ensureCanShop('save items to your wishlist')) return;
+    if (!listing) return;
     try {
-      const result = await toggleWishlist(listing.id);
+      const result = await toggleWishlist(listing.id, listing);
       showToast(result.message, 'success');
     } catch (err) {
       const msg = err instanceof ApiClientError ? err.message : 'Unable to update wishlist.';

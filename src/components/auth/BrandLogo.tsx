@@ -1,4 +1,4 @@
-import farmtryLogo from '@/assets/auth/farmtry-logo.png';
+import farmtryIcon from '@/assets/auth/farmtry-icon.png';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -13,12 +13,10 @@ const sizeMap = {
 
 export function BrandLogo({ size = 'md', className = '' }: BrandLogoProps) {
   return (
-    <span className={`relative inline-block shrink-0 overflow-hidden ${sizeMap[size]} ${className}`}>
-      <img
-        src={farmtryLogo}
-        alt="FarmTry logo"
-        className="pointer-events-none absolute left-[-122.13%] top-[-31.45%] h-[186.18%] w-[309.05%] max-w-none"
-      />
-    </span>
+    <img
+      src={farmtryIcon}
+      alt="FarmTry logo"
+      className={`inline-block shrink-0 object-contain ${sizeMap[size]} ${className}`}
+    />
   );
 }

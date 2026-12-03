@@ -10,7 +10,7 @@ import {
   ThermometerSnowflake,
   Trash2,
 } from 'lucide-react';
-import { api, ApiClientError } from '@/lib/api';
+import { getSoftErrorMessage } from '@/lib/api';
 import { formatNgn } from '@/lib/format';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/components/ui/Toast';
@@ -19,7 +19,7 @@ import { MarketplaceFooter } from '@/components/marketplace/MarketplaceFooter';
 import fallbackProduceImg from '@/assets/marketplace/fallback-produce.png';
 
 export function WishlistPage() {
-  const { wishlistItems, toggleWishlist, refreshWishlist, addToCart } = useCart();
+  const { wishlistItems, toggleWishlist, clearWishlist, addToCart } = useCart();
   const { showToast } = useToast();
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -46,8 +46,7 @@ export function WishlistPage() {
       const res = await toggleWishlist(listingId);
       showToast(res.message, 'info');
     } catch (err) {
-      const msg = err instanceof ApiClientError ? err.message : 'Unable to remove item.';
-      showToast(msg, 'error');
+      showToast(getSoftErrorMessage(err, 'Unable to remove item.'), 'error');
     } finally {
       setBusyId(null);
     }
@@ -56,11 +55,11 @@ export function WishlistPage() {
   const handleMoveToCart = async (listingId: string, title: string) => {
     setBusyId(listingId);
     try {
-      await addToCart(listingId, 1);
+      const item = wishlistItems.find((w) => w.id === listingId);
+      await addToCart(listingId, 1, item);
       showToast(`${title} added to cart.`, 'success');
     } catch (err) {
-      const msg = err instanceof ApiClientError ? err.message : 'Unable to move item to cart.';
-      showToast(msg, 'error');
+      showToast(getSoftErrorMessage(err, 'Unable to move item to cart.'), 'error');
     } finally {
       setBusyId(null);
     }
@@ -70,17 +69,11 @@ export function WishlistPage() {
     if (wishlistItems.length === 0) return;
     setIsBulkLoading(true);
     try {
-      await Promise.all(
-        wishlistItems.map((item) =>
-          api.post('/buyer/wishlist/toggle', { listingId: item.id }),
-        ),
-      );
-      await refreshWishlist();
+      await clearWishlist();
       setSelectedCategory('all');
       showToast('Wishlist cleared.', 'info');
     } catch (err) {
-      const msg = err instanceof ApiClientError ? err.message : 'Unable to clear wishlist.';
-      showToast(msg, 'error');
+      showToast(getSoftErrorMessage(err, 'Unable to clear wishlist.'), 'error');
     } finally {
       setIsBulkLoading(false);
     }
@@ -97,12 +90,11 @@ export function WishlistPage() {
     setIsBulkLoading(true);
     try {
       for (const item of inStock) {
-        await addToCart(item.id, 1);
+        await addToCart(item.id, 1, item);
       }
       showToast(`Added ${inStock.length} in-stock item(s) to cart.`, 'success');
     } catch (err) {
-      const msg = err instanceof ApiClientError ? err.message : 'Unable to move all items.';
-      showToast(msg, 'error');
+      showToast(getSoftErrorMessage(err, 'Unable to move all items.'), 'error');
     } finally {
       setIsBulkLoading(false);
     }

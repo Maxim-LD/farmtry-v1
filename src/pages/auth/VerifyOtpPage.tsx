@@ -4,6 +4,7 @@ import { ArrowLeft, Info, MessageSquare, Smartphone, Timer } from 'lucide-react'
 import { api, ApiClientError } from '@/lib/api';
 import { normalizeNigerianPhone } from '@/lib/format';
 import { useAuth } from '@/context/AuthContext';
+import { useCart } from '@/context/CartContext';
 import { useToast } from '@/components/ui/Toast';
 import { OtpInput } from '@/components/auth/OtpInput';
 import verifyMailBadge from '@/assets/auth/verify-mail-badge.svg';
@@ -13,6 +14,8 @@ interface VerifyLocationState {
   email?: string;
   phone?: string;
   role?: 'consumer' | 'buyer' | 'aggregator';
+  from?: { pathname?: string; search?: string };
+  reason?: string;
 }
 
 const ROLE_PILL_LABEL: Record<string, string> = {
@@ -25,6 +28,7 @@ export function VerifyOtpPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const { setUser } = useAuth();
+  const { syncGuestData } = useCart();
   const { showToast } = useToast();
   const state = (location.state as VerifyLocationState | null) ?? {};
 
@@ -83,13 +87,24 @@ export function VerifyOtpPage() {
       });
       const verifiedUser =
         (res.data && 'user' in res.data ? res.data.user : res.data) as SessionUser | undefined;
+      let synced = { cartSynced: 0, wishlistSynced: 0 };
       if (verifiedUser?.id) {
         setUser(verifiedUser);
+        synced = await syncGuestData(verifiedUser);
       }
-      showToast('Account verified successfully!', 'success');
+      if (synced.cartSynced > 0 || synced.wishlistSynced > 0) {
+        showToast('Account verified and saved items carried over!', 'success');
+      } else {
+        showToast('Account verified successfully!', 'success');
+      }
       navigate('/account-verified', {
         replace: true,
-        state: { user: verifiedUser, role: state.role },
+        state: {
+          user: verifiedUser,
+          role: state.role,
+          from: state.from,
+          reason: state.reason,
+        },
       });
     } catch (err) {
       if (err instanceof ApiClientError) {

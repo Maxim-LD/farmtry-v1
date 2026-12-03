@@ -2,17 +2,29 @@ import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Clock, Eye, EyeOff } from 'lucide-react';
 import { getDefaultRouteForRole, useAuth } from '@/context/AuthContext';
+import { useCart } from '@/context/CartContext';
 import { ApiClientError } from '@/lib/api';
 import { useToast } from '@/components/ui/Toast';
 import { Modal } from '@/components/ui/Modal';
+import { BrandLogo } from '@/components/auth/BrandLogo';
 import googleGIcon from '@/assets/auth/google-g.svg';
 
 export function LoginPage() {
   const { login } = useAuth();
+  const { syncGuestData } = useCart();
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const { showToast } = useToast();
+
+  const navState =
+    (location.state as { from?: { pathname?: string; search?: string }; reason?: string } | null) ??
+    null;
+  const fromPath = navState?.from?.pathname
+    ? `${navState.from.pathname}${navState.from.search ?? ''}`
+    : undefined;
+  const isCheckoutRedirect =
+    navState?.reason === 'checkout' || navState?.from?.pathname === '/checkout';
 
   const [emailOrPhone, setEmailOrPhone] = useState('');
   const [password, setPassword] = useState('');
@@ -50,8 +62,19 @@ export function LoginPage() {
     setIsSubmitting(true);
     try {
       const user = await login({ emailOrPhone: emailOrPhone.trim(), password });
-      showToast('Welcome back to FarmTry!', 'success');
-      const fromPath = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname;
+      const synced = await syncGuestData(user);
+      if (synced.cartSynced > 0 || synced.wishlistSynced > 0) {
+        const parts: string[] = [];
+        if (synced.cartSynced > 0) {
+          parts.push(`${synced.cartSynced} cart item${synced.cartSynced === 1 ? '' : 's'}`);
+        }
+        if (synced.wishlistSynced > 0) {
+          parts.push(`${synced.wishlistSynced} saved item${synced.wishlistSynced === 1 ? '' : 's'}`);
+        }
+        showToast(`Welcome back! Carried over ${parts.join(' and ')} to your account.`, 'success');
+      } else {
+        showToast('Welcome back to FarmTry!', 'success');
+      }
       navigate(fromPath || getDefaultRouteForRole(user.role), { replace: true });
     } catch (err) {
       if (err instanceof ApiClientError) {
@@ -71,13 +94,19 @@ export function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-[#0f2a1a] px-4 py-10">
       <div className="flex w-full max-w-[600px] flex-col justify-between rounded-2xl bg-white p-7 shadow-xl sm:p-14">
         <div>
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-xs font-bold text-gray-500 transition-colors hover:text-gray-800"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Back to Home</span>
-          </Link>
+          <div className="flex items-center justify-between gap-4">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 text-xs font-bold text-gray-500 transition-colors hover:text-gray-800"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>Back to Home</span>
+            </Link>
+            <Link to="/" className="inline-flex items-center gap-2">
+              <BrandLogo size="sm" />
+              <span className="font-sans text-sm font-bold text-[#1e4d2b]">FarmTry</span>
+            </Link>
+          </div>
 
           <div className="mx-auto mt-10 max-w-[448px]">
             <h1 className="font-sans text-[28px] font-bold leading-8 tracking-[-0.7px] text-gray-900">
@@ -86,6 +115,13 @@ export function LoginPage() {
             <p className="mt-2 text-sm text-gray-500">
               Enter your details to access your account.
             </p>
+
+            {isCheckoutRedirect && (
+              <div className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-900">
+                Sign in or create an account to complete payment for your saved items. Your cart and
+                wishlist will be carried over automatically.
+              </div>
+            )}
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
               {errorMessage && (
@@ -100,6 +136,8 @@ export function LoginPage() {
                       state={{
                         email: emailOrPhone.includes('@') ? emailOrPhone.trim() : undefined,
                         phone: !emailOrPhone.includes('@') ? emailOrPhone.trim() : undefined,
+                        from: navState?.from,
+                        reason: navState?.reason,
                       }}
                       className="mt-1 inline-block font-semibold text-[#163e26] underline"
                     >
@@ -193,7 +231,11 @@ export function LoginPage() {
 
         <p className="mt-10 text-center text-xs text-gray-500">
           Don&apos;t have an account?{' '}
-          <Link to="/get-started" className="font-bold text-[#163e26] hover:underline">
+          <Link
+            to="/get-started"
+            state={navState ?? undefined}
+            className="font-bold text-[#163e26] hover:underline"
+          >
             Create an Account
           </Link>
         </p>

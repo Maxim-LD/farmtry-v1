@@ -231,10 +231,12 @@ export function MarketplaceHomePage() {
     document.getElementById('listings')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const ensureCanShop = (actionLabel: string): boolean => {
+  const ensureCanCheckout = (actionLabel: string): boolean => {
     if (!user) {
-      showToast(`Please sign in to ${actionLabel}.`, 'info');
-      navigate('/login');
+      showToast(`Please sign in or create an account to ${actionLabel}.`, 'info');
+      navigate('/login', {
+        state: { from: { pathname: '/checkout' }, reason: 'checkout' },
+      });
       return false;
     }
     if (user.role !== 'BUYER' && user.role !== 'CONSUMER') {
@@ -244,13 +246,13 @@ export function MarketplaceHomePage() {
     return true;
   };
 
-  const handleAddToCart = async (listing: Listing, goToCart = false) => {
-    if (!ensureCanShop('add items to your cart')) return;
+  const handleAddToCart = async (listing: Listing, goToCheckout = false) => {
     setBusyListingId(listing.id);
     try {
-      await addToCart(listing.id, Math.max(1, listing.minOrderQuantity || 1));
-      if (goToCart) {
-        navigate('/cart');
+      await addToCart(listing.id, Math.max(1, listing.minOrderQuantity || 1), listing);
+      if (goToCheckout) {
+        if (!ensureCanCheckout('complete payment for your order')) return;
+        navigate('/checkout');
       } else {
         showToast(`${listing.title} added to cart.`, 'success');
       }
@@ -261,10 +263,9 @@ export function MarketplaceHomePage() {
     }
   };
 
-  const handleToggleWishlist = async (listingId: string) => {
-    if (!ensureCanShop('save items to your wishlist')) return;
+  const handleToggleWishlist = async (listing: Listing) => {
     try {
-      const result = await toggleWishlist(listingId);
+      const result = await toggleWishlist(listing.id, listing);
       showToast(result.message, 'success');
     } catch (err) {
       showToast(getSoftErrorMessage(err, 'Unable to update wishlist right now.'), 'error');
@@ -618,7 +619,7 @@ export function MarketplaceHomePage() {
                           {/* Wishlist Heart */}
                           <button
                             type="button"
-                            onClick={() => void handleToggleWishlist(listing.id)}
+                            onClick={() => void handleToggleWishlist(listing)}
                             aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
                             className={`absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 shadow-sm transition-colors cursor-pointer ${
                               isSaved ? 'text-red-500' : 'text-slate-500 hover:text-red-500'

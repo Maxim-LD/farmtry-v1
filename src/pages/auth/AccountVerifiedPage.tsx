@@ -11,6 +11,8 @@ import type { SessionUser } from '@/types/api';
 interface VerifiedLocationState {
   user?: SessionUser;
   role?: 'consumer' | 'buyer' | 'aggregator';
+  from?: { pathname?: string; search?: string };
+  reason?: string;
 }
 
 export function AccountVerifiedPage() {
@@ -28,9 +30,16 @@ export function AccountVerifiedPage() {
         ? 'Welcome to Farmtry. Your Corporate Buyer account is verified and ready for bulk procurement and matching.'
         : 'Welcome to Farmtry. Your personal buyer account is now active and authenticated for sourcing fresh harvest lots directly from verified farmers nationwide.';
 
-  const ctaPath = sessionUser ? getDefaultRouteForRole(sessionUser.role) : '/login';
+  const redirectPath = state.from?.pathname
+    ? `${state.from.pathname}${state.from.search ?? ''}`
+    : undefined;
+  const ctaPath = sessionUser
+    ? redirectPath || getDefaultRouteForRole(sessionUser.role)
+    : '/login';
   const ctaLabel = sessionUser
-    ? 'Start Sourcing Fresh Produce'
+    ? state.from?.pathname === '/checkout'
+      ? 'Continue to Checkout & Payment'
+      : 'Start Sourcing Fresh Produce'
     : 'Continue to Sign In';
 
   return (
@@ -83,6 +92,7 @@ export function AccountVerifiedPage() {
 
           <Link
             to={ctaPath}
+            state={!sessionUser && state.from ? { from: state.from, reason: state.reason } : undefined}
             className="mt-8 flex h-12 w-full max-w-[576px] items-center justify-center gap-2 rounded-lg bg-[#1e4d2b] px-6 text-sm font-bold tracking-[0.14px] text-white shadow-xs transition-colors hover:bg-[#163e26]"
           >
             <span>{ctaLabel}</span>
