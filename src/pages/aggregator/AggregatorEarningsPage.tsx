@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Calendar, CheckCircle2, Clock, Landmark, RefreshCw, TrendingUp, Wallet } from 'lucide-react';
+import { AggregatorKycLock, useAggregatorKyc } from '@/components/aggregator/AggregatorKycLock';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -9,6 +10,7 @@ import { formatDateTime, formatNgn, formatWeightKg } from '@/lib/format';
 import type { AggregatorEarningsData } from '@/types/api';
 
 export function AggregatorEarningsPage() {
+  const { kycStatus, isKycApproved, isCheckingKyc } = useAggregatorKyc();
   const [earnings, setEarnings] = useState<AggregatorEarningsData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -29,6 +31,10 @@ export function AggregatorEarningsPage() {
   useEffect(() => {
     void fetchEarnings();
   }, [fetchEarnings]);
+
+  if (!isCheckingKyc && !isKycApproved) {
+    return <AggregatorKycLock kycStatus={kycStatus} actionLabel="commission earnings" />;
+  }
 
   if (isLoading) {
     return (

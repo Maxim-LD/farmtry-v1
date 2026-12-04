@@ -9,6 +9,7 @@ import {
   QrCode,
   TrendingUp,
 } from 'lucide-react';
+import { AggregatorKycLock, useAggregatorKyc } from '@/components/aggregator/AggregatorKycLock';
 import { QrTicketModal } from '@/components/aggregator/QrTicketModal';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -47,6 +48,7 @@ function getMatchStatusBadge(status: string): {
 export function AggregatorMatchesPage() {
   const { user } = useAuth();
   const { showToast } = useToast();
+  const { kycStatus, isKycApproved, isCheckingKyc } = useAggregatorKyc();
 
   const [tab, setTab] = useState<'active' | 'history'>('active');
   const [matches, setMatches] = useState<AggregatorMatchItem[]>([]);
@@ -154,6 +156,10 @@ export function AggregatorMatchesPage() {
       setIsReporting(false);
     }
   };
+
+  if (!isCheckingKyc && !isKycApproved) {
+    return <AggregatorKycLock kycStatus={kycStatus} actionLabel="buyer matches and pickups" />;
+  }
 
   return (
     <div className="space-y-5">

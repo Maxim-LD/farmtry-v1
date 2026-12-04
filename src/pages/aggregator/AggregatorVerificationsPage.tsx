@@ -11,6 +11,7 @@ import {
   QrCode,
   Recycle,
 } from 'lucide-react';
+import { AggregatorKycLock, useAggregatorKyc } from '@/components/aggregator/AggregatorKycLock';
 import { QrTicketModal } from '@/components/aggregator/QrTicketModal';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -32,6 +33,7 @@ export function AggregatorVerificationsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { user } = useAuth();
   const { showToast } = useToast();
+  const { kycStatus, isKycApproved, isCheckingKyc } = useAggregatorKyc();
 
   const initialView = searchParams.get('view') === 'verified' ? 'verified' : 'all';
   const [viewMode, setViewMode] = useState<'all' | 'verified'>(initialView);
@@ -155,6 +157,10 @@ export function AggregatorVerificationsPage() {
       setIsFilingDispute(false);
     }
   };
+
+  if (!isCheckingKyc && !isKycApproved) {
+    return <AggregatorKycLock kycStatus={kycStatus} actionLabel="intake verifications and QR tickets" />;
+  }
 
   return (
     <div className="space-y-5">

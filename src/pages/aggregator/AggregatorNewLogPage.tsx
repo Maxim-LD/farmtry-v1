@@ -10,6 +10,7 @@ import {
   QrCode,
   Upload,
 } from 'lucide-react';
+import { AggregatorKycLock, useAggregatorKyc } from '@/components/aggregator/AggregatorKycLock';
 import { QrTicketModal } from '@/components/aggregator/QrTicketModal';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -77,6 +78,7 @@ export function AggregatorNewLogPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { showToast } = useToast();
+  const { kycStatus, isKycApproved, isCheckingKyc } = useAggregatorKyc();
 
   const storedFarmers = useMemo(() => getStoredFarmers(user?.id), [user?.id]);
 
@@ -257,6 +259,10 @@ export function AggregatorNewLogPage() {
     setLocalPreview(null);
     setHarvestedAt(getTodayIsoLocal());
   };
+
+  if (!isCheckingKyc && !isKycApproved) {
+    return <AggregatorKycLock kycStatus={kycStatus} actionLabel="harvest or waste logging" />;
+  }
 
   return (
     <div className="mx-auto max-w-xl space-y-5">

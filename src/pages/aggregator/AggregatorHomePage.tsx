@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   Clock,
   Handshake,
+  Lock,
   PlusCircle,
   QrCode,
   RefreshCw,
@@ -290,56 +291,96 @@ export function AggregatorHomePage() {
 
       {/* Aggregator Actions (2x2 Grid matching Home.png) */}
       <section className="space-y-3">
-        <h2 className="font-heading text-base font-bold text-slate-900">Aggregator Actions</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Link to="/aggregator/farmers?add=1">
-            <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-[#1E4D2B]/40 hover:bg-[#F2F8F3]">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1E4D2B] text-white">
-                <UserPlus className="h-4 w-4" />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-slate-900">Register Farmer</p>
-                <p className="text-[11px] text-slate-500">Onboard grower</p>
-              </div>
-            </Card>
-          </Link>
-
-          <Link to="/aggregator/verifications/new">
-            <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-[#1E4D2B]/40 hover:bg-[#F2F8F3]">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-amber-800">
-                <PlusCircle className="h-4 w-4" />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-slate-900">Log Harvest / Waste</p>
-                <p className="text-[11px] text-slate-500">4-step verification</p>
-              </div>
-            </Card>
-          </Link>
-
-          <Link to="/aggregator/matches">
-            <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-[#1E4D2B]/40 hover:bg-[#F2F8F3]">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-[#1E4D2B]">
-                <Truck className="h-4 w-4" />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-slate-900">Buyer Pickups</p>
-                <p className="text-[11px] text-slate-500">{activeMatches.length} active matches</p>
-              </div>
-            </Card>
-          </Link>
-
-          <Link to="/aggregator/verifications?view=verified">
-            <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-[#1E4D2B]/40 hover:bg-[#F2F8F3]">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F8F3] text-[#1E4D2B]">
-                <QrCode className="h-4 w-4" />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-slate-900">QR Tickets</p>
-                <p className="text-[11px] text-slate-500">Share at handover</p>
-              </div>
-            </Card>
-          </Link>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-heading text-base font-bold text-slate-900">Aggregator Actions</h2>
+          {!isKycApproved && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
+              <Lock className="h-3 w-3" />
+              Locked until KYC approval
+            </span>
+          )}
         </div>
+
+        {isKycApproved ? (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Link to="/aggregator/farmers?add=1">
+              <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-[#1E4D2B]/40 hover:bg-[#F2F8F3]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1E4D2B] text-white">
+                  <UserPlus className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-slate-900">Register Farmer</p>
+                  <p className="text-[11px] text-slate-500">Onboard grower</p>
+                </div>
+              </Card>
+            </Link>
+
+            <Link to="/aggregator/verifications/new">
+              <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-[#1E4D2B]/40 hover:bg-[#F2F8F3]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-amber-800">
+                  <PlusCircle className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-slate-900">Log Harvest / Waste</p>
+                  <p className="text-[11px] text-slate-500">4-step verification</p>
+                </div>
+              </Card>
+            </Link>
+
+            <Link to="/aggregator/matches">
+              <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-[#1E4D2B]/40 hover:bg-[#F2F8F3]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-[#1E4D2B]">
+                  <Truck className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-slate-900">Buyer Pickups</p>
+                  <p className="text-[11px] text-slate-500">{activeMatches.length} active matches</p>
+                </div>
+              </Card>
+            </Link>
+
+            <Link to="/aggregator/verifications?view=verified">
+              <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-[#1E4D2B]/40 hover:bg-[#F2F8F3]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F8F3] text-[#1E4D2B]">
+                  <QrCode className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-slate-900">QR Tickets</p>
+                  <p className="text-[11px] text-slate-500">Share at handover</p>
+                </div>
+              </Card>
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              { title: 'Register Farmer', sub: 'Requires KYC approval', icon: UserPlus },
+              { title: 'Log Harvest / Waste', sub: 'Requires KYC approval', icon: PlusCircle },
+              { title: 'Buyer Pickups', sub: 'Requires KYC approval', icon: Truck },
+              { title: 'QR Tickets', sub: 'Requires KYC approval', icon: QrCode },
+            ].map((action) => {
+              const Icon = action.icon;
+              return (
+                <div
+                  key={action.title}
+                  aria-disabled="true"
+                  className="cursor-not-allowed select-none opacity-60"
+                >
+                  <Card className="flex h-full flex-col items-center justify-center gap-2 border-dashed border-slate-200 bg-slate-50 p-4 text-center">
+                    <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-slate-500">
+                      <Icon className="h-4 w-4" />
+                      <Lock className="absolute -right-1 -bottom-1 h-3.5 w-3.5 rounded-full bg-white p-0.5 text-amber-700" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-slate-700">{action.title}</p>
+                      <p className="text-[11px] text-slate-500">{action.sub}</p>
+                    </div>
+                  </Card>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       {/* Active Fulfillment & Buyer Matches */}

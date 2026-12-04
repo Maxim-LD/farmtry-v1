@@ -13,6 +13,7 @@ import {
   Search,
   Sprout,
 } from 'lucide-react';
+import { AggregatorKycLock, useAggregatorKyc } from '@/components/aggregator/AggregatorKycLock';
 import { Badge, PublicIdBadge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -64,6 +65,7 @@ export function AggregatorFarmersPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { showToast } = useToast();
+  const { kycStatus, isKycApproved, isCheckingKyc } = useAggregatorKyc();
 
   const [mode, setMode] = useState<'list' | 'wizard'>(() =>
     searchParams.get('add') === '1' ? 'wizard' : 'list',
@@ -362,6 +364,10 @@ export function AggregatorFarmersPage() {
       setIsSubmitting(false);
     }
   };
+
+  if (!isCheckingKyc && !isKycApproved) {
+    return <AggregatorKycLock kycStatus={kycStatus} actionLabel="farmer onboarding and management" />;
+  }
 
   if (mode === 'wizard') {
     return (

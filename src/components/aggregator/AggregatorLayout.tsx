@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Banknote,
   ClipboardCheck,
   Handshake,
   Home,
+  Lock,
   LogOut,
   Menu,
   PlusCircle,
@@ -15,7 +16,9 @@ import {
 import { BrandLogo } from '@/components/auth/BrandLogo';
 import { PublicIdBadge } from '@/components/ui/Badge';
 import { useAuth } from '@/context/AuthContext';
+import { api } from '@/lib/api';
 import { getDisplayName } from '@/lib/format';
+import type { AggregatorStatusData } from '@/types/api';
 
 const DESKTOP_NAV = [
   { to: '/aggregator', label: 'Home', icon: Home, end: true },
@@ -40,6 +43,8 @@ export function AggregatorLayout() {
   const navigate = useNavigate();
 
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [kycStatus, setKycStatus] = useState<string>('pending');
+  const [isCheckingKyc, setIsCheckingKyc] = useState<boolean>(true);
   const [desktopOpen, setDesktopOpen] = useState<boolean>(() => {
     try {
       return localStorage.getItem('farmtry_agg_sidebar') !== 'closed';
@@ -47,6 +52,25 @@ export function AggregatorLayout() {
       return true;
     }
   });
+
+  const refreshKycStatus = useCallback(async () => {
+    try {
+      const res = await api.get<AggregatorStatusData>('/aggregator/status');
+      setKycStatus((res.data.kycStatus || 'pending').toLowerCase());
+    } catch {
+      // Keep current status on transient error
+    } finally {
+      setIsCheckingKyc(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshKycStatus();
+  }, [refreshKycStatus]);
+
+  const isKycApproved = kycStatus.toLowerCase() === 'approved';
+  const isRouteLocked = (to: string) =>
+    !isCheckingKyc && !isKycApproved && to !== '/aggregator' && to !== '/aggregator/profile';
 
   const toggleDesktopSidebar = () => {
     setDesktopOpen((prev) => {
@@ -98,6 +122,21 @@ export function AggregatorLayout() {
         <nav className="space-y-1" aria-label="Aggregator Navigation">
           {DESKTOP_NAV.map((item) => {
             const Icon = item.icon;
+            if (isRouteLocked(item.to)) {
+              return (
+                <div
+                  key={item.to}
+                  title="Complete KYC verification to unlock"
+                  className="flex cursor-not-allowed items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-400 opacity-65"
+                >
+                  <span className="flex items-center gap-3">
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </span>
+                  <Lock className="h-3.5 w-3.5 shrink-0" />
+                </div>
+              );
+            }
             return (
               <NavLink
                 key={item.to}
@@ -192,7 +231,7 @@ export function AggregatorLayout() {
         </header>
 
         <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-4 pb-28 sm:px-6 lg:py-8 lg:pb-12">
-          <Outlet />
+          <Outlet context={{ kycStatus, isKycApproved, isCheckingKyc, refreshKycStatus }} />
         </main>
       </div>
 
@@ -204,6 +243,20 @@ export function AggregatorLayout() {
         <div className="mx-auto flex max-w-md items-center justify-around gap-1">
           {MOBILE_BOTTOM_NAV.map((item) => {
             const Icon = item.icon;
+            if (isRouteLocked(item.to)) {
+              return (
+                <button
+                  key={item.to}
+                  type="button"
+                  disabled
+                  title="Complete KYC verification to unlock"
+                  className="flex cursor-not-allowed flex-col items-center justify-center rounded-full px-3 py-1.5 text-[10px] font-semibold text-slate-400 opacity-60"
+                >
+                  <Lock className="h-4 w-4" />
+                  <span className="mt-0.5 leading-none">{item.label}</span>
+                </button>
+              );
+            }
             return (
               <NavLink
                 key={item.to}
