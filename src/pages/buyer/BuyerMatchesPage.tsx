@@ -96,7 +96,7 @@ export function BuyerMatchesPage() {
         scheduledPickupAt: pickupDateInput ? new Date(pickupDateInput).toISOString() : undefined,
         quantityKg: Math.round(requestedKg),
       });
-      showToast('Match accepted and order created! Complete escrow payment below.', 'success');
+      showToast('Match accepted and order created! Complete payment below.', 'success');
       setPickupDateInput('');
       if (res.data?.order) {
         setPaymentOrder(res.data.order);
@@ -430,7 +430,7 @@ export function BuyerMatchesPage() {
                 <div>
                   <p className="font-bold text-[#0f2a1a]">Order Generated for This Match</p>
                   <p className="text-slate-600">
-                    Complete escrow payment or track delivery in Purchase History.
+                    Complete order payment or track delivery in Purchase History.
                   </p>
                 </div>
                 <button

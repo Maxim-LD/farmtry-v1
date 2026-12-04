@@ -286,12 +286,12 @@ export function MarketplaceHomePage() {
 
       {/* Pipeline Navigation Strip */}
       <div className="border-b border-slate-200/70 bg-white/80 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 py-2.5 sm:flex-wrap sm:px-6 sm:py-3 lg:px-8">
+          <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
             <button
               type="button"
               onClick={() => updateFilters({ pipeline: '', page: 1 })}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 sm:py-2 cursor-pointer ${
                 !pipeline
                   ? 'bg-[#1e4d2b] text-white'
                   : 'bg-[#f3f4ef] text-[#414941] hover:bg-slate-200/80'
@@ -303,7 +303,7 @@ export function MarketplaceHomePage() {
             <button
               type="button"
               onClick={() => updateFilters({ pipeline: 'fresh-produce', page: 1 })}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 sm:py-2 cursor-pointer ${
                 pipeline === 'fresh-produce'
                   ? 'bg-[#1e4d2b] text-white'
                   : 'bg-[#f3f4ef] text-[#414941] hover:bg-slate-200/80'
@@ -314,7 +314,7 @@ export function MarketplaceHomePage() {
             <button
               type="button"
               onClick={() => updateFilters({ pipeline: 'waste', page: 1 })}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 sm:py-2 cursor-pointer ${
                 pipeline === 'waste'
                   ? 'bg-[#1e4d2b] text-white'
                   : 'bg-[#f3f4ef] text-[#414941] hover:bg-slate-200/80'
@@ -329,37 +329,37 @@ export function MarketplaceHomePage() {
             <button
               type="button"
               onClick={() => updateFilters({ search: '', pipeline: '', page: 1 })}
-              className="text-xs font-semibold text-[#1e4d2b] hover:underline cursor-pointer"
+              className="shrink-0 text-xs font-semibold text-[#1e4d2b] hover:underline cursor-pointer"
             >
-              Reset filters
+              Reset
             </button>
           )}
         </div>
       </div>
 
-      <main className="mx-auto max-w-[1280px] space-y-12 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-[1280px] space-y-8 px-4 py-5 sm:space-y-12 sm:px-6 sm:py-8 lg:px-8">
         {/* Hero Card */}
-        <section className="grid grid-cols-1 items-center gap-8 rounded-2xl bg-white p-6 shadow-xs sm:p-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-semibold text-[#1e4d2b]">
+        <section className="grid grid-cols-1 items-center gap-6 rounded-2xl bg-white p-4 shadow-xs sm:gap-8 sm:p-10 lg:grid-cols-12">
+          <div className="space-y-4 sm:space-y-6 lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full bg-brand-light px-3 py-1 text-[11px] font-semibold text-[#1e4d2b] sm:px-3.5 sm:py-1.5 sm:text-xs">
               <CheckCircle2 className="h-3.5 w-3.5 text-[#63af32]" />
               <span>Verified Direct Farm Marketplace</span>
             </div>
 
-            <div className="space-y-3">
-              <h1 className="font-heading text-3xl font-semibold leading-tight tracking-tight text-[#191c19] sm:text-4xl lg:text-[42px] lg:leading-[1.15]">
+            <div className="space-y-2.5 sm:space-y-3">
+              <h1 className="font-heading text-2xl font-semibold leading-tight tracking-tight text-[#191c19] sm:text-4xl lg:text-[42px] lg:leading-[1.15]">
                 Farm-Fresh Produce &amp; Farm Waste, Delivered Direct to Your Door.
               </h1>
-              <p className="max-w-xl text-sm leading-relaxed text-[#414941] sm:text-base">
+              <p className="max-w-xl text-xs leading-relaxed text-[#414941] sm:text-base">
                 Browse agricultural produce and farm byproducts from verified regional suppliers.
                 Check current listing details before placing your order.
               </p>
             </div>
 
             {/* Quick Search Chips */}
-            <div className="space-y-2">
+            <div className="space-y-1.5 sm:space-y-2">
               <span className="text-xs font-medium text-slate-500">Quick search:</span>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5 sm:gap-2">
                 {QUICK_SEARCHES.map((term) => (
                   <button
                     key={term}
@@ -368,7 +368,7 @@ export function MarketplaceHomePage() {
                       updateFilters({ search: term, page: 1 });
                       scrollToListings();
                     }}
-                    className="rounded-lg border border-slate-200 bg-[#faf7f3] px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#1e4d2b]/40 hover:bg-brand-light hover:text-[#1e4d2b] cursor-pointer"
+                    className="rounded-lg border border-slate-200 bg-[#faf7f3] px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-[#1e4d2b]/40 hover:bg-brand-light hover:text-[#1e4d2b] sm:px-3 sm:py-1.5 cursor-pointer"
                   >
                     {term}
                   </button>
@@ -377,16 +377,16 @@ export function MarketplaceHomePage() {
             </div>
 
             {/* Live Stat Tiles */}
-            <div className="flex flex-wrap gap-4 pt-1">
-              <div className="min-w-[140px] rounded-xl border border-slate-100 bg-[#faf7f3] px-4 py-3">
-                <p className="font-heading text-2xl font-bold text-[#1e4d2b]">
+            <div className="grid grid-cols-2 gap-3 pt-1 sm:flex sm:flex-wrap sm:gap-4">
+              <div className="rounded-xl border border-slate-100 bg-[#faf7f3] px-3.5 py-2.5 sm:min-w-[140px] sm:px-4 sm:py-3">
+                <p className="font-heading text-xl font-bold text-[#1e4d2b] sm:text-2xl">
                   {isLoading ? '—' : `${total}+`}
                 </p>
-                <p className="text-xs font-medium text-slate-500">Current Listings</p>
+                <p className="text-[11px] font-medium text-slate-500 sm:text-xs">Current Listings</p>
               </div>
-              <div className="min-w-[140px] rounded-xl border border-slate-100 bg-[#faf7f3] px-4 py-3">
-                <p className="font-heading text-2xl font-bold text-[#1e4d2b]">Direct</p>
-                <p className="text-xs font-medium text-slate-500">Farm-gate sourcing</p>
+              <div className="rounded-xl border border-slate-100 bg-[#faf7f3] px-3.5 py-2.5 sm:min-w-[140px] sm:px-4 sm:py-3">
+                <p className="font-heading text-xl font-bold text-[#1e4d2b] sm:text-2xl">Direct</p>
+                <p className="text-[11px] font-medium text-slate-500 sm:text-xs">Farm-gate sourcing</p>
               </div>
             </div>
           </div>
@@ -396,7 +396,7 @@ export function MarketplaceHomePage() {
               <img
                 src={heroMarketImg}
                 alt="Fresh agricultural produce market"
-                className="h-64 w-full object-cover sm:h-80 lg:h-[360px]"
+                className="h-52 w-full object-cover sm:h-80 lg:h-[360px]"
               />
             </div>
           </div>
@@ -482,18 +482,18 @@ export function MarketplaceHomePage() {
 
         {/* Live Marketplace Listings Grid */}
         <section id="listings" className="space-y-5 scroll-mt-6">
-          <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#414941]">
                 <CheckCircle2 className="h-3.5 w-3.5 text-[#63af32]" />
                 <span>Aggregator Verified &amp; Inspected</span>
               </p>
-              <h2 className="font-heading text-2xl font-semibold text-[#191c19]">
+              <h2 className="font-heading text-xl font-semibold text-[#191c19] sm:text-2xl">
                 Marketplace Listings
               </h2>
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-slate-500">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               {search && (
                 <span className="rounded-full bg-white px-3 py-1 font-medium text-slate-700 border border-slate-200">
                   Search: &ldquo;{search}&rdquo;
@@ -565,7 +565,7 @@ export function MarketplaceHomePage() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
                 {listings.map((listing) => {
                   const isWaste = listing.pipeline === 'waste';
                   const fallbackImg = isWaste ? fallbackWasteImg : fallbackProduceImg;
@@ -590,7 +590,7 @@ export function MarketplaceHomePage() {
                               onError={(e) => {
                                 e.currentTarget.src = fallbackImg;
                               }}
-                              className="h-44 w-full object-cover transition-transform duration-300 hover:scale-105"
+                              className="h-40 w-full object-cover transition-transform duration-300 hover:scale-105 sm:h-44"
                             />
                           </Link>
 

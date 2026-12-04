@@ -1105,13 +1105,13 @@ export function AdminVerificationsPage() {
 
             <dl className="grid grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs">
               <div>
-                <dt className="text-slate-400">Cash Escrow (On Delivery)</dt>
+                <dt className="text-slate-400">Cash Wallet Credited</dt>
                 <dd className="mt-0.5 font-bold text-slate-900">
                   {formatNgn(receipt.cashWalletCredited)}
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-400">Agri-Wallet Escrow</dt>
+                <dt className="text-slate-400">Agri-Wallet Voucher</dt>
                 <dd className="mt-0.5 font-bold text-amber-800">
                   {formatNgn(receipt.agriWalletCredited)}
                 </dd>

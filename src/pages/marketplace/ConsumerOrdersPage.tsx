@@ -444,7 +444,7 @@ export function ConsumerOrdersPage() {
             {confirmMode === 'direct' ? (
               <p className="rounded-xl border border-[#63af32]/30 bg-[#f2f8f3] p-3.5 text-xs leading-relaxed text-[#0f2a1a]">
                 By confirming delivery, you acknowledge that all items in this order have arrived in
-                good condition and authorize escrow release to the farmer and aggregator.
+                good condition.
               </p>
             ) : (
               <div className="space-y-3">

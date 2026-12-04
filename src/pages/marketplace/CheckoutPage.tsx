@@ -127,7 +127,7 @@ export function CheckoutPage() {
       });
       setConfirmedOrder(paidRes.data);
       await refreshCart();
-      showToast('Order placed & secured in escrow!', 'success');
+      showToast('Order placed & payment confirmed!', 'success');
     } catch (err) {
       setErrorMessage(
         getSoftErrorMessage(err, 'Unable to place your order right now. Please try again.'),
@@ -483,8 +483,8 @@ export function CheckoutPage() {
                         <div className="flex items-start gap-2 text-[11px] leading-relaxed text-[#414941]">
                           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#835400]" />
                           <p>
-                            Escrow protection: Funds are held safely until you confirm delivery or
-                            scan your dispatch QR ticket.
+                            Once payment is confirmed, your order is queued for dispatch and QR
+                            delivery verification.
                           </p>
                         </div>
                       </div>
@@ -608,7 +608,7 @@ export function CheckoutPage() {
                       </span>
                     </div>
                     <div className="flex justify-between text-[#414941]">
-                      <span>FarmTry Service &amp; Escrow Fee ({DEFAULT_PLATFORM_FEE_PERCENT}%)</span>
+                      <span>FarmTry Service Fee ({DEFAULT_PLATFORM_FEE_PERCENT}%)</span>
                       <span className="font-semibold text-[#191c19]">
                         {formatNgn(platformFeeAmount)}
                       </span>
@@ -621,7 +621,7 @@ export function CheckoutPage() {
                       <div>
                         <span className="block font-bold text-[#191c19]">Total Landed Due</span>
                         <span className="text-[10px] text-[#717970]">
-                          Includes {DEFAULT_PLATFORM_FEE_PERCENT}% escrow service fee
+                          Includes {DEFAULT_PLATFORM_FEE_PERCENT}% platform service fee
                         </span>
                       </div>
                       <span className="font-heading text-2xl font-bold text-[#023616]">

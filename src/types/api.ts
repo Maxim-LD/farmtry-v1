@@ -161,7 +161,7 @@ export interface Order {
   paymentMethod?: 'bank_transfer' | 'card' | 'ussd' | string;
   paymentReference?: string;
   paidAt?: string;
-  escrowReleasedAt?: string;
+  commissionReleasedAt?: string;
   subtotalAmount?: number;
   platformFeePercent?: number;
   platformFeeAmount?: number;
@@ -355,7 +355,6 @@ export interface AdminAnalyticsData {
   financials: {
     totalOrderRevenue: number;
     platformRevenue?: number;
-    escrowHeld?: number;
     pendingAggregatorCommissions?: number;
     paidOrdersCount: number;
     voucherRedemptionTotal: number;
@@ -548,7 +547,7 @@ export interface AdminOrderItem {
   paymentMethod?: string;
   deliveryAddress?: string;
   qrVerifiedAt?: string;
-  escrowReleasedAt?: string;
+  commissionReleasedAt?: string;
   createdAt: string;
 }
 

@@ -128,7 +128,6 @@ export function AdminReportsPage() {
       ['Supply', 'Waste Listings', analytics.supply.wasteListings],
       ['Financials', 'Total Order Revenue (NGN)', analytics.financials.totalOrderRevenue],
       ['Financials', 'Platform Service Revenue 5% (NGN)', analytics.financials.platformRevenue ?? 0],
-      ['Financials', 'Escrow Funds Held (NGN)', analytics.financials.escrowHeld ?? 0],
       ['Financials', 'Pending Aggregator Commissions (NGN)', analytics.financials.pendingAggregatorCommissions ?? 0],
       ['Financials', 'Paid Orders Count', analytics.financials.paidOrdersCount],
       ['Financials', 'Voucher Redemption Total (NGN)', analytics.financials.voucherRedemptionTotal],

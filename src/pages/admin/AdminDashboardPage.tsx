@@ -202,7 +202,7 @@ export function AdminDashboardPage() {
             <span className="font-semibold text-[#164225]">
               Platform Rev: {formatNgn(analytics?.financials.platformRevenue)}
             </span>
-            <span>Escrow Held: {formatNgn(analytics?.financials.escrowHeld)}</span>
+            <span>Pending Comm: {formatNgn(analytics?.financials.pendingAggregatorCommissions)}</span>
           </div>
         </Card>
 
@@ -403,7 +403,7 @@ export function AdminDashboardPage() {
                   <Scale className="h-4 w-4 text-slate-400" />
                   <div>
                     <p className="text-sm font-medium text-slate-800">Open Disputes</p>
-                    <p className="text-xs text-slate-500">Escrow & weight claims</p>
+                    <p className="text-xs text-slate-500">Quality &amp; weight claims</p>
                   </div>
                 </div>
                 <Badge tone={(queues?.openDisputes ?? 0) > 0 ? 'red' : 'green'}>

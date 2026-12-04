@@ -131,7 +131,7 @@ export function BuyerOrdersPage() {
     try {
       const res = await api.patch<Order>(`/buyer/orders/${orderId}/confirm-delivery`);
       setSelectedOrder(res.data);
-      showToast('Order marked as delivered & escrow released.', 'success');
+      showToast('Order marked as delivered & commission released.', 'success');
       await fetchOrders();
     } catch (err) {
       showToast(
@@ -475,7 +475,7 @@ export function BuyerOrdersPage() {
               ))}
               {(selectedOrder.platformFeeAmount ?? 0) > 0 && (
                 <div className="flex items-center justify-between py-2.5 text-slate-600">
-                  <span>Service &amp; Escrow Fee ({selectedOrder.platformFeePercent ?? 5}%)</span>
+                  <span>Platform Service Fee ({selectedOrder.platformFeePercent ?? 5}%)</span>
                   <span className="font-semibold text-slate-900">
                     {formatNgn(selectedOrder.platformFeeAmount)}
                   </span>

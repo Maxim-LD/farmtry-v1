@@ -112,7 +112,7 @@ export function BuyerListingDetailPage() {
       });
       setPaymentOrder(res.data);
       loadListing();
-      showToast('Order created! Complete escrow payment below.', 'success');
+      showToast('Order created! Complete payment below.', 'success');
     } catch (err) {
       showToast(getSoftErrorMessage(err, 'Unable to place order right now.'), 'error');
     } finally {
@@ -330,7 +330,7 @@ export function BuyerListingDetailPage() {
             <p className="text-sm leading-relaxed text-slate-600">{listing.description}</p>
           </div>
 
-          {/* Corporate Bulk Order & Escrow Payment */}
+          {/* Corporate Bulk Order & Payment */}
           <div className="space-y-4 rounded-2xl border border-slate-200 bg-[#F9FAF6] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -385,10 +385,10 @@ export function BuyerListingDetailPage() {
                     <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 text-xs border border-slate-200/80">
                       <div className="space-y-0.5 text-slate-600">
                         <p>Subtotal: <strong className="text-slate-900">{formatNgn(sub)}</strong></p>
-                        <p>Service &amp; Escrow Fee ({DEFAULT_PLATFORM_FEE_PERCENT}%): <strong className="text-slate-900">{formatNgn(fee)}</strong></p>
+                        <p>Platform Service Fee ({DEFAULT_PLATFORM_FEE_PERCENT}%): <strong className="text-slate-900">{formatNgn(fee)}</strong></p>
                       </div>
                       <div className="text-right">
-                        <span className="block text-[10px] font-semibold uppercase text-slate-400">Total Escrow Due</span>
+                        <span className="block text-[10px] font-semibold uppercase text-slate-400">Total Payable</span>
                         <span className="font-heading text-lg font-bold text-[#164225]">{formatNgn(sub + fee)}</span>
                       </div>
                     </div>

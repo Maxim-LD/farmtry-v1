@@ -531,9 +531,9 @@ export function AdminFarmersPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-400">Escrow / Settled Wallet</dt>
+                <dt className="text-slate-400">Wallet Balance</dt>
                 <dd className="mt-0.5 font-medium text-slate-800">
-                  {formatNgn(viewFarmer.pendingBalance)} escrow • {formatNgn(viewFarmer.walletBalance)} settled
+                  {formatNgn(viewFarmer.walletBalance)}
                 </dd>
               </div>
             </dl>

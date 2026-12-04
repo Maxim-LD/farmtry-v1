@@ -159,7 +159,7 @@ export function CartPage() {
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#e2e3de] text-[11px] text-[#414941]">
                 3
               </span>
-              Escrow Settlement
+              Order Payment
             </span>
           </div>
         </div>

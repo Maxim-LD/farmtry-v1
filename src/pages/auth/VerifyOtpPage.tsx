@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Info, MessageSquare, Smartphone, Timer } from 'lucide-react';
+import { ArrowLeft, Info, Mail, MessageSquare, Smartphone, Timer } from 'lucide-react';
 import { api, ApiClientError } from '@/lib/api';
 import { normalizeNigerianPhone } from '@/lib/format';
 import { useAuth } from '@/context/AuthContext';
@@ -193,7 +193,7 @@ export function VerifyOtpPage() {
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-[#191c19]">
-                    Account Email / Phone
+                    Account Email (Primary) &amp; Phone
                   </span>
                   {(email || phone) && (
                     <button
@@ -216,7 +216,7 @@ export function VerifyOtpPage() {
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Or phone number (e.g. 08160542190)"
+                  placeholder="Phone number (optional)"
                   className="h-9 w-full rounded-md border border-slate-300 bg-white px-3 text-xs text-slate-900 focus:border-[#023616] focus:outline-none"
                 />
               </div>
@@ -224,16 +224,18 @@ export function VerifyOtpPage() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#edeee9] text-[#023616]">
-                    <Smartphone className="h-4 w-4" />
+                    {email ? <Mail className="h-4 w-4" /> : <Smartphone className="h-4 w-4" />}
                   </div>
                   <div className="min-w-0 text-left">
                     <p className="truncate text-sm font-semibold text-[#191c19]">
-                      {phone || email}
+                      {email || phone}
                     </p>
                     <p className="truncate text-xs font-medium text-[#414941]">
-                      {phone && email
-                        ? `and ${email}`
-                        : 'and your registered email address'}
+                      {email && phone
+                        ? `also linked to ${phone}`
+                        : email
+                          ? 'Check your email inbox or spam folder'
+                          : 'and your registered email address'}
                     </p>
                   </div>
                 </div>
@@ -273,7 +275,7 @@ export function VerifyOtpPage() {
             </div>
 
             <div className="flex items-center justify-between px-1 text-xs">
-              <span className="font-medium text-[#414941]">Didn&apos;t receive a message?</span>
+              <span className="font-medium text-[#414941]">Didn&apos;t receive the email?</span>
               <button
                 type="button"
                 onClick={handleResend}
@@ -294,8 +296,8 @@ export function VerifyOtpPage() {
             <div className="flex items-start gap-2.5 rounded-lg bg-[#edeee9] p-3.5 text-xs sm:text-sm text-[#414941]">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#023616]" />
               <p className="leading-5">
-                Cellular delivery may encounter brief carrier delays. Keep this window open while we
-                maintain your session token.
+                Check your inbox (and spam/promotions folder) if the email doesn&apos;t arrive within
+                a minute. Keep this window open while verifying.
               </p>
             </div>
 

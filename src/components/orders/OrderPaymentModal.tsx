@@ -58,7 +58,7 @@ export function OrderPaymentModal({
       const res = await api.post<Order>(`/buyer/orders/${order.id}/pay`, {
         paymentMethod,
       });
-      showToast('Escrow payment confirmed!', 'success');
+      showToast('Payment confirmed!', 'success');
       onPaid(res.data);
     } catch (err) {
       showToast(getSoftErrorMessage(err, 'Unable to confirm payment right now. Please try again.'), 'error');
@@ -91,18 +91,18 @@ export function OrderPaymentModal({
           </div>
         </div>
 
-        {/* Itemized Escrow Breakdown */}
+        {/* Itemized Payment Breakdown */}
         <div className="space-y-1.5 rounded-xl border border-slate-200 bg-white p-3.5 text-xs">
           <div className="flex justify-between text-slate-600">
             <span>Produce / Batch Subtotal</span>
             <span className="font-semibold text-slate-900">{formatNgn(subtotal)}</span>
           </div>
           <div className="flex justify-between text-slate-600">
-            <span>FarmTry Service &amp; Escrow Fee ({feePercent}%)</span>
+            <span>FarmTry Service Fee ({feePercent}%)</span>
             <span className="font-semibold text-slate-900">{formatNgn(serviceFee)}</span>
           </div>
           <div className="flex justify-between border-t border-slate-100 pt-2 font-bold text-[#0F2A1A]">
-            <span>Total Secured in Escrow</span>
+            <span>Total Payable</span>
             <span>{formatNgn(totalDue)}</span>
           </div>
         </div>
@@ -152,7 +152,7 @@ export function OrderPaymentModal({
           {paymentMethod === 'bank_transfer' && (
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Escrow Bank Partner</span>
+                <span className="text-slate-500">Settlement Partner</span>
                 <span className="font-semibold text-slate-900">FarmTry / Wema Bank PLC</span>
               </div>
               <div className="flex items-center justify-between rounded-lg bg-white p-3 border border-slate-200/80">
@@ -172,7 +172,7 @@ export function OrderPaymentModal({
                 </button>
               </div>
               <p className="text-[11px] text-slate-500">
-                Funds remain protected in FarmTry escrow until delivery or QR pickup is confirmed.
+                Complete transfer to confirm your order and dispatch QR pickup verification.
               </p>
             </div>
           )}
@@ -181,8 +181,8 @@ export function OrderPaymentModal({
             <div className="space-y-1.5">
               <p className="font-semibold text-slate-900">Instant Corporate / Debit Card Settlement</p>
               <p className="text-slate-600">
-                Authorize {formatNgn(totalDue)} into FarmTry Escrow Protection. Settlement is released
-                to the farmer &amp; aggregator only after delivery verification.
+                Authorize {formatNgn(totalDue)} for immediate order confirmation. Aggregator
+                commission settles upon delivery verification.
               </p>
             </div>
           )}
@@ -206,7 +206,7 @@ export function OrderPaymentModal({
 
         <div className="flex items-center gap-2 rounded-lg bg-[#F2F8F3] px-3 py-2 text-[11px] text-[#164225]">
           <ShieldCheck className="h-4 w-4 shrink-0 text-[#63AF32]" />
-          <span>Escrow-protected payment — zero release before delivery confirmation.</span>
+          <span>Verified payment — tracked end-to-end with QR delivery confirmation.</span>
         </div>
 
         <div className="flex flex-wrap justify-end gap-2 pt-1">

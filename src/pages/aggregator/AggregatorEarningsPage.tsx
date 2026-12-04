@@ -125,7 +125,7 @@ export function AggregatorEarningsPage() {
           </p>
           <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
             <Clock className="h-3 w-3" />
-            Held in escrow — releases as buyers confirm delivery
+            Pending release — credited to earnings when buyers confirm delivery
           </p>
         </Card>
       </div>

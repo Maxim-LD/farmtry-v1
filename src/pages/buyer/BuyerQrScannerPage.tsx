@@ -136,7 +136,7 @@ export function BuyerQrScannerPage() {
 
               <div className="space-y-1.5">
                 <label htmlFor="qrOrderId" className="block text-xs font-semibold text-slate-700">
-                  Link to Paid Order (Optional — marks order delivered &amp; releases escrow)
+                  Link to Paid Order (Optional — marks order delivered)
                 </label>
                 <select
                   id="qrOrderId"
@@ -167,7 +167,7 @@ export function BuyerQrScannerPage() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/70 px-6 py-3 text-xs text-slate-600">
           <span className="inline-flex items-center gap-1.5 font-medium text-[#1e4d2b]">
             <ShieldCheck className="h-4 w-4" />
-            Automated dispatch verification &amp; escrow release active
+            Automated dispatch verification &amp; delivery tracking active
           </span>
           <span className="text-slate-400">Camera • Image Upload • Code Entry</span>
         </div>

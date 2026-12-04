@@ -190,10 +190,10 @@ export function AdminTransactionsPage() {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-                Active Escrow Held
+                Orders In Progress
               </p>
               <p className="mt-2 font-heading text-2xl font-bold text-slate-900">
-                {formatNgn(analytics?.financials.escrowHeld)}
+                {(dashboard?.orders.pending ?? 0) + (dashboard?.orders.processing ?? 0)}
               </p>
             </div>
             <span className="rounded-xl bg-amber-50 p-2.5 text-amber-700">
@@ -505,11 +505,11 @@ export function AdminTransactionsPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-400">Escrow Release</dt>
+                <dt className="text-slate-400">Commission Release</dt>
                 <dd className="mt-0.5 font-medium text-slate-800">
-                  {selectedOrder.escrowReleasedAt
-                    ? formatDateTime(selectedOrder.escrowReleasedAt)
-                    : 'Held until delivery'}
+                  {selectedOrder.commissionReleasedAt
+                    ? formatDateTime(selectedOrder.commissionReleasedAt)
+                    : 'Pending delivery'}
                 </dd>
               </div>
               <div className="col-span-2">

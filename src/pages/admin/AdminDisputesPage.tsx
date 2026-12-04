@@ -324,7 +324,7 @@ export function AdminDisputesPage() {
               <ShieldCheck className="h-5 w-5" />
             </span>
           </div>
-          <p className="mt-2.5 text-xs text-slate-500">Processed buyer escrow refunds</p>
+          <p className="mt-2.5 text-xs text-slate-500">Processed buyer order refunds</p>
         </Card>
       </div>
 
