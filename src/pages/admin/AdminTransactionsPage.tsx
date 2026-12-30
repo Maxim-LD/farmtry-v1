@@ -26,7 +26,7 @@ import { Spinner } from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
 import { ApiClientError, api } from '@/lib/api';
 import {
-  exportRowsToCsv,
+  exportRowsToExcel,
   formatDate,
   formatDateTime,
   formatNgn,
@@ -192,8 +192,8 @@ export function AdminTransactionsPage() {
       showToast('No orders on the current view to export.', 'info');
       return;
     }
-    exportRowsToCsv(
-      `farmtry-transactions-page-${page}.csv`,
+    exportRowsToExcel(
+      `farmtry-transactions-page-${page}.xlsx`,
       [
         'Order Number',
         'Buyer Ref',

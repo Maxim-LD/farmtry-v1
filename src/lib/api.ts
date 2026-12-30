@@ -223,7 +223,7 @@ export const api = {
     apiRequest<T>(path, { ...options, method: 'DELETE' }),
 };
 
-export async function downloadCsv(path: string, fallbackFilename: string): Promise<void> {
+export async function downloadExcel(path: string, fallbackFilename: string): Promise<void> {
   let response: Response;
   try {
     response = await fetch(buildUrl(path), {

@@ -1,3 +1,6 @@
+import * as XLSX from 'xlsx';
+import type { AggregatorLog } from '@/types/api';
+
 export const DEFAULT_PLATFORM_FEE_PERCENT = 5;
 
 export function calculatePlatformFee(
@@ -75,34 +78,87 @@ export function formatShortRef(prefix: string, rawId?: string | null): string {
   return `${prefix}-${clean.slice(-6).toUpperCase()}`;
 }
 
-function escapeCsvCell(value: string | number | boolean | null | undefined): string {
-  if (value === null || value === undefined) return '';
-  const text = String(value);
-  if (/[",\r\n]/.test(text)) {
-    return `"${text.replace(/"/g, '""')}"`;
-  }
-  return text;
-}
-
-export function exportRowsToCsv(
+export function exportRowsToExcel(
   filename: string,
   headers: string[],
   rows: Array<Array<string | number | boolean | null | undefined>>,
+  sheetName = 'Report',
 ): void {
-  const lines = [
-    headers.map(escapeCsvCell).join(','),
-    ...rows.map((row) => row.map(escapeCsvCell).join(',')),
-  ];
-  const csvContent = `\uFEFF${lines.join('\r\n')}`;
-  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-  const objectUrl = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = objectUrl;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(objectUrl);
+  const normalizedRows = rows.map((row) =>
+    row.map((cell) => (cell === null || cell === undefined ? '' : cell)),
+  );
+  const aoa = [headers, ...normalizedRows];
+  const worksheet = XLSX.utils.aoa_to_sheet(aoa);
+  worksheet['!cols'] = headers.map((header, colIdx) => {
+    const maxLen = aoa.reduce((acc, row) => {
+      const val = row[colIdx];
+      return Math.max(acc, String(val ?? '').length);
+    }, header.length);
+    return { wch: Math.min(48, Math.max(12, maxLen + 3)) };
+  });
+
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
+  const targetFilename = filename.replace(/\.csv$/i, '.xlsx');
+  XLSX.writeFile(workbook, targetFilename.endsWith('.xlsx') ? targetFilename : `${targetFilename}.xlsx`);
+}
+
+export interface FarmerDirectoryRecord {
+  farmerId: string;
+  publicId?: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  farmName?: string;
+  farmLocation: string;
+  zone: string;
+  primaryCrops: string[];
+  preferredLanguage: string;
+  status: 'verified' | 'log-derived';
+  createdAt: string;
+}
+
+export function mergeFarmersWithLogs(
+  farmers: FarmerDirectoryRecord[],
+  logs: AggregatorLog[],
+  defaultZone = 'Nigeria',
+): FarmerDirectoryRecord[] {
+  const map = new Map<string, FarmerDirectoryRecord>();
+
+  for (const farmer of farmers) {
+    const key = normalizeNigerianPhone(farmer.phone);
+    map.set(key, { ...farmer, phone: key });
+  }
+
+  for (const log of logs) {
+    const key = normalizeNigerianPhone(log.farmerPhone);
+    if (!key) continue;
+
+    const existing = map.get(key);
+    if (existing) {
+      if (log.category && !existing.primaryCrops.includes(log.category)) {
+        existing.primaryCrops = [...existing.primaryCrops, log.category];
+      }
+      continue;
+    }
+
+    map.set(key, {
+      farmerId: `log-${key}`,
+      firstName: 'Farm Partner',
+      lastName: key.slice(-4),
+      phone: key,
+      farmLocation: defaultZone,
+      zone: defaultZone,
+      primaryCrops: log.category ? [log.category] : [],
+      preferredLanguage: 'en',
+      status: 'log-derived',
+      createdAt: log.createdAt,
+    });
+  }
+
+  return Array.from(map.values()).sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+  );
 }
 
 export function resolveMediaUrl(rawUrl?: string | null): string | null {

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -17,11 +17,14 @@ import { Card } from '@/components/ui/Card';
 import { ImageUploadField } from '@/components/ui/ImageUploadField';
 import { Input } from '@/components/ui/Input';
 import { useToast } from '@/components/ui/Toast';
-import { useAuth } from '@/context/AuthContext';
-import { getStoredFarmers } from '@/lib/aggregatorFarmersStore';
 import { ApiClientError, api } from '@/lib/api';
 import { formatWeightKg, normalizeNigerianPhone, resolveMediaUrl } from '@/lib/format';
-import type { AggregatorLog, CreateAggregatorLogPayload } from '@/types/api';
+import type {
+  AggregatorFarmerItem,
+  AggregatorFarmersResponse,
+  AggregatorLog,
+  CreateAggregatorLogPayload,
+} from '@/types/api';
 
 const PRODUCE_CATEGORIES = [
   'Tomatoes',
@@ -76,11 +79,23 @@ function getTodayIsoLocal(): string {
 export function AggregatorNewLogPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { user } = useAuth();
   const { showToast } = useToast();
   const { kycStatus, isKycApproved, isCheckingKyc } = useAggregatorKyc();
 
-  const storedFarmers = useMemo(() => getStoredFarmers(user?.id), [user?.id]);
+  const [storedFarmers, setStoredFarmers] = useState<AggregatorFarmerItem[]>([]);
+
+  useEffect(() => {
+    api
+      .get<AggregatorFarmersResponse>('/aggregator/farmers')
+      .then((res) => {
+        const list = res.data?.farmers ?? [];
+        setStoredFarmers(list);
+        if (!searchParams.get('farmerPhone') && list[0]?.phone) {
+          setFarmerPhone((prev) => prev || list[0].phone);
+        }
+      })
+      .catch(() => {});
+  }, [searchParams]);
 
   const initialPipeline = searchParams.get('pipeline') === 'waste' ? 'waste' : 'fresh-produce';
 
@@ -90,7 +105,7 @@ export function AggregatorNewLogPage() {
   // Step 1: Batch Details
   const [pipeline, setPipeline] = useState<'fresh-produce' | 'waste'>(initialPipeline);
   const [farmerPhone, setFarmerPhone] = useState(
-    () => searchParams.get('farmerPhone') || storedFarmers[0]?.phone || '',
+    () => searchParams.get('farmerPhone') || '',
   );
   const [farmerName, setFarmerName] = useState('');
   const [farmName, setFarmName] = useState('');

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { OrderPaymentModal } from '@/components/orders/OrderPaymentModal';
 import { OrderTrackingStepper, formatOrderStatusLabel } from '@/components/orders/OrderTrackingStepper';
-import { api, downloadCsv, getSoftErrorMessage } from '@/lib/api';
+import { api, downloadExcel, getSoftErrorMessage } from '@/lib/api';
 import { formatDate, formatDateTime, formatNgn, normalizeNigerianPhone } from '@/lib/format';
 import { useToast } from '@/components/ui/Toast';
 import { Modal } from '@/components/ui/Modal';
@@ -88,8 +88,8 @@ export function BuyerOrdersPage() {
   const handleExportCsv = async () => {
     setIsExporting(true);
     try {
-      await downloadCsv('/buyer/orders/export', 'farmtry-purchase-history.csv');
-      showToast('CSV exported.', 'success');
+      await downloadExcel('/buyer/orders/export', 'farmtry-purchase-history.xlsx');
+      showToast('Excel report exported.', 'success');
     } catch (err) {
       showToast(getSoftErrorMessage(err, 'Export failed right now.'), 'error');
     } finally {

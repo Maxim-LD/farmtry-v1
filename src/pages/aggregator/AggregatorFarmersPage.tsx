@@ -21,15 +21,13 @@ import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Spinner } from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
-import { useAuth } from '@/context/AuthContext';
-import {
-  getStoredFarmers,
-  mergeFarmersWithLogs,
-  saveOnboardedFarmer,
-  type StoredFarmerRecord,
-} from '@/lib/aggregatorFarmersStore';
 import { ApiClientError, api } from '@/lib/api';
-import { formatDate, normalizeNigerianPhone } from '@/lib/format';
+import {
+  formatDate,
+  mergeFarmersWithLogs,
+  normalizeNigerianPhone,
+  type FarmerDirectoryRecord,
+} from '@/lib/format';
 import type {
   AggregatorDashboardData,
   AggregatorFarmerItem,
@@ -63,7 +61,6 @@ function getInitials(firstName: string, lastName: string): string {
 export function AggregatorFarmersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { user } = useAuth();
   const { showToast } = useToast();
   const { kycStatus, isKycApproved, isCheckingKyc } = useAggregatorKyc();
 
@@ -73,12 +70,12 @@ export function AggregatorFarmersPage() {
   const [wizardStep, setWizardStep] = useState<0 | 1 | 2 | 3 | 4 | 5>(0);
 
   // List state
-  const [farmers, setFarmers] = useState<StoredFarmerRecord[]>([]);
+  const [farmers, setFarmers] = useState<FarmerDirectoryRecord[]>([]);
   const [aggregatorZone, setAggregatorZone] = useState('Oyo');
   const [searchQuery, setSearchQuery] = useState('');
   const [sourceFilter, setSourceFilter] = useState<'all' | 'verified' | 'log-derived'>('all');
   const [isLoading, setIsLoading] = useState(true);
-  const [selectedFarmer, setSelectedFarmer] = useState<StoredFarmerRecord | null>(null);
+  const [selectedFarmer, setSelectedFarmer] = useState<FarmerDirectoryRecord | null>(null);
   const [isEditingFarmer, setIsEditingFarmer] = useState(false);
   const [editFirstName, setEditFirstName] = useState('');
   const [editLastName, setEditLastName] = useState('');
@@ -120,8 +117,7 @@ export function AggregatorFarmersPage() {
       setAggregatorZone(resolvedZone);
       setZone((prev) => prev || resolvedZone);
 
-      const stored = getStoredFarmers(user?.id);
-      const backendFarmers: StoredFarmerRecord[] =
+      const backendFarmers: FarmerDirectoryRecord[] =
         farmersRes.status === 'fulfilled'
           ? (farmersRes.value.data.farmers ?? []).map((bf) => ({
               farmerId: bf.farmerId,
@@ -139,11 +135,11 @@ export function AggregatorFarmersPage() {
             }))
           : [];
       const logs = logsRes.status === 'fulfilled' ? (logsRes.value.data.logs ?? []) : [];
-      setFarmers(mergeFarmersWithLogs([...backendFarmers, ...stored], logs, resolvedZone));
+      setFarmers(mergeFarmersWithLogs(backendFarmers, logs, resolvedZone));
     } finally {
       setIsLoading(false);
     }
-  }, [user?.id]);
+  }, []);
 
   useEffect(() => {
     void loadDirectory();
@@ -189,7 +185,7 @@ export function AggregatorFarmersPage() {
     void loadDirectory();
   };
 
-  const openFarmerDetails = (farmer: StoredFarmerRecord) => {
+  const openFarmerDetails = (farmer: FarmerDirectoryRecord) => {
     setSelectedFarmer(farmer);
     setIsEditingFarmer(false);
     setEditFirstName(farmer.firstName === 'Farmer' || farmer.firstName === 'Farm Partner' ? '' : farmer.firstName);
@@ -228,7 +224,7 @@ export function AggregatorFarmersPage() {
         payload,
       );
       const updated = res.data;
-      const mergedRecord: StoredFarmerRecord = {
+      const mergedRecord: FarmerDirectoryRecord = {
         farmerId: updated.farmerId || selectedFarmer.farmerId,
         publicId: updated.publicId ?? selectedFarmer.publicId,
         firstName: updated.firstName,
@@ -242,7 +238,6 @@ export function AggregatorFarmersPage() {
         status: 'verified',
         createdAt: updated.createdAt ?? selectedFarmer.createdAt,
       };
-      saveOnboardedFarmer(user?.id, mergedRecord);
       setSelectedFarmer(mergedRecord);
       setIsEditingFarmer(false);
       showToast('Farmer details updated successfully.', 'success');
@@ -318,21 +313,6 @@ export function AggregatorFarmersPage() {
     try {
       const res = await api.post<OnboardFarmerResponse>('/aggregator/farmers', payload);
       const farmerResp = res.data;
-
-      saveOnboardedFarmer(user?.id, {
-        farmerId: farmerResp.farmerId,
-        publicId: farmerResp.publicId,
-        firstName: farmerResp.firstName,
-        lastName: farmerResp.lastName,
-        phone: farmerResp.phone,
-        farmName: farmName.trim() || undefined,
-        farmLocation: farmLocation.trim(),
-        zone: farmerResp.zone,
-        primaryCrops,
-        preferredLanguage: farmerResp.preferredLanguage,
-        status: 'verified',
-        createdAt: new Date().toISOString(),
-      });
 
       if (withInitialLog) {
         const logPayload: CreateAggregatorLogPayload = {

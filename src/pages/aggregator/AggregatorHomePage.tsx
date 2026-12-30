@@ -22,9 +22,8 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Spinner } from '@/components/ui/Spinner';
 import { useAuth } from '@/context/AuthContext';
-import { getStoredFarmers, mergeFarmersWithLogs } from '@/lib/aggregatorFarmersStore';
 import { ApiClientError, api } from '@/lib/api';
-import { formatDateTime, formatNgn, formatWeightKg } from '@/lib/format';
+import { formatDateTime, formatNgn, formatWeightKg, mergeFarmersWithLogs } from '@/lib/format';
 import type {
   AggregatorDashboardData,
   AggregatorFarmersResponse,
@@ -83,7 +82,6 @@ export function AggregatorHomePage() {
           setMatches(matchesRes.value.data.matches ?? []);
         }
 
-        const storedFarmers = getStoredFarmers(user?.id);
         const backendFarmers =
           farmersRes.status === 'fulfilled'
             ? (farmersRes.value.data.farmers ?? []).map((bf) => ({
@@ -102,18 +100,14 @@ export function AggregatorHomePage() {
               }))
             : [];
         const fetchedLogs = logsRes.status === 'fulfilled' ? (logsRes.value.data.logs ?? []) : [];
-        const merged = mergeFarmersWithLogs(
-          [...backendFarmers, ...storedFarmers],
-          fetchedLogs,
-          defaultZone,
-        );
+        const merged = mergeFarmersWithLogs(backendFarmers, fetchedLogs, defaultZone);
         setEnrolledCount(merged.length);
       } finally {
         setIsLoading(false);
         setIsRefreshing(false);
       }
     },
-    [user?.id],
+    [],
   );
 
   useEffect(() => {

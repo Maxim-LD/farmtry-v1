@@ -21,7 +21,7 @@ import { Spinner } from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
 import { ApiClientError, api } from '@/lib/api';
 import {
-  exportRowsToCsv,
+  exportRowsToExcel,
   formatDate,
   formatDateTime,
   formatNgn,
@@ -148,8 +148,8 @@ export function AdminDisputesPage() {
       showToast('No disputes on the current view to export.', 'info');
       return;
     }
-    exportRowsToCsv(
-      `farmtry-disputes-page-${page}.csv`,
+    exportRowsToExcel(
+      `farmtry-disputes-page-${page}.xlsx`,
       [
         'Ticket Ref',
         'Raised By',
@@ -172,6 +172,7 @@ export function AdminDisputesPage() {
         d.refundAmount ?? '',
         formatDateTime(d.createdAt),
       ]),
+      'Disputes',
     );
     showToast('Dispute case log CSV exported.', 'success');
   };

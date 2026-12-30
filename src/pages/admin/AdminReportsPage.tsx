@@ -16,7 +16,7 @@ import { Card } from '@/components/ui/Card';
 import { Spinner } from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
 import { ApiClientError, api } from '@/lib/api';
-import { exportRowsToCsv, formatDateTime, formatNgn, formatWeightKg } from '@/lib/format';
+import { exportRowsToExcel, formatDateTime, formatNgn, formatWeightKg } from '@/lib/format';
 import type {
   AdminAnalyticsData,
   AdminDashboardData,
@@ -102,8 +102,8 @@ export function AdminReportsPage() {
         showToast('No audit events on this page to export.', 'info');
         return;
       }
-      exportRowsToCsv(
-        `farmtry-audit-logs-page-${auditPage}.csv`,
+      exportRowsToExcel(
+        `farmtry-audit-logs-page-${auditPage}.xlsx`,
         ['Action', 'Target Type', 'Details JSON', 'Timestamp'],
         auditLogs.map((l) => [
           l.action,
@@ -111,8 +111,9 @@ export function AdminReportsPage() {
           l.details ? JSON.stringify(l.details) : '',
           formatDateTime(l.createdAt),
         ]),
+        'Audit Logs',
       );
-      showToast('Audit log CSV exported.', 'success');
+      showToast('Audit log Excel exported.', 'success');
       return;
     }
 
@@ -147,8 +148,13 @@ export function AdminReportsPage() {
       ]),
     ];
 
-    exportRowsToCsv('farmtry-platform-report.csv', ['Section', 'Metric', 'Value'], rows);
-    showToast('Platform analytics CSV exported.', 'success');
+    exportRowsToExcel(
+      'farmtry-platform-report.xlsx',
+      ['Section', 'Metric', 'Value'],
+      rows,
+      'Platform Report',
+    );
+    showToast('Platform analytics Excel exported.', 'success');
   };
 
   if (isLoading) {

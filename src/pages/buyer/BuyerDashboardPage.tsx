@@ -14,7 +14,7 @@ import {
   Truck,
   Wallet,
 } from 'lucide-react';
-import { api, ApiClientError, downloadCsv } from '@/lib/api';
+import { api, ApiClientError, downloadExcel } from '@/lib/api';
 import { formatDate, formatNgn } from '@/lib/format';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/components/ui/Toast';
@@ -63,10 +63,10 @@ export function BuyerDashboardPage() {
   const handleExportCsv = async () => {
     setIsExporting(true);
     try {
-      await downloadCsv('/buyer/orders/export', 'farmtry-purchase-history.csv');
-      showToast('Purchase history CSV downloaded.', 'success');
+      await downloadExcel('/buyer/orders/export', 'farmtry-purchase-history.xlsx');
+      showToast('Purchase history Excel downloaded.', 'success');
     } catch (err) {
-      showToast(err instanceof ApiClientError ? err.message : 'CSV export failed.', 'error');
+      showToast(err instanceof ApiClientError ? err.message : 'Excel export failed.', 'error');
     } finally {
       setIsExporting(false);
     }
