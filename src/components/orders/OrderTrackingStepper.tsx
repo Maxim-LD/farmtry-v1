@@ -65,7 +65,7 @@ export function OrderTrackingStepper({
       {!isCancelled && (
         <div
           className={`grid gap-2.5 ${
-            compact ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6'
+            compact ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
           }`}
         >
           {ORDER_TRACKING_STAGES.map((stage, idx) => {
@@ -95,7 +95,7 @@ export function OrderTrackingStepper({
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </span>
-                  <span className="min-w-0 break-words text-[11px] font-semibold leading-tight text-slate-800">
+                  <span className="min-w-0 text-xs font-semibold leading-snug text-slate-800">
                     {stage.label}
                   </span>
                 </div>
