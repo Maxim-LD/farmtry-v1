@@ -35,21 +35,18 @@ import fallbackWasteImg from '@/assets/marketplace/fallback-waste.png';
 import type { Listing, ListingsResponse } from '@/types/api';
 
 const QUICK_SEARCHES = [
-  'Tomatoes',
-  'Cassava Peels',
-  'Yellow Maize',
-  'Peppers',
-  'Yam Tubers',
-  'Rice Husks',
+  { label: 'Tomatoes', query: 'Tomatoes' },
+  { label: 'Cassava Peels', query: 'Cassava Peels' },
+  { label: 'Yellow Maize', query: 'Yellow Maize' },
+  { label: 'Rodo Peppers', query: 'Peppers' },
+  { label: 'Yam Tubers', query: 'Yam Tubers' },
+  { label: 'Rice Husks', query: 'Rice Husks' },
 ];
 
 const HERO_PRODUCE_CAROUSEL = [
-  { label: 'Fresh Vegetables', query: 'Tomatoes', image: catVegetablesImg },
-  { label: 'Grains & Maize', query: 'Yellow Maize', image: catGrainsImg },
-  { label: 'Cassava & Peels', query: 'Cassava', image: catCassavaImg },
-  { label: 'Peppers & Spices', query: 'Peppers', image: catPeppersImg },
-  { label: 'Melons & Fruits', query: 'Watermelon', image: catWatermelonImg },
-  { label: 'Rice Husks', query: 'Rice Husks', image: catRiceHuskImg },
+  { label: 'Fresh Produce Market', image: heroMarketImg },
+  { label: 'Regional Pepper Harvest', image: catPeppersImg },
+  { label: 'Agro-Waste Recovery', image: catRiceHuskImg },
 ];
 
 const FEATURE_HIGHLIGHTS = [
@@ -379,107 +376,95 @@ export function MarketplaceHomePage() {
       </div>
 
       <main className="mx-auto max-w-[1280px] space-y-8 px-4 py-5 sm:space-y-12 sm:px-6 sm:py-8 lg:px-8">
-        {/* Hero Card */}
-        <section className="grid grid-cols-1 items-center gap-6 rounded-2xl bg-white p-4 shadow-xs sm:gap-8 sm:p-10 lg:grid-cols-12">
-          <div className="space-y-4 sm:space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full bg-brand-light px-3 py-1 text-[11px] font-semibold text-[#1e4d2b] sm:px-3.5 sm:py-1.5 sm:text-xs">
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#63af32]" />
+        {/* Full-Bleed Rotating Hero Banner (Figma marketplace new 769:1367 / Component 15) */}
+        <section className="relative overflow-hidden rounded-2xl bg-[#023616] p-5 shadow-lg sm:p-10 lg:min-h-[540px] lg:p-14">
+          {/* Rotating Background Images */}
+          <div className="pointer-events-none absolute inset-0">
+            {HERO_PRODUCE_CAROUSEL.map((slide, idx) => (
+              <img
+                key={slide.label}
+                src={slide.image}
+                alt={slide.label}
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                  idx === activeCarouselIdx ? 'opacity-55' : 'opacity-0'
+                }`}
+              />
+            ))}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(90deg, rgba(2, 54, 22, 0.88) 0%, rgba(2, 54, 22, 0.65) 55%, rgba(0, 0, 0, 0.35) 100%), linear-gradient(0deg, rgba(2, 54, 22, 0.85) 0%, rgba(2, 54, 22, 0) 55%)',
+              }}
+            />
+            <div className="absolute -right-12 -bottom-16 h-72 w-72 rounded-full bg-[#fcab28]/15 blur-3xl" />
+          </div>
+
+          {/* Foreground Content */}
+          <div className="relative z-10 flex max-w-[700px] flex-col items-start gap-5 sm:gap-6">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#bbefc1] px-3.5 py-1.5 text-xs font-semibold text-[#00210b]">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1e4d2b]" />
               <span>Verified Direct Farm Marketplace</span>
             </div>
 
-            <div className="space-y-2.5 sm:space-y-3">
-              <h1 className="font-heading text-2xl font-semibold leading-tight tracking-tight text-[#191c19] sm:text-4xl lg:text-[42px] lg:leading-[1.15]">
+            <div className="space-y-3">
+              <h1 className="font-heading text-2xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-[46px] lg:leading-[1.16]">
                 Farm-Fresh Produce &amp; Farm Waste, Delivered Direct to Your Door.
               </h1>
-              <p className="max-w-xl text-xs leading-relaxed text-[#414941] sm:text-base">
-                Browse agricultural produce and farm byproducts from verified regional aggregators.
-                Check current listing details before placing your order.
+              <p className="max-w-xl text-xs leading-relaxed text-[#f3f4ef] sm:text-base lg:text-lg">
+                Browse agricultural produce and farm byproducts from regional suppliers. Check
+                current listing details before placing your order.
               </p>
             </div>
 
             {/* Quick Search Chips */}
-            <div className="space-y-1.5 sm:space-y-2">
-              <span className="text-xs font-medium text-slate-500">Quick search:</span>
-              <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                {QUICK_SEARCHES.map((term) => (
-                  <button
-                    key={term}
-                    type="button"
-                    onClick={() => {
-                      updateFilters({ search: term, page: 1 });
-                      scrollToListings();
-                    }}
-                    className="rounded-lg border border-slate-200 bg-[#faf7f3] px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-[#1e4d2b]/40 hover:bg-brand-light hover:text-[#1e4d2b] sm:px-3 sm:py-1.5 cursor-pointer"
-                  >
-                    {term}
-                  </button>
-                ))}
-              </div>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="mr-1 text-xs font-medium text-white sm:text-sm">Quick search:</span>
+              {QUICK_SEARCHES.map((term) => (
+                <button
+                  key={term.label}
+                  type="button"
+                  onClick={() => {
+                    updateFilters({ search: term.query, page: 1 });
+                    scrollToListings();
+                  }}
+                  className="rounded-full bg-[#f3f4ef] px-3.5 py-1 text-xs font-medium text-[#191c19] transition-colors hover:bg-[#bbefc1] hover:text-[#00210b] sm:text-sm cursor-pointer"
+                >
+                  {term.label}
+                </button>
+              ))}
             </div>
 
-            {/* Live Stat Tiles */}
-            <div className="grid grid-cols-2 gap-3 pt-1 sm:flex sm:flex-wrap sm:gap-4">
-              <div className="rounded-xl border border-slate-100 bg-[#faf7f3] px-3.5 py-2.5 sm:min-w-[140px] sm:px-4 sm:py-3">
-                <p className="font-heading text-xl font-bold text-[#1e4d2b] sm:text-2xl">
+            {/* Live Stat Micro Cards */}
+            <div className="grid w-full max-w-[340px] grid-cols-2 gap-3 pt-2 sm:gap-4">
+              <div className="rounded-xl bg-[#f3f4ef] p-3.5">
+                <p className="font-heading text-2xl font-bold text-[#1e4d2b] sm:text-[28px]">
                   {isLoading ? '—' : `${total}+`}
                 </p>
-                <p className="text-[11px] font-medium text-slate-500 sm:text-xs">Current Listings</p>
+                <p className="text-xs font-medium text-[#414941]">Current Listings</p>
               </div>
-              <div className="rounded-xl border border-slate-100 bg-[#faf7f3] px-3.5 py-2.5 sm:min-w-[140px] sm:px-4 sm:py-3">
-                <p className="font-heading text-xl font-bold text-[#1e4d2b] sm:text-2xl">Direct</p>
-                <p className="text-[11px] font-medium text-slate-500 sm:text-xs">Farm-gate sourcing</p>
+              <div className="rounded-xl bg-[#f3f4ef] p-3.5">
+                <p className="font-heading text-2xl font-bold text-[#1e4d2b] sm:text-[28px]">
+                  Direct
+                </p>
+                <p className="text-xs font-medium text-[#414941]">Product sourcing</p>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-2xl border border-slate-100 shadow-sm">
-              <img
-                src={heroMarketImg}
-                alt="Fresh agricultural produce market"
-                className="h-60 w-full object-cover sm:h-80 lg:h-[360px]"
+          {/* Slide Dots */}
+          <div className="relative z-10 mt-5 flex items-center justify-end gap-1.5 sm:mt-0 lg:absolute lg:right-8 lg:bottom-8">
+            {HERO_PRODUCE_CAROUSEL.map((slide, idx) => (
+              <button
+                key={slide.label}
+                type="button"
+                aria-label={`Show ${slide.label}`}
+                onClick={() => setActiveCarouselIdx(idx)}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  idx === activeCarouselIdx ? 'w-6 bg-[#bbefc1]' : 'w-2 bg-white/40 hover:bg-white/70'
+                }`}
               />
-              {/* Produce Carousel Overlay Strip (kept strictly over visual card so headline stays legible) */}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-3 pt-8">
-                <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-white/90">
-                  <span className="truncate">
-                    Now Highlighting: <strong className="text-amber-300">{HERO_PRODUCE_CAROUSEL[activeCarouselIdx].label}</strong>
-                  </span>
-                  <span className="text-[10px] text-white/70">Click to filter</span>
-                </div>
-                <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
-                  {HERO_PRODUCE_CAROUSEL.map((item, idx) => {
-                    const isActive = idx === activeCarouselIdx;
-                    return (
-                      <button
-                        key={item.label}
-                        type="button"
-                        onClick={() => {
-                          setActiveCarouselIdx(idx);
-                          updateFilters({ search: item.query, page: 1 });
-                          scrollToListings();
-                        }}
-                        title={item.label}
-                        className={`group flex shrink-0 items-center gap-1.5 rounded-lg border px-1.5 py-1 text-left transition-all cursor-pointer ${
-                          isActive
-                            ? 'scale-[1.03] border-amber-300 bg-white text-slate-900 shadow-sm'
-                            : 'border-white/25 bg-black/40 text-white hover:bg-black/65'
-                        }`}
-                      >
-                        <img
-                          src={item.image}
-                          alt={item.label}
-                          className="h-7 w-7 rounded-md object-cover"
-                        />
-                        <span className="whitespace-nowrap pr-1 text-[10px] font-semibold">
-                          {item.label}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
