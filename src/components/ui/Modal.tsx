@@ -38,10 +38,10 @@ export function Modal({
       aria-labelledby={title ? 'modal-title' : undefined}
     >
       <div
-        className={`relative w-full ${maxWidthClass} rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl`}
+        className={`relative flex max-h-[90vh] w-full flex-col ${maxWidthClass} rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex shrink-0 items-start justify-between gap-4">
           {title ? (
             <h2 id="modal-title" className="font-heading text-lg font-semibold text-slate-900">
               {title}
@@ -58,7 +58,7 @@ export function Modal({
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="mt-3">{children}</div>
+        <div className="mt-3 overflow-y-auto pr-1">{children}</div>
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ import { normalizeNigerianPhone } from '@/lib/format';
 import { useToast } from '@/components/ui/Toast';
 import { BrandLogo } from '@/components/auth/BrandLogo';
 
-type AccountTab = 'consumer' | 'buyer' | 'aggregator';
+type AccountTab = 'consumer' | 'buyer';
 
 const TAB_CONFIG: Record<
   AccountTab,
@@ -23,16 +23,10 @@ const TAB_CONFIG: Record<
       'Bulk agricultural procurement for food processors, feed mills, restaurants, and exporters.',
     endpoint: '/buyer/register',
   },
-  aggregator: {
-    label: 'Aggregator',
-    alertText:
-      'Field verification agents onboarding farmers, logging produce/waste, and issuing QR tickets.',
-    endpoint: '/auth/aggregator/register',
-  },
 };
 
 function parseInitialTab(param: string | null): AccountTab {
-  if (param === 'buyer' || param === 'aggregator' || param === 'consumer') {
+  if (param === 'buyer' || param === 'consumer') {
     return param;
   }
   return 'consumer';
@@ -111,10 +105,6 @@ export function GetStartedPage() {
     }
 
     const resolvedZone = (zoneChoice === '__custom__' ? customZone : zoneChoice).trim();
-    if (activeTab === 'aggregator' && resolvedZone.length < 2) {
-      setErrorMessage('Please select or enter your operational Zone / State.');
-      return;
-    }
 
     const normalizedPhone = normalizeNigerianPhone(phone);
     if (normalizedPhone && !/^(?:\+234|234|0)[789][01]\d{8}$/.test(normalizedPhone)) {
@@ -134,9 +124,6 @@ export function GetStartedPage() {
       if (activeTab === 'buyer') {
         payload.organizationName = organizationName.trim();
         if (resolvedZone.length >= 2) payload.zone = resolvedZone;
-      }
-      if (activeTab === 'aggregator') {
-        payload.zone = resolvedZone;
       }
 
       await api.post(TAB_CONFIG[activeTab].endpoint, payload);
@@ -185,7 +172,7 @@ export function GetStartedPage() {
         <div
           role="tablist"
           aria-label="Account Types"
-          className="mt-6 grid grid-cols-3 gap-1 rounded-xl border border-slate-200/70 bg-slate-100/80 p-1.5"
+          className="mt-6 grid grid-cols-2 gap-1 rounded-xl border border-slate-200/70 bg-slate-100/80 p-1.5"
         >
           {(Object.keys(TAB_CONFIG) as AccountTab[]).map((tab) => {
             const isActive = activeTab === tab;
@@ -284,8 +271,8 @@ export function GetStartedPage() {
             </div>
           )}
 
-          {/* Operational Zone / LGA for Aggregator & Corporate Buyer */}
-          {(activeTab === 'aggregator' || activeTab === 'buyer') && (
+          {/* Operational Zone / LGA for Corporate Buyer */}
+          {activeTab === 'buyer' && (
             <div className="space-y-2">
               <label
                 htmlFor="operationalZone"
@@ -438,6 +425,13 @@ export function GetStartedPage() {
             Log In
           </Link>
         </p>
+
+        <div className="mt-4 border-t border-slate-100 pt-4 text-center text-xs text-slate-500">
+          Have a Field Aggregator invite code?{' '}
+          <Link to="/aggregator/join" className="font-semibold text-[#1e4d2b] hover:underline">
+            Join with invite code
+          </Link>
+        </div>
       </div>
     </div>
   );
