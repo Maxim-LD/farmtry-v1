@@ -13,6 +13,11 @@ import {
   Ticket,
   Wallet,
 } from 'lucide-react';
+import {
+  ORDER_TRACKING_STAGES,
+  OrderTrackingStepper,
+  formatOrderStatusLabel,
+} from '@/components/orders/OrderTrackingStepper';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -32,6 +37,7 @@ import type {
   AdminDashboardData,
   AdminOrderItem,
   AdminOrdersResponse,
+  UpdateOrderStatusResponse,
 } from '@/types/api';
 
 const ORDER_STATUS_TABS = [
@@ -39,7 +45,9 @@ const ORDER_STATUS_TABS = [
   { label: 'Pending', value: 'pending' },
   { label: 'Confirmed', value: 'confirmed' },
   { label: 'Processing', value: 'processing' },
+  { label: 'At Warehouse', value: 'arrived_at_warehouse' },
   { label: 'Dispatched', value: 'dispatched' },
+  { label: 'In Transit', value: 'in_transit' },
   { label: 'Delivered', value: 'delivered' },
   { label: 'Cancelled', value: 'cancelled' },
 ];
@@ -47,7 +55,15 @@ const ORDER_STATUS_TABS = [
 function getOrderStatusTone(status: string): 'green' | 'gold' | 'red' | 'blue' | 'neutral' {
   const s = status.toLowerCase();
   if (s === 'delivered') return 'green';
-  if (s === 'confirmed' || s === 'processing' || s === 'dispatched') return 'blue';
+  if (
+    s === 'confirmed' ||
+    s === 'processing' ||
+    s === 'arrived_at_warehouse' ||
+    s === 'dispatched' ||
+    s === 'in_transit'
+  ) {
+    return 'blue';
+  }
   if (s === 'pending') return 'gold';
   if (s === 'cancelled') return 'red';
   return 'neutral';
@@ -78,6 +94,47 @@ export function AdminTransactionsPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const [selectedOrder, setSelectedOrder] = useState<AdminOrderItem | null>(null);
+  const [nextTrackingStatus, setNextTrackingStatus] = useState('confirmed');
+  const [trackingLocation, setTrackingLocation] = useState('');
+  const [trackingNote, setTrackingNote] = useState('');
+  const [isUpdatingTracking, setIsUpdatingTracking] = useState(false);
+
+  useEffect(() => {
+    if (selectedOrder) {
+      setNextTrackingStatus(selectedOrder.status);
+      setTrackingLocation('');
+      setTrackingNote('');
+    }
+  }, [selectedOrder?.id]);
+
+  const handleUpdateOrderTracking = async () => {
+    if (!selectedOrder) return;
+    setIsUpdatingTracking(true);
+    try {
+      const res = await api.patch<UpdateOrderStatusResponse>(
+        `/admin/orders/${selectedOrder.id}/status`,
+        {
+          status: nextTrackingStatus,
+          location: trackingLocation.trim() || undefined,
+          note: trackingNote.trim() || undefined,
+        },
+      );
+      showToast(res.data?.message || 'Order tracking stage updated.', 'success');
+      setSelectedOrder({
+        ...selectedOrder,
+        status: res.data?.status ?? nextTrackingStatus,
+        trackingHistory: res.data?.trackingHistory ?? selectedOrder.trackingHistory,
+      });
+      await fetchOrders();
+    } catch (err) {
+      showToast(
+        err instanceof ApiClientError ? err.message : 'Unable to update tracking stage.',
+        'error',
+      );
+    } finally {
+      setIsUpdatingTracking(false);
+    }
+  };
 
   const fetchOrders = useCallback(async () => {
     setIsLoading(true);
@@ -453,7 +510,7 @@ export function AdminTransactionsPage() {
         isOpen={Boolean(selectedOrder)}
         onClose={() => setSelectedOrder(null)}
         title="Transaction & Order Record"
-        maxWidthClass="max-w-md"
+        maxWidthClass="max-w-xl"
       >
         {selectedOrder && (
           <div className="space-y-4 text-sm">
@@ -474,7 +531,7 @@ export function AdminTransactionsPage() {
                 <dt className="text-slate-400">Fulfillment Status</dt>
                 <dd className="mt-1">
                   <Badge tone={getOrderStatusTone(selectedOrder.status)}>
-                    {selectedOrder.status.toUpperCase()}
+                    {formatOrderStatusLabel(selectedOrder.status).toUpperCase()}
                   </Badge>
                 </dd>
               </div>
@@ -528,8 +585,80 @@ export function AdminTransactionsPage() {
               </div>
             </dl>
 
+            <OrderTrackingStepper
+              status={selectedOrder.status}
+              trackingHistory={selectedOrder.trackingHistory}
+              compact
+            />
+
+            {selectedOrder.status !== 'cancelled' && selectedOrder.status !== 'delivered' && (
+              <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-3.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-bold uppercase tracking-wider text-slate-600">
+                    Update Tracking Stage
+                  </p>
+                  <span className="text-[11px] text-slate-500">
+                    Delivery is confirmed by buyer or consumer
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                      Next Stage
+                    </label>
+                    <select
+                      value={nextTrackingStatus}
+                      onChange={(e) => setNextTrackingStatus(e.target.value)}
+                      className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 focus:border-[#1e4d2b] focus:outline-none"
+                    >
+                      <option value="pending">Pending Confirmation</option>
+                      {ORDER_TRACKING_STAGES.filter((s) => s.key !== 'delivered').map((stage) => (
+                        <option key={stage.key} value={stage.key}>
+                          {stage.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                      Hub / Location (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={trackingLocation}
+                      onChange={(e) => setTrackingLocation(e.target.value)}
+                      placeholder="e.g. Ibadan Aggregation Hub"
+                      className="h-9 w-full rounded-lg border border-slate-200 px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                      Update Note (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={trackingNote}
+                      onChange={(e) => setTrackingNote(e.target.value)}
+                      placeholder="e.g. Produce quality-checked and loaded onto truck"
+                      className="h-9 w-full rounded-lg border border-slate-200 px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none"
+                    />
+                  </div>
+                </div>
+                <div className="flex justify-end">
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    isLoading={isUpdatingTracking}
+                    onClick={() => void handleUpdateOrderTracking()}
+                  >
+                    Save Stage Update
+                  </Button>
+                </div>
+              </div>
+            )}
+
             <div className="flex justify-end">
-              <Button variant="primary" size="sm" onClick={() => setSelectedOrder(null)}>
+              <Button variant="outline" size="sm" onClick={() => setSelectedOrder(null)}>
                 Close
               </Button>
             </div>

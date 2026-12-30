@@ -189,20 +189,22 @@ export function AdminDashboardPage() {
         <Card className="flex flex-col justify-between p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-medium text-slate-500">Paid Volume &amp; Platform Fee</p>
+              <p className="text-xs font-medium text-slate-500">Gross Merchandise Value (GMV)</p>
               <p className="mt-2 font-heading text-3xl font-bold text-slate-900">
-                {formatNgn(analytics?.financials.totalOrderRevenue)}
+                {formatNgn(analytics?.financials.gmv ?? analytics?.financials.totalOrderRevenue)}
               </p>
             </div>
             <span className="rounded-xl bg-[#F2F8F3] p-2.5 text-[#164225]">
               <Wallet className="h-5 w-5" />
             </span>
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-1 text-xs text-slate-500">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs text-slate-500">
             <span className="font-semibold text-[#164225]">
-              Platform Rev: {formatNgn(analytics?.financials.platformRevenue)}
+              Commission: {formatNgn(analytics?.financials.platformRevenue)}
             </span>
-            <span>Pending Comm: {formatNgn(analytics?.financials.pendingAggregatorCommissions)}</span>
+            <span className="font-semibold text-amber-700">
+              Ad Rev: {formatNgn(analytics?.financials.sponsoredRevenue ?? 0)}
+            </span>
           </div>
         </Card>
 
@@ -230,21 +232,93 @@ export function AdminDashboardPage() {
             <div>
               <p className="text-xs font-medium text-slate-500">Registered Ecosystem</p>
               <p className="mt-2 font-heading text-3xl font-bold text-slate-900">
-                {totalEcosystemUsers}
+                {dashboard?.users?.total ?? totalEcosystemUsers}
               </p>
             </div>
             <span className="rounded-xl bg-sky-50 p-2.5 text-sky-700">
               <Users className="h-5 w-5" />
             </span>
           </div>
-          <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
-            <span>
-              {usersStats?.totalFarmers ?? 0} farmers • {usersStats?.totalAggregators ?? 0} aggs
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-1 text-xs text-slate-500">
+            <span className="font-semibold text-sky-700">
+              +{dashboard?.users?.newSignupsLast7d ?? usersStats?.newSignupsLast7d ?? 0} signups (7d)
             </span>
             <span>
-              DAU {usersStats?.dau ?? 0} • MAU {usersStats?.mau ?? 0}
+              24h logins: {dashboard?.users?.activeLoginsLast24h ?? usersStats?.dau ?? 0} • MAU{' '}
+              {usersStats?.mau ?? 0}
             </span>
           </div>
+        </Card>
+      </div>
+
+      {/* BRD Revenue Quality, Marketplace Efficiency & Activation Strip */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Card className="p-4">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Unit Economics
+          </p>
+          <div className="mt-2 flex items-baseline justify-between">
+            <span className="font-heading text-xl font-bold text-slate-900">
+              {formatNgn(analytics?.financials.averageOrderValue ?? 0)}
+            </span>
+            <Badge tone="green">
+              {(analytics?.financials.takeRatePercent ?? 0).toFixed(2)}% Take Rate
+            </Badge>
+          </div>
+          <p className="mt-1 text-xs text-slate-500">
+            Avg Order Value &bull; {analytics?.financials.paidOrdersCount ?? 0} settled orders
+          </p>
+        </Card>
+
+        <Card className="p-4">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Marketplace Reliability
+          </p>
+          <div className="mt-2 flex items-baseline justify-between">
+            <span className="font-heading text-xl font-bold text-slate-900">
+              {(analytics?.efficiency?.orderCancellationRatePercent ?? 0).toFixed(1)}% Cancel
+            </span>
+            <span className="text-xs font-semibold text-amber-700">
+              {(analytics?.efficiency?.disputeRatePercent ?? 0).toFixed(1)}% Dispute
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-slate-500">
+            Repeat buyer rate: {(analytics?.efficiency?.repeatBuyerRatePercent ?? 0).toFixed(1)}%
+          </p>
+        </Card>
+
+        <Card className="p-4">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Farmer Activation
+          </p>
+          <div className="mt-2 flex items-baseline justify-between">
+            <span className="font-heading text-xl font-bold text-[#164225]">
+              {analytics?.activation?.activatedSuppliers ?? 0} Farmers
+            </span>
+            <span className="text-xs font-semibold text-slate-600">
+              {analytics?.activation?.activatedAggregators ?? 0} Aggregators
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-slate-500">
+            Farmers with verified produce/waste intake
+          </p>
+        </Card>
+
+        <Card className="p-4">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Buyer Activation &amp; Payouts
+          </p>
+          <div className="mt-2 flex items-baseline justify-between">
+            <span className="font-heading text-xl font-bold text-slate-900">
+              {analytics?.activation?.activatedBuyers ?? 0} Buyers
+            </span>
+            <span className="text-xs font-semibold text-emerald-700">
+              Comm Due: {formatNgn(analytics?.financials.pendingAggregatorCommissions)}
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-slate-500">
+            Buyers with at least one completed purchase
+          </p>
         </Card>
       </div>
 

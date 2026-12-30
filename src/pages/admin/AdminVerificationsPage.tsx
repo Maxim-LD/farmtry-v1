@@ -26,7 +26,7 @@ import { Modal } from '@/components/ui/Modal';
 import { Spinner } from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
 import { ApiClientError, api } from '@/lib/api';
-import { formatDate, formatDateTime, formatNgn, formatWeightKg } from '@/lib/format';
+import { formatDate, formatDateTime, formatNgn, formatWeightKg, resolveMediaUrl } from '@/lib/format';
 import type {
   AdminDashboardData,
   AdminIntakeLogItem,
@@ -48,9 +48,9 @@ function isWastePipeline(pipeline: string): boolean {
 }
 
 function resolveLogPhoto(log: AdminIntakeLogItem): string {
-  const url = log.photoUrl?.trim();
-  if (url && (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:'))) {
-    return url;
+  const resolved = resolveMediaUrl(log.photoUrl);
+  if (resolved) {
+    return resolved;
   }
   return isWastePipeline(log.pipeline) ? fallbackWaste : fallbackProduce;
 }
@@ -98,6 +98,7 @@ export function AdminVerificationsPage() {
   // Verify Intake Log modal state
   const [verifyLog, setVerifyLog] = useState<AdminIntakeLogItem | null>(null);
   const [pricingMode, setPricingMode] = useState<'ratePerKg' | 'amount'>('ratePerKg');
+  const [previewMedia, setPreviewMedia] = useState<{ url: string; title: string } | null>(null);
   const [ratePerKg, setRatePerKg] = useState('450');
   const [flatAmount, setFlatAmount] = useState('');
   const [expiresInDays, setExpiresInDays] = useState('30');
@@ -482,14 +483,26 @@ export function AdminVerificationsPage() {
                 return (
                   <Card key={log.id} className="flex flex-col justify-between gap-4 p-5">
                     <div className="flex gap-4">
-                      <img
-                        src={resolveLogPhoto(log)}
-                        alt={log.category}
-                        onError={(e) => {
-                          e.currentTarget.src = isWaste ? fallbackWaste : fallbackProduce;
-                        }}
-                        className="h-24 w-24 shrink-0 rounded-xl border border-slate-200 object-cover"
-                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewMedia({
+                            url: resolveLogPhoto(log),
+                            title: `${log.category} Batch Photo`,
+                          })
+                        }
+                        title="Click to inspect full-size photo"
+                        className="shrink-0 overflow-hidden rounded-xl border border-slate-200 hover:opacity-90 cursor-pointer"
+                      >
+                        <img
+                          src={resolveLogPhoto(log)}
+                          alt={log.category}
+                          onError={(e) => {
+                            e.currentTarget.src = isWaste ? fallbackWaste : fallbackProduce;
+                          }}
+                          className="h-24 w-24 object-cover"
+                        />
+                      </button>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <Badge tone={isWaste ? 'gold' : 'green'}>
@@ -697,17 +710,21 @@ export function AdminVerificationsPage() {
                           </dl>
 
                           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                            {item.governmentIdPhotoUrl ? (
-                              <a
-                                href={item.governmentIdPhotoUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-xs font-medium text-[#164225] hover:underline"
+                            {resolveMediaUrl(item.governmentIdPhotoUrl) ? (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setPreviewMedia({
+                                    url: resolveMediaUrl(item.governmentIdPhotoUrl)!,
+                                    title: `${label} — Government ID Document`,
+                                  })
+                                }
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-[#164225] hover:underline cursor-pointer"
                               >
-                                View ID Photo <ExternalLink className="h-3 w-3" />
-                              </a>
+                                Inspect ID Document <ExternalLink className="h-3 w-3" />
+                              </button>
                             ) : (
-                              <span />
+                              <span className="text-xs text-slate-400">No ID photo uploaded</span>
                             )}
 
                             <div className="flex items-center gap-2">
@@ -1190,6 +1207,47 @@ export function AdminVerificationsPage() {
                 onClick={handleConfirmReject}
               >
                 Confirm Rejection
+              </Button>
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      {/* KYC & Batch Photo Inspection Lightbox Modal */}
+      <Modal
+        isOpen={Boolean(previewMedia)}
+        onClose={() => setPreviewMedia(null)}
+        title={previewMedia?.title || 'Document Preview'}
+        maxWidthClass="max-w-2xl"
+      >
+        {previewMedia && (
+          <div className="space-y-4">
+            {previewMedia.url.toLowerCase().endsWith('.pdf') ? (
+              <iframe
+                src={previewMedia.url}
+                title={previewMedia.title}
+                className="h-[65vh] w-full rounded-xl border border-slate-200"
+              />
+            ) : (
+              <div className="flex max-h-[65vh] items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-2">
+                <img
+                  src={previewMedia.url}
+                  alt={previewMedia.title}
+                  className="max-h-[62vh] w-auto rounded-lg object-contain"
+                />
+              </div>
+            )}
+            <div className="flex items-center justify-between gap-2">
+              <a
+                href={previewMedia.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#164225] hover:underline"
+              >
+                Open Original in New Tab <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+              <Button variant="outline" size="sm" onClick={() => setPreviewMedia(null)}>
+                Close
               </Button>
             </div>
           </div>
