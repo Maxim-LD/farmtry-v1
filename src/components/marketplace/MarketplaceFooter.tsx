@@ -36,11 +36,11 @@ export function MarketplaceFooter() {
                   Corporate Buyer Suite
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link to="/aggregator" className="hover:text-white">
                   Aggregator Hub
                 </Link>
-              </li>
+              </li> */}
               <li>
                 <Link to="/?pipeline=waste" className="hover:text-white">
                   Agri Waste Exchange
@@ -74,12 +74,12 @@ export function MarketplaceFooter() {
             </h3>
             <ul className="space-y-2 text-xs text-emerald-100/80">
               <li>Direct Support: +234 809 409 1115</li>
-              <li>Email: farmtry@gmail.com</li>
-              <li>
+              <li>Email: farmtrytech@gmail.com</li>
+              {/* <li>
                 <Link to="/admin/login" className="hover:text-white">
                   Admin Portal
                 </Link>
-              </li>
+              </li> */}
               <li>Official Hours: 08:00 – 22:00 WAT</li>
             </ul>
           </div>
