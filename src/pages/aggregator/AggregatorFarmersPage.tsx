@@ -89,6 +89,7 @@ export function AggregatorFarmersPage() {
   // Wizard state
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [farmName, setFarmName] = useState('');
   const [preferredLanguage, setPreferredLanguage] = useState('en');
   const [farmLocation, setFarmLocation] = useState('');
@@ -269,6 +270,11 @@ export function AggregatorFarmersPage() {
       showToast('Enter a valid Nigerian phone number (e.g. 08031234567).', 'error');
       return false;
     }
+    const cleanEmail = email.trim();
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      showToast('Enter a valid email address or leave it blank.', 'error');
+      return false;
+    }
     return true;
   };
 
@@ -299,6 +305,7 @@ export function AggregatorFarmersPage() {
       firstName,
       lastName,
       phone: normalizedPhone,
+      ...(email.trim() ? { email: email.trim().toLowerCase() } : {}),
       farmLocation: farmLocation.trim(),
       ...(farmName.trim() ? { farmName: farmName.trim() } : {}),
       ...(zone.trim() ? { zone: zone.trim() } : {}),
@@ -453,6 +460,13 @@ export function AggregatorFarmersPage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               required
+            />
+            <Input
+              label="Email Address (optional)"
+              type="email"
+              placeholder="e.g. farmer@email.com (leave blank if none)"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
             <Input
               label="Farm or Cooperative Name (optional)"

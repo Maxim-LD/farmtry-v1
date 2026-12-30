@@ -12,18 +12,24 @@ import type { EnquiriesResponse, EnquiryItem, Order } from '@/types/api';
 const STATUS_TABS = [
   { label: 'All Enquiries', value: '' },
   { label: 'Open', value: 'open' },
-  { label: 'Quoted', value: 'quoted' },
+  { label: 'Quoted', value: 'responded' },
   { label: 'Accepted', value: 'accepted' },
-  { label: 'Rejected', value: 'rejected' },
+  { label: 'Declined', value: 'declined' },
 ];
 
 function getEnquiryTone(status: string): 'green' | 'gold' | 'blue' | 'red' | 'neutral' {
   const s = status.toLowerCase();
   if (s === 'accepted') return 'green';
-  if (s === 'quoted') return 'blue';
+  if (s === 'responded' || s === 'quoted') return 'blue';
   if (s === 'open') return 'gold';
-  if (s === 'rejected' || s === 'cancelled') return 'red';
+  if (s === 'declined' || s === 'rejected' || s === 'cancelled') return 'red';
   return 'neutral';
+}
+
+function getEnquiryLabel(status: string): string {
+  const s = status.toLowerCase();
+  if (s === 'responded') return 'QUOTED';
+  return status.toUpperCase();
 }
 
 export function BuyerEnquiriesPage() {
@@ -169,7 +175,7 @@ export function BuyerEnquiriesPage() {
           {visibleEnquiries.map((enq) => {
             const st = enq.status.toLowerCase();
             const isOpen = st === 'open';
-            const isQuoted = st === 'quoted';
+            const isQuoted = st === 'responded' || st === 'quoted';
 
             return (
               <div
@@ -182,7 +188,7 @@ export function BuyerEnquiriesPage() {
                       <span className="font-mono text-xs font-bold text-[#143d23]">
                         {formatShortRef('ENQ', enq.id)}
                       </span>
-                      <Badge tone={getEnquiryTone(enq.status)}>{enq.status.toUpperCase()}</Badge>
+                      <Badge tone={getEnquiryTone(enq.status)}>{getEnquiryLabel(enq.status)}</Badge>
                     </div>
                     <p className="mt-1 text-xs text-slate-500">
                       Listing{' '}

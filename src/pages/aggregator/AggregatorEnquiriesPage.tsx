@@ -13,17 +13,17 @@ import type { EnquiriesResponse, EnquiryItem } from '@/types/api';
 const STATUS_TABS = [
   { label: 'All Enquiries', value: '' },
   { label: 'Open', value: 'open' },
-  { label: 'Quoted', value: 'quoted' },
+  { label: 'Quoted', value: 'responded' },
   { label: 'Accepted', value: 'accepted' },
-  { label: 'Rejected', value: 'rejected' },
+  { label: 'Declined', value: 'declined' },
 ];
 
 function getEnquiryTone(status: string): 'green' | 'gold' | 'blue' | 'red' | 'neutral' {
   const s = status.toLowerCase();
   if (s === 'accepted') return 'green';
-  if (s === 'quoted') return 'blue';
+  if (s === 'responded' || s === 'quoted') return 'blue';
   if (s === 'open') return 'gold';
-  if (s === 'rejected' || s === 'cancelled') return 'red';
+  if (s === 'declined' || s === 'rejected' || s === 'cancelled') return 'red';
   return 'neutral';
 }
 
