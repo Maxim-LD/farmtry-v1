@@ -4,6 +4,7 @@ import { CartProvider } from '@/context/CartContext';
 import { ToastProvider } from '@/components/ui/Toast';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { GetStartedPage } from '@/pages/auth/GetStartedPage';
+import { AggregatorJoinPage } from '@/pages/auth/AggregatorJoinPage';
 import { LoginPage } from '@/pages/auth/LoginPage';
 import { VerifyOtpPage } from '@/pages/auth/VerifyOtpPage';
 import { AccountVerifiedPage } from '@/pages/auth/AccountVerifiedPage';
@@ -20,6 +21,7 @@ import { BuyerDashboardPage } from '@/pages/buyer/BuyerDashboardPage';
 import { BuyerListingsPage } from '@/pages/buyer/BuyerListingsPage';
 import { BuyerListingDetailPage } from '@/pages/buyer/BuyerListingDetailPage';
 import { BuyerMatchesPage } from '@/pages/buyer/BuyerMatchesPage';
+import { BuyerEnquiriesPage } from '@/pages/buyer/BuyerEnquiriesPage';
 import { BuyerQrScannerPage } from '@/pages/buyer/BuyerQrScannerPage';
 import { BuyerOrdersPage } from '@/pages/buyer/BuyerOrdersPage';
 import { BuyerProfilePage } from '@/pages/buyer/BuyerProfilePage';
@@ -29,6 +31,8 @@ import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
 import { AdminUsersPage } from '@/pages/admin/AdminUsersPage';
 import { AdminFarmersPage } from '@/pages/admin/AdminFarmersPage';
 import { AdminVerificationsPage } from '@/pages/admin/AdminVerificationsPage';
+import { AdminInvitesPage } from '@/pages/admin/AdminInvitesPage';
+import { AdminPromotionsPage } from '@/pages/admin/AdminPromotionsPage';
 import { AdminTransactionsPage } from '@/pages/admin/AdminTransactionsPage';
 import { AdminMatchesPage } from '@/pages/admin/AdminMatchesPage';
 import { AdminDisputesPage } from '@/pages/admin/AdminDisputesPage';
@@ -39,6 +43,8 @@ import { AggregatorHomePage } from '@/pages/aggregator/AggregatorHomePage';
 import { AggregatorVerificationsPage } from '@/pages/aggregator/AggregatorVerificationsPage';
 import { AggregatorNewLogPage } from '@/pages/aggregator/AggregatorNewLogPage';
 import { AggregatorMatchesPage } from '@/pages/aggregator/AggregatorMatchesPage';
+import { AggregatorEnquiriesPage } from '@/pages/aggregator/AggregatorEnquiriesPage';
+import { AggregatorPromotionsPage } from '@/pages/aggregator/AggregatorPromotionsPage';
 import { AggregatorEarningsPage } from '@/pages/aggregator/AggregatorEarningsPage';
 import { AggregatorFarmersPage } from '@/pages/aggregator/AggregatorFarmersPage';
 import { AggregatorProfilePage } from '@/pages/aggregator/AggregatorProfilePage';
@@ -59,6 +65,7 @@ export function App() {
 
               {/* Phase 2: Unified Web Authentication */}
               <Route path="/get-started" element={<GetStartedPage />} />
+              <Route path="/aggregator/join" element={<AggregatorJoinPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/verify-otp" element={<VerifyOtpPage />} />
               <Route path="/account-verified" element={<AccountVerifiedPage />} />
@@ -76,6 +83,7 @@ export function App() {
                 <Route path="listings" element={<BuyerListingsPage />} />
                 <Route path="listings/:id" element={<BuyerListingDetailPage />} />
                 <Route path="matches" element={<BuyerMatchesPage />} />
+                <Route path="enquiries" element={<BuyerEnquiriesPage />} />
                 <Route path="qr-scanner" element={<BuyerQrScannerPage />} />
                 <Route path="orders" element={<BuyerOrdersPage />} />
                 <Route path="profile" element={<BuyerProfilePage />} />
@@ -97,6 +105,8 @@ export function App() {
                 <Route path="users" element={<AdminUsersPage />} />
                 <Route path="farmers" element={<AdminFarmersPage />} />
                 <Route path="verifications" element={<AdminVerificationsPage />} />
+                <Route path="invites" element={<AdminInvitesPage />} />
+                <Route path="promotions" element={<AdminPromotionsPage />} />
                 <Route path="transactions" element={<AdminTransactionsPage />} />
                 <Route path="matches" element={<AdminMatchesPage />} />
                 <Route path="disputes" element={<AdminDisputesPage />} />
@@ -120,6 +130,8 @@ export function App() {
                 <Route path="verifications" element={<AggregatorVerificationsPage />} />
                 <Route path="verifications/new" element={<AggregatorNewLogPage />} />
                 <Route path="matches" element={<AggregatorMatchesPage />} />
+                <Route path="enquiries" element={<AggregatorEnquiriesPage />} />
+                <Route path="promotions" element={<AggregatorPromotionsPage />} />
                 <Route path="earnings" element={<AggregatorEarningsPage />} />
                 <Route path="farmers" element={<AggregatorFarmersPage />} />
                 <Route path="profile" element={<AggregatorProfilePage />} />

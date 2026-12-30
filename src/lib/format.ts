@@ -101,6 +101,20 @@ export function exportRowsToCsv(
   link.download = filename;
   document.body.appendChild(link);
   link.click();
-  link.remove();
+  document.body.removeChild(link);
   URL.revokeObjectURL(objectUrl);
+}
+
+export function resolveMediaUrl(rawUrl?: string | null): string | null {
+  const trimmed = rawUrl?.trim();
+  if (!trimmed) return null;
+  if (/^(https?:|data:|blob:)/i.test(trimmed)) {
+    return trimmed;
+  }
+  const apiBase =
+    (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ||
+    'http://localhost:5001/api/v1';
+  const origin = apiBase.replace(/\/api\/v\d+\/?$/i, '').replace(/\/+$/, '');
+  const path = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return `${origin}${path}`;
 }

@@ -98,6 +98,12 @@ export interface Listing {
   photoUrls: string[];
   certificates: string[];
   status: string;
+  availabilityDate?: string;
+  priceNegotiable?: boolean;
+  isSponsored?: boolean;
+  isFeatured?: boolean;
+  promotionPriority?: number;
+  promotionExpiresAt?: string;
   sourceLogId?: string;
   aggregatorId?: string;
   latitude?: number;
@@ -151,6 +157,16 @@ export interface WishlistData {
   total: number;
 }
 
+export type CommissionPayer = 'supplier' | 'buyer' | 'split';
+
+export interface OrderTrackingEvent {
+  status: string;
+  label: string;
+  location?: string;
+  note?: string;
+  timestamp: string;
+}
+
 export interface Order {
   id: string;
   _id?: string;
@@ -165,12 +181,15 @@ export interface Order {
   subtotalAmount?: number;
   platformFeePercent?: number;
   platformFeeAmount?: number;
+  commissionPayer?: CommissionPayer | string;
+  supplierNetAmount?: number;
   totalAmount: number;
   currency?: string;
   deliveryAddress?: string;
   deliveryNotes?: string;
   qrVerifiedAt?: string;
   matchId?: string;
+  trackingHistory?: OrderTrackingEvent[];
   items: Array<{
     listingId: string;
     title: string;
@@ -316,6 +335,11 @@ export interface Dispute {
 // ─── Admin Portal DTOs (Phase 5) ─────────────────────────────────────────────
 
 export interface AdminDashboardData {
+  users?: {
+    total: number;
+    newSignupsLast7d: number;
+    activeLoginsLast24h: number;
+  };
   listings: {
     active: number;
     outOfStock: number;
@@ -343,6 +367,9 @@ export interface AdminAnalyticsData {
     totalBuyers: number;
     totalDealers: number;
     totalConsumers: number;
+    newSignupsToday?: number;
+    newSignupsLast7d?: number;
+    newSignupsLast30d?: number;
     dau: number;
     mau: number;
   };
@@ -353,13 +380,27 @@ export interface AdminAnalyticsData {
     recoveredWasteKg: number;
   };
   financials: {
+    gmv?: number;
     totalOrderRevenue: number;
     platformRevenue?: number;
+    sponsoredRevenue?: number;
+    averageOrderValue?: number;
+    takeRatePercent?: number;
     pendingAggregatorCommissions?: number;
     paidOrdersCount: number;
     voucherRedemptionTotal: number;
     avgFarmerEarnings: number;
     avgAggregatorEarnings: number;
+  };
+  efficiency?: {
+    orderCancellationRatePercent: number;
+    disputeRatePercent: number;
+    repeatBuyerRatePercent: number;
+  };
+  activation?: {
+    activatedSuppliers: number;
+    activatedAggregators: number;
+    activatedBuyers: number;
   };
   geographicBreakdown: Array<{
     zone: string;
@@ -540,6 +581,8 @@ export interface AdminOrderItem {
   buyerId: string;
   subtotalAmount?: number;
   platformFeeAmount?: number;
+  commissionPayer?: CommissionPayer | string;
+  supplierNetAmount?: number;
   totalAmount: number;
   currency: string;
   status: string;
@@ -548,7 +591,24 @@ export interface AdminOrderItem {
   deliveryAddress?: string;
   qrVerifiedAt?: string;
   commissionReleasedAt?: string;
+  escrowReleasedAt?: string;
+  trackingHistory?: OrderTrackingEvent[];
   createdAt: string;
+}
+
+export interface UpdateOrderStatusPayload {
+  status: string;
+  location?: string;
+  note?: string;
+}
+
+export interface UpdateOrderStatusResponse {
+  id: string;
+  orderNumber: string;
+  status: string;
+  trackingHistory: OrderTrackingEvent[];
+  auditRef: string;
+  message: string;
 }
 
 export interface AdminOrdersResponse {
@@ -832,5 +892,81 @@ export interface UpdateFarmerPayload {
 
 export interface AggregatorFarmersResponse {
   farmers: AggregatorFarmerItem[];
+  total: number;
+}
+
+// ─── BRD Alignment DTOs (Invites, Enquiries, Promotions) ──────────────────────
+
+export type InviteStatus = 'pending' | 'used' | 'revoked' | 'expired';
+
+export interface AggregatorInviteItem {
+  id: string;
+  code: string;
+  email?: string;
+  zone?: string;
+  status: InviteStatus | string;
+  expiresAt: string;
+  usedBy?: string;
+  usedAt?: string;
+  createdAt: string;
+}
+
+export interface AggregatorInvitesResponse {
+  invites: AggregatorInviteItem[];
+  total: number;
+  page?: number;
+  limit?: number;
+}
+
+export type EnquiryStatus = 'open' | 'quoted' | 'accepted' | 'rejected' | 'cancelled';
+
+export interface EnquiryItem {
+  id: string;
+  buyerId: string;
+  listingId: string;
+  aggregatorId?: string;
+  requestedQuantity: number;
+  proposedPricePerUnit?: number;
+  buyerMessage?: string;
+  agreedQuantity?: number;
+  agreedPricePerUnit?: number;
+  supplierResponse?: string;
+  deliveryAddress: string;
+  collectionDate?: string;
+  status: EnquiryStatus | string;
+  orderId?: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export interface EnquiriesResponse {
+  enquiries: EnquiryItem[];
+  total: number;
+}
+
+export type PromotionType = 'sponsored_listing' | 'featured_product' | 'promotional_campaign';
+export type PromotionStatus = 'pending' | 'active' | 'expired' | 'rejected';
+
+export interface PromotionCampaignItem {
+  id: string;
+  listingId: string;
+  aggregatorId: string;
+  type: PromotionType | string;
+  priority: number;
+  amountPaid: number;
+  currency: string;
+  durationDays: number;
+  startsAt?: string;
+  endsAt?: string;
+  status: PromotionStatus | string;
+  rejectionReason?: string;
+  impressions: number;
+  clicks: number;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export interface PromotionsResponse {
+  campaigns: PromotionCampaignItem[];
   total: number;
 }
