@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -165,7 +165,7 @@ export function BuyerListingDetailPage() {
     setQuoteOpen(true);
   };
 
-  const handleRequestQuote = async (e: FormEvent) => {
+  const handleRequestQuote = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!listing) return;
 
@@ -219,7 +219,7 @@ export function BuyerListingDetailPage() {
         <p className="mt-1 text-xs text-slate-500">{errorMessage}</p>
         <Link
           to="/buyer/listings"
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#1e4d2b] px-4 py-2 text-xs font-semibold text-white"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-brand-primary px-4 py-2 text-xs font-semibold text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Listings</span>
@@ -240,7 +240,7 @@ export function BuyerListingDetailPage() {
       <div className="flex items-center justify-between">
         <Link
           to="/buyer/listings"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 hover:text-[#1e4d2b]"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 hover:text-brand-primary"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Listing Details</span>
@@ -252,7 +252,7 @@ export function BuyerListingDetailPage() {
             onClick={() => void handleToggleSave()}
             aria-label={isSaved ? 'Remove from saved' : 'Save listing'}
             className={`rounded-lg p-2 transition-colors cursor-pointer ${
-              isSaved ? 'bg-brand-light text-[#1e4d2b]' : 'text-slate-500 hover:bg-white'
+              isSaved ? 'bg-brand-light text-brand-primary' : 'text-slate-500 hover:bg-white'
             }`}
           >
             <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
@@ -413,14 +413,14 @@ export function BuyerListingDetailPage() {
           <div className="space-y-4 rounded-2xl border border-slate-200 bg-[#F9FAF6] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-xs font-bold text-[#0f2a1a]">
+                <p className="text-xs font-bold text-brand-deep">
                   Order Directly from Verified Batch
                 </p>
                 <p className="text-[11px] text-slate-500">
                   Stock deducts atomically across all FarmTry channels upon order confirmation.
                 </p>
               </div>
-              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#1e4d2b] border border-slate-200">
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-primary border border-slate-200">
                 {listing.quantityAvailable} {listing.unit} remaining
               </span>
             </div>
@@ -439,7 +439,7 @@ export function BuyerListingDetailPage() {
                       max={listing.quantityAvailable}
                       value={orderQty}
                       onChange={(e) => setOrderQty(Math.max(1, Number(e.target.value) || 1))}
-                      className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 focus:border-[#1e4d2b] focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 focus:border-brand-primary focus:outline-none"
                     />
                   </div>
                   <div className="space-y-1">
@@ -452,7 +452,7 @@ export function BuyerListingDetailPage() {
                       value={deliveryAddress}
                       onChange={(e) => setDeliveryAddress(e.target.value)}
                       placeholder="Factory / Warehouse delivery address"
-                      className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#1e4d2b] focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-brand-primary focus:outline-none"
                     />
                   </div>
                 </div>
@@ -499,7 +499,7 @@ export function BuyerListingDetailPage() {
                     type="button"
                     disabled={isOrdering}
                     onClick={() => void handlePlaceOrderAndPay()}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#164225] px-4 text-xs font-semibold text-white hover:bg-[#0f2a1a] disabled:opacity-50 cursor-pointer"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#164225] px-4 text-xs font-semibold text-white hover:bg-brand-deep disabled:opacity-50 cursor-pointer"
                   >
                     <CreditCard className="h-4 w-4" />
                     <span>{isOrdering ? 'Placing Order...' : 'Place Order & Pay Now'}</span>
@@ -516,7 +516,7 @@ export function BuyerListingDetailPage() {
           {/* Match Callout */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-[#f0fdf4] p-4">
             <div>
-              <p className="text-xs font-bold text-[#0f2a1a]">
+              <p className="text-xs font-bold text-brand-deep">
                 &bull; Match with this supply pipeline
               </p>
               <p className="mt-0.5 text-xs text-emerald-800">
@@ -525,7 +525,7 @@ export function BuyerListingDetailPage() {
             </div>
             <Link
               to="/buyer/matches"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#164225] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0f2a1a]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#164225] px-4 py-2 text-xs font-semibold text-white hover:bg-brand-deep"
             >
               <Zap className="h-3.5 w-3.5" />
               <span>View Match Details</span>
@@ -539,7 +539,7 @@ export function BuyerListingDetailPage() {
               onClick={() => void handleToggleSave()}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer"
             >
-              <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current text-[#1e4d2b]' : ''}`} />
+              <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current text-brand-primary' : ''}`} />
               <span>{isSaved ? 'Saved' : 'Save'}</span>
             </button>
 
@@ -548,7 +548,7 @@ export function BuyerListingDetailPage() {
               disabled
               aria-disabled="true"
               title="Direct messaging coming soon"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#1e4d2b] px-4 text-xs font-semibold text-white opacity-75 cursor-not-allowed"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-primary px-4 text-xs font-semibold text-white opacity-75 cursor-not-allowed"
             >
               <MessageSquare className="h-4 w-4" />
               <span>Contact Supplier</span>

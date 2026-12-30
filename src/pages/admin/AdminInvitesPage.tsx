@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type SubmitEvent } from 'react';
 import {
   Ban,
   Copy,
@@ -71,7 +71,7 @@ export function AdminInvitesPage() {
     void fetchInvites();
   }, [fetchInvites]);
 
-  const handleCreateInvite = async (e: FormEvent) => {
+  const handleCreateInvite = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const daysNum = Number(expiresInDays) || 7;
     setIsCreating(true);

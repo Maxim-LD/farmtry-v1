@@ -104,18 +104,18 @@ export function WishlistPage() {
     <div className="min-h-screen bg-[#f9faf4] text-[#191c19]">
       <MarketplaceHeader />
 
-      <main className="mx-auto max-w-[1280px] px-4 py-6 pb-20 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl px-4 py-6 pb-20 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="mb-4 flex items-center gap-2 text-xs text-[#717970]">
-          <Link to="/" className="hover:text-[#1e4d2b]">
+          <Link to="/" className="hover:text-brand-primary">
             Home
           </Link>
           <span>/</span>
-          <Link to="/marketplace" className="hover:text-[#1e4d2b]">
+          <Link to="/marketplace" className="hover:text-brand-primary">
             Marketplace
           </Link>
           <span>/</span>
-          <span className="font-semibold text-[#1e4d2b]">
+          <span className="font-semibold text-brand-primary">
             My Wishlist ({wishlistItems.length} Items Saved)
           </span>
         </nav>
@@ -145,7 +145,7 @@ export function WishlistPage() {
               type="button"
               disabled={isBulkLoading || wishlistItems.length === 0}
               onClick={() => void handleMoveAllInStock()}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#1e4d2b] px-4 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-[#023616] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-[#023616] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
               <ShoppingCart className="h-3.5 w-3.5" />
               <span>Move All In-Stock to Cart</span>
@@ -207,7 +207,7 @@ export function WishlistPage() {
                 </p>
                 <Link
                   to="/"
-                  className="mt-2 rounded-lg bg-[#1e4d2b] px-5 py-2.5 text-xs font-semibold text-white"
+                  className="mt-2 rounded-lg bg-brand-primary px-5 py-2.5 text-xs font-semibold text-white"
                 >
                   Browse Marketplace
                 </Link>
@@ -236,7 +236,7 @@ export function WishlistPage() {
                           }}
                           className="h-44 w-full object-cover sm:h-48 sm:w-44"
                         />
-                        <span className="absolute top-2.5 left-2.5 rounded bg-[#1e4d2b] px-2 py-0.5 text-[10px] font-bold text-white">
+                        <span className="absolute top-2.5 left-2.5 rounded bg-brand-primary px-2 py-0.5 text-[10px] font-bold text-white">
                           Grade A
                         </span>
                       </Link>
@@ -261,7 +261,7 @@ export function WishlistPage() {
 
                           <Link
                             to={`/marketplace/${item.id}`}
-                            className="block font-heading text-lg font-bold leading-snug text-[#191c19] hover:text-[#1e4d2b]"
+                            className="block font-heading text-lg font-bold leading-snug text-[#191c19] hover:text-brand-primary"
                           >
                             {item.title}
                           </Link>
@@ -269,7 +269,7 @@ export function WishlistPage() {
                           {/* Logistics Strip */}
                           <div className="grid grid-cols-1 gap-2 rounded-xl bg-[#f3f4ef] p-3 text-xs sm:grid-cols-2">
                             <div className="flex items-center gap-2">
-                              <MapPin className="h-4 w-4 shrink-0 text-[#1e4d2b]" />
+                              <MapPin className="h-4 w-4 shrink-0 text-brand-primary" />
                               <div>
                                 <span className="block text-[10px] text-[#717970]">Origin Hub</span>
                                 <span className="font-semibold text-[#191c19]">
@@ -278,12 +278,12 @@ export function WishlistPage() {
                               </div>
                             </div>
                             <div className="flex items-center gap-2">
-                              <Clock className="h-4 w-4 shrink-0 text-[#1e4d2b]" />
+                              <Clock className="h-4 w-4 shrink-0 text-brand-primary" />
                               <div>
                                 <span className="block text-[10px] text-[#717970]">
                                   Fulfillment SLA
                                 </span>
-                                <span className="font-semibold text-[#1e4d2b]">
+                                <span className="font-semibold text-brand-primary">
                                   18–24h Regional Dispatch
                                 </span>
                               </div>
@@ -304,12 +304,12 @@ export function WishlistPage() {
                               className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                                 outOfStock
                                   ? 'bg-red-50 text-red-700'
-                                  : 'bg-[#eaf3eb] text-[#1e4d2b]'
+                                  : 'bg-[#eaf3eb] text-brand-primary'
                               }`}
                             >
                               <span
                                 className={`h-1.5 w-1.5 rounded-full ${
-                                  outOfStock ? 'bg-red-600' : 'bg-[#63af32]'
+                                  outOfStock ? 'bg-red-600' : 'bg-brand-leaf'
                                 }`}
                               />
                               {outOfStock
@@ -322,7 +322,7 @@ export function WishlistPage() {
                             type="button"
                             disabled={isBusy || outOfStock}
                             onClick={() => void handleMoveToCart(item.id, item.title)}
-                            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#023616] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#1e4d2b] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#023616] px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-primary disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                           >
                             <ShoppingCart className="h-3.5 w-3.5" />
                             <span>{outOfStock ? 'Out of Stock' : 'Move to Cart'}</span>
@@ -340,7 +340,7 @@ export function WishlistPage() {
           <aside className="lg:col-span-4">
             <div className="sticky top-6 space-y-5 rounded-2xl border border-slate-200/70 bg-white p-6 shadow-2xs">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf3eb] text-[#1e4d2b]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf3eb] text-brand-primary">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div>
@@ -353,7 +353,7 @@ export function WishlistPage() {
 
               <div className="space-y-4 text-xs">
                 <div className="flex items-start gap-2.5">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1e4d2b]" />
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
                   <div>
                     <p className="font-semibold text-[#191c19]">100% Spoilage Replacement</p>
                     <p className="mt-0.5 leading-relaxed text-[#414941]">
@@ -364,7 +364,7 @@ export function WishlistPage() {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1e4d2b]" />
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
                   <div>
                     <p className="font-semibold text-[#191c19]">Transparent Transaction</p>
                     <p className="mt-0.5 leading-relaxed text-[#414941]">
@@ -375,7 +375,7 @@ export function WishlistPage() {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <ThermometerSnowflake className="mt-0.5 h-4 w-4 shrink-0 text-[#1e4d2b]" />
+                  <ThermometerSnowflake className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
                   <div>
                     <p className="font-semibold text-[#191c19]">Cold-Chain Temperature Log</p>
                     <p className="mt-0.5 leading-relaxed text-[#414941]">

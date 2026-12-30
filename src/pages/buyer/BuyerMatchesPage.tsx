@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
@@ -125,7 +125,7 @@ export function BuyerMatchesPage() {
     }
   };
 
-  const handleReject = async (e: FormEvent) => {
+  const handleReject = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!selectedMatch) return;
     setIsRejecting(true);
@@ -192,7 +192,7 @@ export function BuyerMatchesPage() {
             onClick={() => setStatusFilter(tab.key)}
             className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               statusFilter === tab.key
-                ? 'bg-[#0f2a1a] text-white'
+                ? 'bg-brand-deep text-white'
                 : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
             }`}
           >
@@ -310,7 +310,7 @@ export function BuyerMatchesPage() {
             <div className="mt-6 space-y-3.5">
               <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200/80 p-4 sm:flex-row sm:items-center">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[#1e4d2b]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-brand-primary">
                     <Calendar className="h-4 w-4" />
                   </span>
                   <div>
@@ -331,13 +331,13 @@ export function BuyerMatchesPage() {
                     value={pickupDateInput}
                     onChange={(e) => setPickupDateInput(e.target.value)}
                     aria-label="Scheduled pickup date and time"
-                    className="h-9 rounded-lg border border-slate-200 px-3 text-xs text-slate-700 focus:border-[#1e4d2b] focus:outline-none"
+                    className="h-9 rounded-lg border border-slate-200 px-3 text-xs text-slate-700 focus:border-brand-primary focus:outline-none"
                   />
                 )}
               </div>
 
               <div className="flex items-start gap-3 rounded-xl border border-slate-200/80 p-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[#1e4d2b]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-brand-primary">
                   <MapPin className="h-4 w-4" />
                 </span>
                 <div>
@@ -355,7 +355,7 @@ export function BuyerMatchesPage() {
               {/* Match Summary Box */}
               <div className="rounded-xl border border-slate-200/80 p-4 text-xs">
                 <div className="flex items-center gap-2 font-semibold text-slate-900">
-                  <Receipt className="h-4 w-4 text-[#1e4d2b]" />
+                  <Receipt className="h-4 w-4 text-brand-primary" />
                   <span>Supply Match Summary</span>
                 </div>
                 <div className="mt-3 space-y-2 text-slate-600">
@@ -400,7 +400,7 @@ export function BuyerMatchesPage() {
                     max={selectedMatch.quantityKg}
                     value={acceptQtyInput}
                     onChange={(e) => setAcceptQtyInput(e.target.value)}
-                    className="h-9 w-28 rounded-lg border border-slate-300 bg-white px-3 text-right text-sm font-bold text-[#164225] focus:border-[#1e4d2b] focus:outline-none"
+                    className="h-9 w-28 rounded-lg border border-slate-300 bg-white px-3 text-right text-sm font-bold text-[#164225] focus:border-brand-primary focus:outline-none"
                   />
                 </div>
 
@@ -416,7 +416,7 @@ export function BuyerMatchesPage() {
                     type="button"
                     disabled={isAccepting}
                     onClick={() => void handleAccept()}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#164225] px-5 text-sm font-semibold text-white hover:bg-[#0f2a1a] disabled:opacity-60 cursor-pointer"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#164225] px-5 text-sm font-semibold text-white hover:bg-brand-deep disabled:opacity-60 cursor-pointer"
                   >
                     <span>{isAccepting ? 'Creating Order...' : 'Accept Match & Pay'}</span>
                     <ArrowRight className="h-4 w-4" />
@@ -428,7 +428,7 @@ export function BuyerMatchesPage() {
             {selectedMatch.status === 'accepted' && selectedMatch.orderId && (
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs">
                 <div>
-                  <p className="font-bold text-[#0f2a1a]">Order Generated for This Match</p>
+                  <p className="font-bold text-brand-deep">Order Generated for This Match</p>
                   <p className="text-slate-600">
                     Complete order payment or track delivery in Purchase History.
                   </p>
@@ -437,7 +437,7 @@ export function BuyerMatchesPage() {
                   type="button"
                   disabled={isOpeningOrder}
                   onClick={() => void handleOpenMatchOrder(selectedMatch.orderId!)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#164225] px-4 font-semibold text-white hover:bg-[#0f2a1a] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#164225] px-4 font-semibold text-white hover:bg-brand-deep disabled:opacity-60 cursor-pointer"
                 >
                   <CreditCard className="h-3.5 w-3.5" />
                   <span>{isOpeningOrder ? 'Loading...' : 'Pay / View Order'}</span>
@@ -464,7 +464,7 @@ export function BuyerMatchesPage() {
             value={rejectReason}
             onChange={(e) => setRejectReason(e.target.value)}
             placeholder="e.g. Warehouse capacity full until next week"
-            className="w-full rounded-lg border border-slate-300 p-3 text-sm focus:border-[#1e4d2b] focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 p-3 text-sm focus:border-brand-primary focus:outline-none"
           />
           <div className="flex justify-end gap-2">
             <button

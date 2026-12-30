@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Clock, Eye, EyeOff } from 'lucide-react';
 import { getDefaultRouteForRole, useAuth } from '@/context/AuthContext';
@@ -45,7 +45,7 @@ export function LoginPage() {
           ? 'Aggregator Login'
           : 'Log In';
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
     setNeedsVerification(false);
@@ -91,7 +91,7 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0f2a1a] px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-brand-deep px-4 py-10">
       <div className="flex w-full max-w-[600px] flex-col justify-between rounded-2xl bg-white p-7 shadow-xl sm:p-14">
         <div>
           <div className="flex items-center justify-between gap-4">
@@ -104,7 +104,7 @@ export function LoginPage() {
             </Link>
             <Link to="/" className="inline-flex items-center gap-2">
               <BrandLogo size="sm" />
-              <span className="font-sans text-sm font-bold text-[#1e4d2b]">FarmTry</span>
+              <span className="font-sans text-sm font-bold text-brand-primary">FarmTry</span>
             </Link>
           </div>
 
@@ -205,7 +205,7 @@ export function LoginPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex h-11 w-full items-center justify-center rounded-lg bg-[#163e26] px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#0f2a1a] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                className="flex h-11 w-full items-center justify-center rounded-lg bg-[#163e26] px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
               >
                 {isSubmitting ? 'Signing in...' : 'Log In'}
               </button>
@@ -261,7 +261,7 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => setShowGoogleModal(false)}
-              className="rounded-lg bg-[#163e26] px-4 py-2 text-sm font-medium text-white hover:bg-[#0f2a1a] cursor-pointer"
+              className="rounded-lg bg-[#163e26] px-4 py-2 text-sm font-medium text-white hover:bg-brand-deep cursor-pointer"
             >
               Got it
             </button>

@@ -125,15 +125,15 @@ export function CartPage() {
     <div className="min-h-screen bg-[#f9faf4] text-[#191c19]">
       <MarketplaceHeader />
 
-      <main className="mx-auto max-w-[1280px] px-4 py-6 pb-20 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl px-4 py-6 pb-20 sm:px-6 lg:px-8">
         {/* Breadcrumb & 3-Step Order Progress */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <nav className="flex items-center gap-2 text-xs text-[#717970]">
-            <Link to="/" className="font-medium hover:text-[#1e4d2b]">
+            <Link to="/" className="font-medium hover:text-brand-primary">
               Home
             </Link>
             <span>&rsaquo;</span>
-            <Link to="/marketplace" className="font-medium hover:text-[#1e4d2b]">
+            <Link to="/marketplace" className="font-medium hover:text-brand-primary">
               Marketplace
             </Link>
             <span>&rsaquo;</span>
@@ -181,7 +181,7 @@ export function CartPage() {
                     </span>
                   </div>
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#717970]">
-                    <ShieldCheck className="h-4 w-4 text-[#1e4d2b]" />
+                    <ShieldCheck className="h-4 w-4 text-brand-primary" />
                     <span>Direct Farm-Gate Aggregated Prices</span>
                   </span>
                 </div>
@@ -231,7 +231,7 @@ export function CartPage() {
                   </p>
                   <Link
                     to="/"
-                    className="mt-2 inline-flex items-center gap-2 rounded-lg bg-[#1e4d2b] px-5 py-2.5 text-xs font-semibold text-white"
+                    className="mt-2 inline-flex items-center gap-2 rounded-lg bg-brand-primary px-5 py-2.5 text-xs font-semibold text-white"
                   >
                     <span>Browse Marketplace</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -267,7 +267,7 @@ export function CartPage() {
                                 <div className="space-y-1">
                                   <Link
                                     to={`/marketplace/${item.listingId}`}
-                                    className="font-heading text-base font-semibold text-[#191c19] hover:text-[#1e4d2b]"
+                                    className="font-heading text-base font-semibold text-[#191c19] hover:text-brand-primary"
                                   >
                                     {item.title}
                                   </Link>
@@ -326,7 +326,7 @@ export function CartPage() {
                                     type="button"
                                     disabled={isBusy}
                                     onClick={() => void handleSaveForLater(item.listingId)}
-                                    className="inline-flex items-center gap-1 font-medium text-slate-600 hover:text-[#1e4d2b] cursor-pointer"
+                                    className="inline-flex items-center gap-1 font-medium text-slate-600 hover:text-brand-primary cursor-pointer"
                                   >
                                     <Bookmark className="h-3.5 w-3.5" />
                                     <span>Save for Later</span>
@@ -352,7 +352,7 @@ export function CartPage() {
                   <div className="flex items-center justify-between pt-2 text-xs">
                     <Link
                       to="/"
-                      className="inline-flex items-center gap-1.5 font-semibold text-[#1e4d2b] hover:underline"
+                      className="inline-flex items-center gap-1.5 font-semibold text-brand-primary hover:underline"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" />
                       <span>Continue Sourcing Catalog</span>
@@ -416,7 +416,7 @@ export function CartPage() {
                       <button
                         type="button"
                         onClick={handleProceedToCheckout}
-                        className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#023616] px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1e4d2b] cursor-pointer"
+                        className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#023616] px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-primary cursor-pointer"
                       >
                         <span>Sign In to Pay &amp; Checkout</span>
                         <ArrowRight className="h-4 w-4" />
@@ -426,7 +426,7 @@ export function CartPage() {
                         <Link
                           to="/get-started"
                           state={{ from: { pathname: '/checkout' }, reason: 'checkout' }}
-                          className="font-semibold text-[#1e4d2b] underline"
+                          className="font-semibold text-brand-primary underline"
                         >
                           sign up
                         </Link>{' '}
@@ -434,7 +434,7 @@ export function CartPage() {
                         <Link
                           to="/login"
                           state={{ from: { pathname: '/checkout' }, reason: 'checkout' }}
-                          className="font-semibold text-[#1e4d2b] underline"
+                          className="font-semibold text-brand-primary underline"
                         >
                           sign in
                         </Link>
@@ -444,7 +444,7 @@ export function CartPage() {
                   ) : (
                     <Link
                       to="/checkout"
-                      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#023616] px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1e4d2b]"
+                      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#023616] px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-primary"
                     >
                       <span>Proceed to Checkout</span>
                       <ArrowRight className="h-4 w-4" />

@@ -173,9 +173,9 @@ export function AdminReportsPage() {
     {
       label: 'Field Aggregators',
       count: analytics?.users.totalAggregators ?? 0,
-      color: 'bg-[#63AF32]',
+      color: 'bg-brand-leaf',
     },
-    { label: 'Corporate Buyers', count: analytics?.users.totalBuyers ?? 0, color: 'bg-[#F9A825]' },
+    { label: 'Corporate Buyers', count: analytics?.users.totalBuyers ?? 0, color: 'bg-brand-gold' },
     { label: 'Retail Consumers', count: analytics?.users.totalConsumers ?? 0, color: 'bg-sky-600' },
     { label: 'Agro-Input Dealers', count: analytics?.users.totalDealers ?? 0, color: 'bg-slate-600' },
   ];
@@ -257,7 +257,7 @@ export function AdminReportsPage() {
                 {formatWeightKg(verifiedProduceKg)}
               </p>
             </div>
-            <span className="rounded-xl bg-[#F2F8F3] p-2.5 text-[#164225]">
+            <span className="rounded-xl bg-brand-light p-2.5 text-[#164225]">
               <Leaf className="h-5 w-5" />
             </span>
           </div>
@@ -398,7 +398,7 @@ export function AdminReportsPage() {
                     </div>
                     <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
                       <div
-                        className="h-full rounded-full bg-[#F9A825]"
+                        className="h-full rounded-full bg-brand-gold"
                         style={{ width: `${recoveredWasteKg > 0 ? Math.max(4, wasteSharePct) : 0}%` }}
                       />
                     </div>
@@ -409,7 +409,7 @@ export function AdminReportsPage() {
                 </div>
               </div>
 
-              <div className="mt-6 rounded-xl border border-[#63AF32]/30 bg-[#F2F8F3] p-4">
+              <div className="mt-6 rounded-xl border border-brand-leaf/30 bg-brand-light p-4">
                 <p className="text-xs font-semibold text-[#164225]">Marketplace Stock Summary</p>
                 <p className="mt-1 text-xs text-slate-600">
                   {dashboard?.listings.active ?? 0} active listings •{' '}

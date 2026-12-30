@@ -186,7 +186,7 @@ export function BuyerListingsPage() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-800 focus:border-[#1e4d2b] focus:outline-none"
+              className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-800 focus:border-brand-primary focus:outline-none"
             >
               <option value="newest">Newest</option>
               <option value="price_asc">Price: Low to High</option>
@@ -209,7 +209,7 @@ export function BuyerListingsPage() {
             onClick={() => updateQuery({ pipeline: tab.key || undefined, page: undefined })}
             className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               pipeline === tab.key
-                ? 'bg-[#0f2a1a] text-white'
+                ? 'bg-brand-deep text-white'
                 : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
             }`}
           >
@@ -234,7 +234,7 @@ export function BuyerListingsPage() {
           <button
             type="button"
             onClick={clearAllFilters}
-            className="ml-2 text-xs font-semibold text-[#1e4d2b] hover:underline cursor-pointer"
+            className="ml-2 text-xs font-semibold text-brand-primary hover:underline cursor-pointer"
           >
             Clear All
           </button>
@@ -259,7 +259,7 @@ export function BuyerListingsPage() {
           <button
             type="button"
             onClick={clearAllFilters}
-            className="rounded-lg bg-[#1e4d2b] px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+            className="rounded-lg bg-brand-primary px-4 py-2 text-xs font-semibold text-white cursor-pointer"
           >
             Reset Filters
           </button>
@@ -295,7 +295,7 @@ export function BuyerListingsPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         to={`/buyer/listings/${listing.id}`}
-                        className="font-heading text-base font-bold text-slate-900 hover:text-[#1e4d2b]"
+                        className="font-heading text-base font-bold text-slate-900 hover:text-brand-primary"
                       >
                         {listing.title}
                       </Link>
@@ -347,7 +347,7 @@ export function BuyerListingsPage() {
                     onClick={() => void handleToggleSave(listing.id)}
                     aria-label={isSaved ? 'Remove from saved' : 'Save listing'}
                     className={`rounded-lg p-2 transition-colors cursor-pointer ${
-                      isSaved ? 'text-[#1e4d2b] bg-brand-light' : 'text-slate-400 hover:bg-slate-100'
+                      isSaved ? 'text-brand-primary bg-brand-light' : 'text-slate-400 hover:bg-slate-100'
                     }`}
                   >
                     <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
@@ -355,7 +355,7 @@ export function BuyerListingsPage() {
 
                   <Link
                     to={`/buyer/listings/${listing.id}`}
-                    className="inline-flex h-9 items-center justify-center rounded-lg bg-[#164225] px-4 text-xs font-semibold text-white hover:bg-[#0f2a1a]"
+                    className="inline-flex h-9 items-center justify-center rounded-lg bg-[#164225] px-4 text-xs font-semibold text-white hover:bg-brand-deep"
                   >
                     View Details
                   </Link>
@@ -434,7 +434,7 @@ export function BuyerListingsPage() {
                     onChange={() =>
                       setDraftPipeline(draftPipeline === 'fresh-produce' ? '' : 'fresh-produce')
                     }
-                    className="h-4 w-4 rounded border-slate-300 text-[#0f2a1a]"
+                    className="h-4 w-4 rounded border-slate-300 text-brand-deep"
                   />
                   <span>Fresh Crops</span>
                 </label>
@@ -443,7 +443,7 @@ export function BuyerListingsPage() {
                     type="checkbox"
                     checked={draftPipeline === 'waste'}
                     onChange={() => setDraftPipeline(draftPipeline === 'waste' ? '' : 'waste')}
-                    className="h-4 w-4 rounded border-slate-300 text-[#0f2a1a]"
+                    className="h-4 w-4 rounded border-slate-300 text-brand-deep"
                   />
                   <span>Farm Waste</span>
                 </label>
@@ -459,7 +459,7 @@ export function BuyerListingsPage() {
                   value={draftCategory}
                   onChange={(e) => setDraftCategory(e.target.value)}
                   placeholder="All Categories (e.g. Maize, Cassava)"
-                  className="h-10 w-full rounded-lg border border-slate-200 px-3 text-xs text-slate-800 focus:border-[#0f2a1a] focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-slate-200 px-3 text-xs text-slate-800 focus:border-brand-deep focus:outline-none"
                 />
               </div>
 
@@ -473,7 +473,7 @@ export function BuyerListingsPage() {
                   value={draftZone}
                   onChange={(e) => setDraftZone(e.target.value)}
                   placeholder="All Locations (e.g. Oyo, Kano)"
-                  className="h-10 w-full rounded-lg border border-slate-200 px-3 text-xs text-slate-800 focus:border-[#0f2a1a] focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-slate-200 px-3 text-xs text-slate-800 focus:border-brand-deep focus:outline-none"
                 />
               </div>
 
@@ -540,7 +540,7 @@ export function BuyerListingsPage() {
                       type="checkbox"
                       checked={qualityFilter === q}
                       onChange={() => setQualityFilter(qualityFilter === q ? '' : q)}
-                      className="h-4 w-4 rounded border-slate-300 text-[#0f2a1a]"
+                      className="h-4 w-4 rounded border-slate-300 text-brand-deep"
                     />
                     <span>{q}</span>
                   </label>
@@ -557,7 +557,7 @@ export function BuyerListingsPage() {
                     type="checkbox"
                     checked={draftFeatured}
                     onChange={(e) => setDraftFeatured(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-[#0f2a1a]"
+                    className="h-4 w-4 rounded border-slate-300 text-brand-deep"
                   />
                   <span>Featured &amp; Sponsored Only</span>
                 </label>
@@ -567,7 +567,7 @@ export function BuyerListingsPage() {
             <button
               type="button"
               onClick={applyDrawerFilters}
-              className="mt-6 h-11 w-full rounded-xl bg-[#0f2a1a] text-xs font-bold uppercase tracking-wider text-white hover:bg-[#1e4d2b] cursor-pointer"
+              className="mt-6 h-11 w-full rounded-xl bg-brand-deep text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-primary cursor-pointer"
             >
               SHOW RESULTS
             </button>

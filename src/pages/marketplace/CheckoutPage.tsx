@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -97,7 +97,7 @@ export function CheckoutPage() {
     }
   };
 
-  const handleConfirmOrder = async (e: FormEvent) => {
+  const handleConfirmOrder = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
 
@@ -148,8 +148,8 @@ export function CheckoutPage() {
               <BrandLogo size="sm" />
             </span>
             <span className="font-sans text-xl font-bold tracking-[-0.5px]">
-              <span className="text-[#1e4d2b]">Farm</span>
-              <span className="text-[#63af32]">try</span>
+              <span className="text-brand-primary">Farm</span>
+              <span className="text-brand-leaf">try</span>
             </span>
           </Link>
 
@@ -157,7 +157,7 @@ export function CheckoutPage() {
             <span className="block text-[#717970]">Need assistance?</span>
             <a
               href="mailto:support@farmtry.com"
-              className="font-semibold text-[#1e4d2b] hover:underline"
+              className="font-semibold text-brand-primary hover:underline"
             >
               support@farmtry.com
             </a>
@@ -169,7 +169,7 @@ export function CheckoutPage() {
         {confirmedOrder ? (
           <div className="mx-auto max-w-2xl rounded-2xl border border-emerald-200 bg-white p-8 shadow-sm">
             <div className="flex flex-col items-center text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#eaf3eb] text-[#1e4d2b]">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#eaf3eb] text-brand-primary">
                 <CheckCircle2 className="h-9 w-9" />
               </div>
               <h1 className="mt-4 font-heading text-2xl font-bold text-[#023616]">
@@ -186,7 +186,7 @@ export function CheckoutPage() {
             <div className="mt-6 space-y-3 rounded-xl bg-[#f3f4ef] p-4 text-xs">
               <div className="flex justify-between">
                 <span className="text-[#717970]">Status</span>
-                <span className="font-bold uppercase text-[#1e4d2b]">{confirmedOrder.status}</span>
+                <span className="font-bold uppercase text-brand-primary">{confirmedOrder.status}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#717970]">Delivery Address</span>
@@ -205,7 +205,7 @@ export function CheckoutPage() {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 to="/orders"
-                className="rounded-xl bg-[#023616] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1e4d2b]"
+                className="rounded-xl bg-[#023616] px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand-primary"
               >
                 Track Order &amp; Confirm Delivery
               </Link>
@@ -240,7 +240,7 @@ export function CheckoutPage() {
             </p>
             <Link
               to="/"
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#1e4d2b] px-5 py-2.5 text-xs font-semibold text-white"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-primary px-5 py-2.5 text-xs font-semibold text-white"
             >
               Browse Marketplace
             </Link>
@@ -323,7 +323,7 @@ export function CheckoutPage() {
                           value={deliveryAddress}
                           onChange={(e) => setDeliveryAddress(e.target.value)}
                           placeholder="e.g. Plot 14, Commercial Avenue, off Bodija, Ibadan"
-                          className="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                          className="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
                         />
                       </div>
                       <div className="space-y-1">
@@ -339,7 +339,7 @@ export function CheckoutPage() {
                           value={deliveryNotes}
                           onChange={(e) => setDeliveryNotes(e.target.value)}
                           placeholder="Leave with gate security if in meeting, call on arrival"
-                          className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                          className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
                         />
                       </div>
                     </div>
@@ -383,7 +383,7 @@ export function CheckoutPage() {
                     >
                       <Building2 className="h-4 w-4" />
                       <span className="font-semibold">Bank Transfer</span>
-                      <span className="rounded bg-[#f9a825] px-1.5 py-0.5 text-[9px] font-bold text-[#0f2a1a]">
+                      <span className="rounded bg-brand-gold px-1.5 py-0.5 text-[9px] font-bold text-brand-deep">
                         Fastest
                       </span>
                     </button>
@@ -431,7 +431,7 @@ export function CheckoutPage() {
                               clearance.
                             </p>
                           </div>
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#1e4d2b]">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-brand-primary">
                             <Zap className="h-4 w-4" />
                           </span>
                         </div>
@@ -456,7 +456,7 @@ export function CheckoutPage() {
                             <button
                               type="button"
                               onClick={() => void handleCopy('7820193410', 'Account Number')}
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#023616] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1e4d2b] cursor-pointer"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#023616] px-3 py-2 text-xs font-semibold text-white hover:bg-brand-primary cursor-pointer"
                             >
                               <Copy className="h-3.5 w-3.5" />
                               <span>Copy Number</span>
@@ -537,7 +537,7 @@ export function CheckoutPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="mt-5 flex h-12 w-full items-center justify-center rounded-xl bg-[#023616] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1e4d2b] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                    className="mt-5 flex h-12 w-full items-center justify-center rounded-xl bg-[#023616] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-primary disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                   >
                     {isSubmitting
                       ? 'Confirming Payment & Order...'
@@ -546,7 +546,7 @@ export function CheckoutPage() {
                 </section>
 
                 <p className="flex items-center gap-2 text-xs text-[#414941]">
-                  <Mail className="h-4 w-4 text-[#1e4d2b]" />
+                  <Mail className="h-4 w-4 text-brand-primary" />
                   <span>Instant Receipt sent to WhatsApp &amp; Email</span>
                 </p>
               </div>
@@ -658,15 +658,15 @@ export function CheckoutPage() {
                   </p>
                   <ul className="space-y-2.5 text-xs text-[#414941]">
                     <li className="flex items-center gap-2.5">
-                      <Snowflake className="h-4 w-4 text-[#1e4d2b]" />
+                      <Snowflake className="h-4 w-4 text-brand-primary" />
                       <span>4&deg;C Reefer Controlled</span>
                     </li>
                     <li className="flex items-center gap-2.5">
-                      <Scale className="h-4 w-4 text-[#1e4d2b]" />
+                      <Scale className="h-4 w-4 text-brand-primary" />
                       <span>Tare Weight Calibrated</span>
                     </li>
                     <li className="flex items-center gap-2.5">
-                      <FileCheck2 className="h-4 w-4 text-[#1e4d2b]" />
+                      <FileCheck2 className="h-4 w-4 text-brand-primary" />
                       <span>FIRS Compliant e-Waybill</span>
                     </li>
                   </ul>

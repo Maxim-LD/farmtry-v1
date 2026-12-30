@@ -378,7 +378,7 @@ export function AdminUsersPage() {
                     <tr key={u.id} className="hover:bg-slate-50/70">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2F8F3] text-xs font-bold text-[#164225]">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-light text-xs font-bold text-[#164225]">
                             {getInitials(u.firstName, u.lastName)}
                           </div>
                           <div>
@@ -675,7 +675,7 @@ export function AdminUsersPage() {
                     key={option.value}
                     className={`flex items-start gap-3 rounded-xl border p-3 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'border-[#164225] bg-[#F2F8F3]'
+                        ? 'border-[#164225] bg-brand-light'
                         : 'border-slate-200 bg-white hover:bg-slate-50'
                     }`}
                   >

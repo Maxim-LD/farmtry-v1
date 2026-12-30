@@ -89,7 +89,7 @@ export function BuyerDashboardPage() {
         <button
           type="button"
           onClick={() => void loadDashboard()}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#1e4d2b] px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-brand-primary px-4 py-2 text-xs font-semibold text-white cursor-pointer"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           <span>Retry</span>
@@ -108,7 +108,7 @@ export function BuyerDashboardPage() {
       {/* Greeting & Date Pill */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-[#1e4d2b] sm:text-[28px]">
+          <h1 className="font-heading text-2xl font-bold text-brand-primary sm:text-[28px]">
             Welcome {firstName}
           </h1>
           <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
@@ -117,7 +117,7 @@ export function BuyerDashboardPage() {
         </div>
 
         <span className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 shadow-2xs">
-          <Calendar className="h-3.5 w-3.5 text-[#1e4d2b]" />
+          <Calendar className="h-3.5 w-3.5 text-brand-primary" />
           <span>{formatDate(new Date().toISOString())}</span>
         </span>
       </div>
@@ -126,12 +126,12 @@ export function BuyerDashboardPage() {
       {pendingMatchesTotal > 0 && (
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-emerald-200 bg-[#f0fdf4] p-4 sm:flex-row sm:items-center sm:p-5">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#63af32] text-white">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-leaf text-white">
               <Heart className="h-5 w-5" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <p className="font-heading text-sm font-bold text-[#0f2a1a]">
+                <p className="font-heading text-sm font-bold text-brand-deep">
                   {pendingMatchesTotal} New {pendingMatchesTotal === 1 ? 'Match' : 'Matches'}{' '}
                   Awaiting Your Confirmation
                 </p>
@@ -152,7 +152,7 @@ export function BuyerDashboardPage() {
           <div className="flex shrink-0 flex-wrap gap-2">
             <Link
               to="/buyer/matches"
-              className="rounded-xl bg-[#164225] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0f2a1a]"
+              className="rounded-xl bg-[#164225] px-4 py-2 text-xs font-semibold text-white hover:bg-brand-deep"
             >
               Review &amp; Accept ({pendingMatchesTotal})
             </Link>
@@ -170,7 +170,7 @@ export function BuyerDashboardPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-2xs">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Wallet className="h-4 w-4 text-[#1e4d2b]" />
+            <Wallet className="h-4 w-4 text-brand-primary" />
             <span>Total Spent</span>
           </div>
           <p className="mt-3 font-heading text-2xl font-bold text-slate-900">
@@ -181,7 +181,7 @@ export function BuyerDashboardPage() {
 
         <div className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-2xs">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Package className="h-4 w-4 text-[#1e4d2b]" />
+            <Package className="h-4 w-4 text-brand-primary" />
             <span>Active Orders</span>
           </div>
           <p className="mt-3 font-heading text-2xl font-bold text-slate-900">
@@ -189,7 +189,7 @@ export function BuyerDashboardPage() {
           </p>
           <Link
             to="/buyer/orders"
-            className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#1e4d2b] hover:underline"
+            className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-primary hover:underline"
           >
             <span>View Orders</span>
             <ArrowRight className="h-3 w-3" />
@@ -198,7 +198,7 @@ export function BuyerDashboardPage() {
 
         <div className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-2xs">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Truck className="h-4 w-4 text-[#1e4d2b]" />
+            <Truck className="h-4 w-4 text-brand-primary" />
             <span>Completed Deliveries</span>
           </div>
           <p className="mt-3 font-heading text-2xl font-bold text-slate-900">
@@ -206,7 +206,7 @@ export function BuyerDashboardPage() {
           </p>
           <Link
             to="/buyer/orders?status=delivered"
-            className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#1e4d2b] hover:underline"
+            className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-primary hover:underline"
           >
             <span>View Details</span>
             <ArrowRight className="h-3 w-3" />
@@ -215,7 +215,7 @@ export function BuyerDashboardPage() {
 
         <div className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-2xs">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <ShoppingBag className="h-4 w-4 text-[#1e4d2b]" />
+            <ShoppingBag className="h-4 w-4 text-brand-primary" />
             <span>Saved &amp; Cart</span>
           </div>
           <p className="mt-3 font-heading text-2xl font-bold text-slate-900">
@@ -223,7 +223,7 @@ export function BuyerDashboardPage() {
           </p>
           <Link
             to="/buyer/listings"
-            className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#1e4d2b] hover:underline"
+            className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-primary hover:underline"
           >
             <span>{stats.cartItemCount} in cart &bull; Browse</span>
             <ArrowRight className="h-3 w-3" />
@@ -235,9 +235,9 @@ export function BuyerDashboardPage() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Link
           to="/buyer/listings"
-          className="flex items-center gap-3.5 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-2xs transition-colors hover:border-[#1e4d2b]/40"
+          className="flex items-center gap-3.5 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-2xs transition-colors hover:border-brand-primary/40"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light text-[#1e4d2b]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand-primary">
             <Search className="h-5 w-5" />
           </span>
           <div>
@@ -248,9 +248,9 @@ export function BuyerDashboardPage() {
 
         <Link
           to="/buyer/qr-scanner"
-          className="flex items-center gap-3.5 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-2xs transition-colors hover:border-[#1e4d2b]/40"
+          className="flex items-center gap-3.5 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-2xs transition-colors hover:border-brand-primary/40"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light text-[#1e4d2b]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand-primary">
             <QrCode className="h-5 w-5" />
           </span>
           <div>
@@ -263,9 +263,9 @@ export function BuyerDashboardPage() {
           type="button"
           disabled={isExporting}
           onClick={() => void handleExportCsv()}
-          className="flex items-center gap-3.5 rounded-2xl border border-slate-200/70 bg-white p-4 text-left shadow-2xs transition-colors hover:border-[#1e4d2b]/40 disabled:opacity-60 cursor-pointer"
+          className="flex items-center gap-3.5 rounded-2xl border border-slate-200/70 bg-white p-4 text-left shadow-2xs transition-colors hover:border-brand-primary/40 disabled:opacity-60 cursor-pointer"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light text-[#1e4d2b]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand-primary">
             <Download className="h-5 w-5" />
           </span>
           <div>
@@ -306,7 +306,7 @@ export function BuyerDashboardPage() {
                       {formatNgn(order.totalAmount)}
                     </span>
                     <div
-                      className="w-full max-w-10 rounded-t-lg bg-[#1e4d2b] transition-all"
+                      className="w-full max-w-10 rounded-t-lg bg-brand-primary transition-all"
                       style={{ height: `${pct}%` }}
                       title={`${order.orderNumber || order.id}: ${formatNgn(order.totalAmount)}`}
                     />
@@ -325,7 +325,7 @@ export function BuyerDashboardPage() {
             <h2 className="font-heading text-base font-bold text-slate-900">Recent Activity</h2>
             <Link
               to="/buyer/orders"
-              className="text-xs font-semibold text-[#1e4d2b] hover:underline"
+              className="text-xs font-semibold text-brand-primary hover:underline"
             >
               View All &rarr;
             </Link>
@@ -338,7 +338,7 @@ export function BuyerDashboardPage() {
               recentOrders.map((order) => (
                 <div key={order.id} className="flex items-center justify-between gap-3 py-3.5">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-light text-[#1e4d2b]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand-primary">
                       <Package className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">

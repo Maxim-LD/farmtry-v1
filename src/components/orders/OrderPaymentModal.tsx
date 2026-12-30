@@ -79,7 +79,7 @@ export function OrderPaymentModal({
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F9FAF6] p-4">
           <div>
             <p className="text-[11px] font-semibold text-slate-400 uppercase">Order Reference</p>
-            <p className="font-mono text-sm font-bold text-[#0F2A1A]">{orderRef}</p>
+            <p className="font-mono text-sm font-bold text-brand-deep">{orderRef}</p>
             <p className="mt-0.5 text-xs text-slate-500">
               {order.items[0]?.title || 'Produce / Agro-Waste Order'} ({order.items.length} item
               {order.items.length === 1 ? '' : 's'})
@@ -87,7 +87,7 @@ export function OrderPaymentModal({
           </div>
           <div className="text-right">
             <p className="text-[11px] font-semibold text-slate-400 uppercase">Amount Due</p>
-            <p className="font-heading text-xl font-bold text-[#1E4D2B]">{formatNgn(totalDue)}</p>
+            <p className="font-heading text-xl font-bold text-brand-primary">{formatNgn(totalDue)}</p>
           </div>
         </div>
 
@@ -101,7 +101,7 @@ export function OrderPaymentModal({
             <span>FarmTry Service Fee ({feePercent}%)</span>
             <span className="font-semibold text-slate-900">{formatNgn(serviceFee)}</span>
           </div>
-          <div className="flex justify-between border-t border-slate-100 pt-2 font-bold text-[#0F2A1A]">
+          <div className="flex justify-between border-t border-slate-100 pt-2 font-bold text-brand-deep">
             <span>Total Payable</span>
             <span>{formatNgn(totalDue)}</span>
           </div>
@@ -160,12 +160,12 @@ export function OrderPaymentModal({
                   <span className="block text-[10px] font-semibold uppercase text-slate-400">
                     Dedicated Virtual Account
                   </span>
-                  <span className="font-mono text-base font-bold text-[#0F2A1A]">7820193410</span>
+                  <span className="font-mono text-base font-bold text-brand-deep">7820193410</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => void handleCopy('7820193410', 'Account Number')}
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#1E4D2B] px-2.5 py-1.5 text-[11px] font-semibold text-white cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg bg-brand-primary px-2.5 py-1.5 text-[11px] font-semibold text-white cursor-pointer"
                 >
                   <Copy className="h-3 w-3" />
                   Copy
@@ -190,12 +190,12 @@ export function OrderPaymentModal({
           {paymentMethod === 'ussd' && (
             <div className="space-y-2">
               <p className="font-semibold text-slate-900">Dial USSD Code from Registered Phone</p>
-              <div className="flex items-center justify-between rounded-lg bg-white px-3 py-2 font-mono font-bold text-[#0F2A1A] border border-slate-200/80">
+              <div className="flex items-center justify-between rounded-lg bg-white px-3 py-2 font-mono font-bold text-brand-deep border border-slate-200/80">
                 <span>*945*7820193410*{totalDue}#</span>
                 <button
                   type="button"
                   onClick={() => void handleCopy(`*945*7820193410*${totalDue}#`, 'USSD Code')}
-                  className="font-sans text-xs font-semibold text-[#1E4D2B] underline cursor-pointer"
+                  className="font-sans text-xs font-semibold text-brand-primary underline cursor-pointer"
                 >
                   Copy
                 </button>
@@ -204,8 +204,8 @@ export function OrderPaymentModal({
           )}
         </div>
 
-        <div className="flex items-center gap-2 rounded-lg bg-[#F2F8F3] px-3 py-2 text-[11px] text-[#164225]">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-[#63AF32]" />
+        <div className="flex items-center gap-2 rounded-lg bg-brand-light px-3 py-2 text-[11px] text-[#164225]">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-brand-leaf" />
           <span>Verified payment — tracked end-to-end with QR delivery confirmation.</span>
         </div>
 

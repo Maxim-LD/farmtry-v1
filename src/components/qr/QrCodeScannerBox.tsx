@@ -185,7 +185,7 @@ export function QrCodeScannerBox({
           />
         ) : (
           <div
-            className={`flex items-center justify-center rounded-xl bg-white text-[#0f2a1a] shadow-lg ${
+            className={`flex items-center justify-center rounded-xl bg-white text-brand-deep shadow-lg ${
               compact ? 'h-32 w-32' : 'h-40 w-40'
             }`}
           >
@@ -211,7 +211,7 @@ export function QrCodeScannerBox({
           <span>{cameraActive ? 'Stop Camera' : 'Start Camera Scan'}</span>
         </button>
 
-        <label className="inline-flex items-center gap-2 rounded-xl bg-[#F9A825] px-4 py-2 text-xs font-bold text-[#0F2A1A] hover:bg-[#eab308] cursor-pointer">
+        <label className="inline-flex items-center gap-2 rounded-xl bg-brand-gold px-4 py-2 text-xs font-bold text-brand-deep hover:bg-[#eab308] cursor-pointer">
           <ImageUp className="h-4 w-4" />
           <span>{isReadingImage ? 'Reading QR...' : 'Upload QR Image'}</span>
           <input

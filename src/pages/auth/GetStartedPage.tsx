@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { api, ApiClientError } from '@/lib/api';
@@ -79,7 +79,7 @@ export function GetStartedPage() {
     setSearchParams({ role: tab }, { replace: true });
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
 
@@ -150,7 +150,7 @@ export function GetStartedPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0f2a1a] px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-brand-deep px-4 py-10">
       <div className="w-full max-w-[520px] rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-10">
         {/* Header */}
         <div className="flex flex-col items-center text-center">
@@ -158,7 +158,7 @@ export function GetStartedPage() {
             <div className="flex h-12 w-12 items-center justify-center">
               <BrandLogo size="md" />
             </div>
-            <span className="font-sans text-xl font-bold tracking-[-0.5px] text-[#1e4d2b]">
+            <span className="font-sans text-xl font-bold tracking-[-0.5px] text-brand-primary">
               FARMTRY
             </span>
           </Link>
@@ -204,7 +204,7 @@ export function GetStartedPage() {
             </div>
           )}
 
-          <div className="rounded-lg border border-[#1e4d2b]/10 bg-[#eaf3eb] p-3 text-xs font-medium leading-4 text-[#1e4d2b]">
+          <div className="rounded-lg border border-brand-primary/10 bg-[#eaf3eb] p-3 text-xs font-medium leading-4 text-brand-primary">
             {TAB_CONFIG[activeTab].alertText}
           </div>
 
@@ -230,7 +230,7 @@ export function GetStartedPage() {
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="Enter your first name"
-                className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
               />
             </div>
 
@@ -245,7 +245,7 @@ export function GetStartedPage() {
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Enter your last name"
-                className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
               />
             </div>
           </div>
@@ -266,7 +266,7 @@ export function GetStartedPage() {
                 value={organizationName}
                 onChange={(e) => setOrganizationName(e.target.value)}
                 placeholder="Enter your company or organization name"
-                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
               />
             </div>
           )}
@@ -284,7 +284,7 @@ export function GetStartedPage() {
                 id="operationalZone"
                 value={zoneChoice}
                 onChange={(e) => setZoneChoice(e.target.value)}
-                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
               >
                 {NIGERIA_ZONES.map((z) => (
                   <option key={z} value={z}>
@@ -300,7 +300,7 @@ export function GetStartedPage() {
                   value={customZone}
                   onChange={(e) => setCustomZone(e.target.value)}
                   placeholder="e.g. Ogbomosho North, Oyo"
-                  className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                  className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
                 />
               )}
             </div>
@@ -321,7 +321,7 @@ export function GetStartedPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+              className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
             />
           </div>
 
@@ -343,7 +343,7 @@ export function GetStartedPage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="08160542190"
-              className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+              className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
             />
           </div>
 
@@ -372,7 +372,7 @@ export function GetStartedPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Create a strong password"
-                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white pl-4 pr-11 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white pl-4 pr-11 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
               />
               <button
                 type="button"
@@ -395,12 +395,12 @@ export function GetStartedPage() {
                 type="checkbox"
                 checked={agreedTerms}
                 onChange={(e) => setAgreedTerms(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#1e4d2b] focus:ring-[#1e4d2b] cursor-pointer"
+                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-primary focus:ring-brand-primary cursor-pointer"
               />
               <span>
                 I have read and agree to the{' '}
-                <span className="font-semibold text-[#1e4d2b]">Terms and Conditions</span> and{' '}
-                <span className="font-semibold text-[#1e4d2b]">Privacy Policy</span>.
+                <span className="font-semibold text-brand-primary">Terms and Conditions</span> and{' '}
+                <span className="font-semibold text-brand-primary">Privacy Policy</span>.
               </span>
             </label>
           </div>
@@ -408,7 +408,7 @@ export function GetStartedPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#1e4d2b] px-4 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#163e26] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#163e26] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
           >
             <span>{isSubmitting ? 'Creating account...' : 'Continue'}</span>
             <ArrowRight className="h-4 w-4" />
@@ -420,7 +420,7 @@ export function GetStartedPage() {
           <Link
             to="/login"
             state={navState ?? undefined}
-            className="font-semibold text-[#1e4d2b] hover:underline"
+            className="font-semibold text-brand-primary hover:underline"
           >
             Log In
           </Link>
@@ -428,7 +428,7 @@ export function GetStartedPage() {
 
         <div className="mt-4 border-t border-slate-100 pt-4 text-center text-xs text-slate-500">
           Have a Field Aggregator invite code?{' '}
-          <Link to="/aggregator/join" className="font-semibold text-[#1e4d2b] hover:underline">
+          <Link to="/aggregator/join" className="font-semibold text-brand-primary hover:underline">
             Join with invite code
           </Link>
         </div>

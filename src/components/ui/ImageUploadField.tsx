@@ -86,7 +86,7 @@ export function ImageUploadField({
         className={`flex cursor-pointer items-center justify-between rounded-xl border border-dashed px-4 py-3 text-xs font-semibold transition-colors ${
           isUploading
             ? 'border-slate-300 bg-slate-50 text-slate-500 cursor-wait'
-            : 'border-[#1E4D2B]/40 bg-[#F2F8F3] text-[#1E4D2B] hover:bg-emerald-50'
+            : 'border-brand-primary/40 bg-brand-light text-brand-primary hover:bg-emerald-50'
         }`}
       >
         <span className="flex items-center gap-2 truncate pr-3">
@@ -101,7 +101,7 @@ export function ImageUploadField({
               : uploadedName || (value ? 'Replace uploaded file' : `Choose ${allowPdf ? 'JPG, PNG, WEBP, or PDF' : 'JPG, PNG, or WEBP'} (max 5 MB)`)}
           </span>
         </span>
-        <span className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1E4D2B] shadow-2xs">
+        <span className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-brand-primary shadow-2xs">
           Browse
         </span>
         <input
@@ -136,7 +136,7 @@ export function ImageUploadField({
                 href={resolvedPreview}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[11px] font-medium text-[#1E4D2B] hover:underline"
+                className="text-[11px] font-medium text-brand-primary hover:underline"
               >
                 Preview in new tab
               </a>

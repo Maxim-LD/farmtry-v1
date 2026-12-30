@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type SubmitEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -144,7 +144,7 @@ export function BuyerOrdersPage() {
     }
   };
 
-  const handleFileDispute = async (e: FormEvent) => {
+  const handleFileDispute = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!selectedOrder) return;
     if (disputeReason.trim().length < 10) {
@@ -199,7 +199,7 @@ export function BuyerOrdersPage() {
           type="button"
           disabled={isExporting}
           onClick={() => void handleExportCsv()}
-          className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#164225] px-4 text-xs font-semibold text-white hover:bg-[#0f2a1a] disabled:opacity-60 cursor-pointer"
+          className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#164225] px-4 text-xs font-semibold text-white hover:bg-brand-deep disabled:opacity-60 cursor-pointer"
         >
           <Download className="h-3.5 w-3.5" />
           <span>{isExporting ? 'Exporting...' : 'Export CSV'}</span>
@@ -209,7 +209,7 @@ export function BuyerOrdersPage() {
       {/* 3 KPI Summary Cards */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="flex items-center gap-4 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-2xs">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#1e4d2b]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-brand-primary">
             <Wallet className="h-5 w-5" />
           </span>
           <div>
@@ -223,7 +223,7 @@ export function BuyerOrdersPage() {
         </div>
 
         <div className="flex items-center gap-4 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-2xs">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#1e4d2b]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-brand-primary">
             <ShoppingBag className="h-5 w-5" />
           </span>
           <div>
@@ -235,7 +235,7 @@ export function BuyerOrdersPage() {
         </div>
 
         <div className="flex items-center gap-4 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-2xs">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#1e4d2b]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-brand-primary">
             <Truck className="h-5 w-5" />
           </span>
           <div>
@@ -258,7 +258,7 @@ export function BuyerOrdersPage() {
                 onClick={() => handleTabChange(tab.key)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   statusFilter === tab.key
-                    ? 'bg-[#0f2a1a] text-white'
+                    ? 'bg-brand-deep text-white'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'
                 }`}
               >
@@ -358,7 +358,7 @@ export function BuyerOrdersPage() {
                       <button
                         type="button"
                         onClick={() => setPayTargetOrder(order)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#F9A825] px-3 py-1.5 text-xs font-bold text-[#0F2A1A] hover:bg-[#eab308] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-brand-gold px-3 py-1.5 text-xs font-bold text-brand-deep hover:bg-[#eab308] cursor-pointer"
                       >
                         <CreditCard className="h-3.5 w-3.5" />
                         <span>Pay Now</span>
@@ -491,7 +491,7 @@ export function BuyerOrdersPage() {
                   </span>
                 </div>
               )}
-              <div className="flex items-center justify-between py-3 text-sm font-bold text-[#0f2a1a]">
+              <div className="flex items-center justify-between py-3 text-sm font-bold text-brand-deep">
                 <span>Total</span>
                 <span>{formatNgn(selectedOrder.totalAmount)}</span>
               </div>
@@ -514,7 +514,7 @@ export function BuyerOrdersPage() {
                 <button
                   type="button"
                   onClick={() => setPayTargetOrder(selectedOrder)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#F9A825] px-4 py-2 font-bold text-[#0F2A1A] hover:bg-[#eab308] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-brand-gold px-4 py-2 font-bold text-brand-deep hover:bg-[#eab308] cursor-pointer"
                 >
                   <CreditCard className="h-3.5 w-3.5" />
                   <span>Pay {formatNgn(selectedOrder.totalAmount)} Now</span>
@@ -528,7 +528,7 @@ export function BuyerOrdersPage() {
                     type="button"
                     disabled={isConfirmingDelivery}
                     onClick={() => void handleConfirmDelivery(selectedOrder.id)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#1e4d2b] px-3.5 py-2 font-semibold text-white hover:bg-[#0f2a1a] disabled:opacity-60 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 py-2 font-semibold text-white hover:bg-brand-deep disabled:opacity-60 cursor-pointer"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     <span>{isConfirmingDelivery ? 'Confirming...' : 'Confirm Delivery'}</span>
@@ -559,7 +559,7 @@ export function BuyerOrdersPage() {
                   value={disputeReason}
                   onChange={(e) => setDisputeReason(e.target.value)}
                   placeholder="Describe the issue (min 10 characters)"
-                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs focus:border-[#1e4d2b] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs focus:border-brand-primary focus:outline-none"
                 />
                 <input
                   type="tel"
@@ -567,19 +567,19 @@ export function BuyerOrdersPage() {
                   value={disputePhone}
                   onChange={(e) => setDisputePhone(e.target.value)}
                   placeholder="Contact Phone (e.g. 08160542190)"
-                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs focus:border-[#1e4d2b] focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs focus:border-brand-primary focus:outline-none"
                 />
                 <input
                   type="text"
                   value={disputeNotes}
                   onChange={(e) => setDisputeNotes(e.target.value)}
                   placeholder="Additional notes (optional)"
-                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs focus:border-[#1e4d2b] focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs focus:border-brand-primary focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={isFilingDispute}
-                  className="rounded-lg bg-[#164225] px-4 py-2 font-semibold text-white hover:bg-[#0f2a1a] disabled:opacity-60 cursor-pointer"
+                  className="rounded-lg bg-[#164225] px-4 py-2 font-semibold text-white hover:bg-brand-deep disabled:opacity-60 cursor-pointer"
                 >
                   {isFilingDispute ? 'Submitting...' : 'Submit Dispute'}
                 </button>

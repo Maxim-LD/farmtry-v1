@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -58,7 +58,7 @@ export function BuyerQrScannerPage() {
     }
   };
 
-  const handleManualSubmit = async (e: FormEvent) => {
+  const handleManualSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     await submitQrPayload(qrPayload);
   };
@@ -130,7 +130,7 @@ export function BuyerQrScannerPage() {
                   value={qrPayload}
                   onChange={(e) => setQrPayload(e.target.value)}
                   placeholder="Paste or enter dispatch QR ticket code"
-                  className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 font-mono text-xs text-slate-900 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                  className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 font-mono text-xs text-slate-900 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
                 />
               </div>
 
@@ -142,7 +142,7 @@ export function BuyerQrScannerPage() {
                   id="qrOrderId"
                   value={selectedOrderId}
                   onChange={(e) => setSelectedOrderId(e.target.value)}
-                  className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs text-slate-800 focus:border-[#1e4d2b] focus:outline-none"
+                  className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs text-slate-800 focus:border-brand-primary focus:outline-none"
                 >
                   <option value="">Auto-match open order / verify ticket</option>
                   {orders.map((o) => (
@@ -157,7 +157,7 @@ export function BuyerQrScannerPage() {
             <button
               type="submit"
               disabled={isVerifying}
-              className="h-11 w-full rounded-xl bg-[#164225] px-5 text-xs font-semibold text-white hover:bg-[#0f2a1a] disabled:opacity-60 sm:w-auto cursor-pointer"
+              className="h-11 w-full rounded-xl bg-[#164225] px-5 text-xs font-semibold text-white hover:bg-brand-deep disabled:opacity-60 sm:w-auto cursor-pointer"
             >
               {isVerifying ? 'Verifying QR Ticket...' : 'Verify QR Ticket'}
             </button>
@@ -165,7 +165,7 @@ export function BuyerQrScannerPage() {
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/70 px-6 py-3 text-xs text-slate-600">
-          <span className="inline-flex items-center gap-1.5 font-medium text-[#1e4d2b]">
+          <span className="inline-flex items-center gap-1.5 font-medium text-brand-primary">
             <ShieldCheck className="h-4 w-4" />
             Automated dispatch verification &amp; delivery tracking active
           </span>

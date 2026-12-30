@@ -312,14 +312,14 @@ export function MarketplaceHomePage() {
 
       {/* Pipeline Navigation Strip */}
       <div className="border-b border-slate-200/70 bg-white/80 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 py-2.5 sm:flex-wrap sm:px-6 sm:py-3 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:flex-wrap sm:px-6 sm:py-3 lg:px-8">
           <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
             <button
               type="button"
               onClick={() => updateFilters({ pipeline: '', page: 1 })}
               className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 sm:py-2 cursor-pointer ${
                 !pipeline
-                  ? 'bg-[#1e4d2b] text-white'
+                  ? 'bg-brand-primary text-white'
                   : 'bg-[#f3f4ef] text-[#414941] hover:bg-slate-200/80'
               }`}
             >
@@ -331,7 +331,7 @@ export function MarketplaceHomePage() {
               onClick={() => updateFilters({ pipeline: 'fresh-produce', page: 1 })}
               className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 sm:py-2 cursor-pointer ${
                 pipeline === 'fresh-produce'
-                  ? 'bg-[#1e4d2b] text-white'
+                  ? 'bg-brand-primary text-white'
                   : 'bg-[#f3f4ef] text-[#414941] hover:bg-slate-200/80'
               }`}
             >
@@ -342,11 +342,11 @@ export function MarketplaceHomePage() {
               onClick={() => updateFilters({ pipeline: 'waste', page: 1 })}
               className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 sm:py-2 cursor-pointer ${
                 pipeline === 'waste'
-                  ? 'bg-[#1e4d2b] text-white'
+                  ? 'bg-brand-primary text-white'
                   : 'bg-[#f3f4ef] text-[#414941] hover:bg-slate-200/80'
               }`}
             >
-              <Leaf className="h-3.5 w-3.5 text-[#63af32]" />
+              <Leaf className="h-3.5 w-3.5 text-brand-leaf" />
               <span>Farm Waste Byproducts</span>
             </button>
             <button
@@ -367,7 +367,7 @@ export function MarketplaceHomePage() {
             <button
               type="button"
               onClick={() => updateFilters({ search: '', pipeline: '', featured: false, page: 1 })}
-              className="shrink-0 text-xs font-semibold text-[#1e4d2b] hover:underline cursor-pointer"
+              className="shrink-0 text-xs font-semibold text-brand-primary hover:underline cursor-pointer"
             >
               Reset
             </button>
@@ -375,7 +375,7 @@ export function MarketplaceHomePage() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-[1280px] space-y-8 px-4 py-5 sm:space-y-12 sm:px-6 sm:py-8 lg:px-8">
+      <main className="mx-auto max-w-7xl space-y-8 px-4 py-5 sm:space-y-12 sm:px-6 sm:py-8 lg:px-8">
         {/* Full-Bleed Rotating Hero Banner (Figma marketplace new 769:1367 / Component 15) */}
         <section className="relative overflow-hidden rounded-2xl bg-[#023616] p-5 shadow-lg sm:p-10 lg:min-h-[540px] lg:p-14">
           {/* Rotating Background Images */}
@@ -403,7 +403,7 @@ export function MarketplaceHomePage() {
           {/* Foreground Content */}
           <div className="relative z-10 flex max-w-[700px] flex-col items-start gap-5 sm:gap-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-[#bbefc1] px-3.5 py-1.5 text-xs font-semibold text-[#00210b]">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1e4d2b]" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-primary" />
               <span>Verified Direct Farm Marketplace</span>
             </div>
 
@@ -438,13 +438,13 @@ export function MarketplaceHomePage() {
             {/* Live Stat Micro Cards */}
             <div className="grid w-full max-w-[340px] grid-cols-2 gap-3 pt-2 sm:gap-4">
               <div className="rounded-xl bg-[#f3f4ef] p-3.5">
-                <p className="font-heading text-2xl font-bold text-[#1e4d2b] sm:text-[28px]">
+                <p className="font-heading text-2xl font-bold text-brand-primary sm:text-[28px]">
                   {isLoading ? '—' : `${total}+`}
                 </p>
                 <p className="text-xs font-medium text-[#414941]">Current Listings</p>
               </div>
               <div className="rounded-xl bg-[#f3f4ef] p-3.5">
-                <p className="font-heading text-2xl font-bold text-[#1e4d2b] sm:text-[28px]">
+                <p className="font-heading text-2xl font-bold text-brand-primary sm:text-[28px]">
                   Direct
                 </p>
                 <p className="text-xs font-medium text-[#414941]">Product sourcing</p>
@@ -477,7 +477,7 @@ export function MarketplaceHomePage() {
                 key={item.title}
                 className="flex items-start gap-3.5 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-2xs"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light text-[#1e4d2b]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand-primary">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div className="space-y-1">
@@ -493,7 +493,7 @@ export function MarketplaceHomePage() {
         <section className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#63af32]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-leaf">
                 EXPLORE SOURCING CHANNELS
               </p>
               <h2 className="font-heading text-2xl font-semibold text-[#191c19]">
@@ -506,7 +506,7 @@ export function MarketplaceHomePage() {
                 updateFilters({ search: '', pipeline: '', page: 1 });
                 scrollToListings();
               }}
-              className="text-xs font-semibold text-[#1e4d2b] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-brand-primary hover:underline cursor-pointer"
             >
               View all listings &rarr;
             </button>
@@ -521,10 +521,10 @@ export function MarketplaceHomePage() {
                   updateFilters({ search: cat.query, pipeline: cat.pipeline, page: 1 });
                   scrollToListings();
                 }}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-3 text-left shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#1e4d2b]/40 hover:shadow-md cursor-pointer"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-3 text-left shadow-2xs transition-all hover:-translate-y-0.5 hover:border-brand-primary/40 hover:shadow-md cursor-pointer"
               >
                 {cat.badge && (
-                  <span className="absolute top-2.5 right-2.5 z-10 rounded-full bg-[#f9a825] px-2 py-0.5 text-[10px] font-bold text-[#0f2a1a]">
+                  <span className="absolute top-2.5 right-2.5 z-10 rounded-full bg-brand-gold px-2 py-0.5 text-[10px] font-bold text-brand-deep">
                     {cat.badge}
                   </span>
                 )}
@@ -551,7 +551,7 @@ export function MarketplaceHomePage() {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#414941]">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#63af32]" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-brand-leaf" />
                 <span>Aggregator Verified &amp; Inspected</span>
               </p>
               <h2 className="font-heading text-xl font-semibold text-[#191c19] sm:text-2xl">
@@ -566,7 +566,7 @@ export function MarketplaceHomePage() {
                 </span>
               )}
               {pipeline && (
-                <span className="rounded-full bg-brand-light px-3 py-1 font-medium text-[#1e4d2b]">
+                <span className="rounded-full bg-brand-light px-3 py-1 font-medium text-brand-primary">
                   {pipeline === 'waste' ? 'Farm Waste' : 'Fresh Produce'}
                 </span>
               )}
@@ -588,7 +588,7 @@ export function MarketplaceHomePage() {
               <button
                 type="button"
                 onClick={() => void fetchListings()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1e4d2b] px-4 py-2 text-xs font-semibold text-white hover:bg-[#163e26] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-brand-primary px-4 py-2 text-xs font-semibold text-white hover:bg-[#163e26] cursor-pointer"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>Try Again</span>
@@ -623,7 +623,7 @@ export function MarketplaceHomePage() {
                 <button
                   type="button"
                   onClick={() => updateFilters({ search: '', pipeline: '', featured: false, page: 1 })}
-                  className="rounded-lg bg-[#1e4d2b] px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+                  className="rounded-lg bg-brand-primary px-4 py-2 text-xs font-semibold text-white cursor-pointer"
                 >
                   Show all listings
                 </button>
@@ -677,8 +677,8 @@ export function MarketplaceHomePage() {
                             <span
                               className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
                                 isWaste
-                                  ? 'bg-[#f9a825] text-[#0f2a1a]'
-                                  : 'bg-[#1e4d2b] text-white'
+                                  ? 'bg-brand-gold text-brand-deep'
+                                  : 'bg-brand-primary text-white'
                               }`}
                             >
                               {listing.condition
@@ -688,7 +688,7 @@ export function MarketplaceHomePage() {
                                   : 'Grade A Certified'}
                             </span>
                             {isWaste && listing.moistureLevelPercent !== undefined && (
-                              <span className="rounded-md bg-white/95 px-2 py-0.5 text-[10px] font-bold text-[#1e4d2b] shadow-2xs">
+                              <span className="rounded-md bg-white/95 px-2 py-0.5 text-[10px] font-bold text-brand-primary shadow-2xs">
                                 MOISTURE {listing.moistureLevelPercent}%
                               </span>
                             )}
@@ -713,14 +713,14 @@ export function MarketplaceHomePage() {
                             <span className="truncate">
                               {listing.locationZone || 'Regional Hub'} &bull; {listing.category}
                             </span>
-                            <span className="shrink-0 font-medium text-[#1e4d2b]">
+                            <span className="shrink-0 font-medium text-brand-primary">
                               {listing.quantityAvailable} {listing.unit}s
                             </span>
                           </div>
 
                           <Link
                             to={`/marketplace/${listing.id}`}
-                            className="line-clamp-2 font-heading text-sm font-semibold text-[#191c19] hover:text-[#1e4d2b]"
+                            className="line-clamp-2 font-heading text-sm font-semibold text-[#191c19] hover:text-brand-primary"
                           >
                             {listing.title}
                           </Link>
@@ -751,7 +751,7 @@ export function MarketplaceHomePage() {
                             type="button"
                             disabled={isBusy || outOfStock}
                             onClick={() => void handleAddToCart(listing, true)}
-                            className="inline-flex h-9 items-center justify-center rounded-lg bg-[#1e4d2b] px-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#163e26] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                            className="inline-flex h-9 items-center justify-center rounded-lg bg-brand-primary px-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#163e26] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                           >
                             Buy Now
                           </button>
@@ -792,7 +792,7 @@ export function MarketplaceHomePage() {
 
         {/* How Farmtry Marketplace Works */}
         <section className="rounded-2xl bg-[#f3f4ef] p-6 sm:p-10">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#63af32]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-leaf">
             ZERO COMPLEXITY E-COMMERCE
           </p>
           <h2 className="mt-1 font-heading text-2xl font-semibold text-[#191c19]">
@@ -810,7 +810,7 @@ export function MarketplaceHomePage() {
                 className="flex flex-col justify-between rounded-2xl border border-slate-200/70 bg-white p-6"
               >
                 <div className="space-y-3">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#1e4d2b] text-xs font-bold text-white">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-primary text-xs font-bold text-white">
                     {item.step}
                   </span>
                   <h3 className="font-heading text-base font-semibold text-[#191c19]">
@@ -818,7 +818,7 @@ export function MarketplaceHomePage() {
                   </h3>
                   <p className="text-xs leading-relaxed text-slate-600">{item.desc}</p>
                 </div>
-                <div className="mt-5 rounded-lg bg-[#f3f4ef] px-3 py-2 text-[11px] font-medium text-[#1e4d2b]">
+                <div className="mt-5 rounded-lg bg-[#f3f4ef] px-3 py-2 text-[11px] font-medium text-brand-primary">
                   {item.footer}
                 </div>
               </div>
@@ -829,7 +829,7 @@ export function MarketplaceHomePage() {
         {/* Testimonials */}
         <section className="space-y-5">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#63af32]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-leaf">
               TRUSTED BY BUSINESSES &amp; FAMILIES
             </p>
             <h2 className="font-heading text-2xl font-semibold text-[#191c19]">
@@ -844,7 +844,7 @@ export function MarketplaceHomePage() {
                 className="flex flex-col justify-between rounded-2xl border border-slate-200/70 bg-white p-6 shadow-2xs"
               >
                 <div className="space-y-3">
-                  <div className="flex gap-1 text-[#f9a825]">
+                  <div className="flex gap-1 text-brand-gold">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star key={i} className="h-3.5 w-3.5 fill-current" />
                     ))}
@@ -852,7 +852,7 @@ export function MarketplaceHomePage() {
                   <p className="text-xs leading-relaxed text-slate-600">{t.quote}</p>
                 </div>
                 <div className="mt-5 flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-light text-xs font-bold text-[#1e4d2b]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-light text-xs font-bold text-brand-primary">
                     {t.initials}
                   </span>
                   <div>
@@ -866,7 +866,7 @@ export function MarketplaceHomePage() {
         </section>
 
         {/* Corporate Buyer CTA */}
-        <section className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#1e4d2b] p-8 text-white sm:p-10 md:flex-row md:items-center">
+        <section className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-brand-primary p-8 text-white sm:p-10 md:flex-row md:items-center">
           <div className="max-w-xl space-y-2">
             <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
               Need Contract Sourcing for Your Factory or Restaurant?
@@ -878,7 +878,7 @@ export function MarketplaceHomePage() {
           </div>
           <Link
             to="/get-started?role=buyer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#1e4d2b] shadow-sm transition-colors hover:bg-brand-light"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-primary shadow-sm transition-colors hover:bg-brand-light"
           >
             <span>Register as a Corporate Buyer</span>
             <ArrowRight className="h-4 w-4" />
@@ -888,7 +888,7 @@ export function MarketplaceHomePage() {
         {/* Compliance Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4 text-[11px] text-slate-500">
           <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-[#1e4d2b]" />
+            <Clock className="h-3.5 w-3.5 text-brand-primary" />
             <span>CAC Registered &bull; NAFDAC Quality Traceability Compliant</span>
           </span>
           <span>Official Market Ops Hours: 08:00 – 22:00 WAT</span>

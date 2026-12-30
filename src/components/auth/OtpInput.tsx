@@ -92,8 +92,8 @@ export function OtpInput({
               }`
             : `h-12 sm:h-14 rounded-lg border font-sans text-xl font-bold text-center transition-all focus:outline-none ${
                 isFilled
-                  ? 'border-[#1e4d2b] bg-[#f9faf4] text-slate-900 shadow-[0_0_0_2px_rgba(30,77,43,0.2),0_1px_2px_0_rgba(0,0,0,0.05)]'
-                  : 'border-slate-300 bg-white text-slate-900 shadow-xs focus:border-[#1e4d2b] focus:bg-[#f9faf4] focus:shadow-[0_0_0_2px_rgba(30,77,43,0.2)]'
+                  ? 'border-brand-primary bg-[#f9faf4] text-slate-900 shadow-[0_0_0_2px_rgba(30,77,43,0.2),0_1px_2px_0_rgba(0,0,0,0.05)]'
+                  : 'border-slate-300 bg-white text-slate-900 shadow-xs focus:border-brand-primary focus:bg-[#f9faf4] focus:shadow-[0_0_0_2px_rgba(30,77,43,0.2)]'
               }`;
 
         return (

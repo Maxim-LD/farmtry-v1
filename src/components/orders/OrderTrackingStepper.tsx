@@ -56,7 +56,7 @@ export function OrderTrackingStepper({
             Awaiting Confirmation
           </span>
         ) : (
-          <span className="text-[11px] font-semibold text-[#1e4d2b]">
+          <span className="text-[11px] font-semibold text-brand-primary">
             Stage {Math.max(1, currentIdx + 1)} of {ORDER_TRACKING_STAGES.length}
           </span>
         )}
@@ -79,7 +79,7 @@ export function OrderTrackingStepper({
                 key={stage.key}
                 className={`relative flex min-w-0 flex-col justify-between rounded-lg border p-2.5 transition-colors ${
                   isCurrent
-                    ? 'border-[#1e4d2b] bg-white shadow-2xs ring-1 ring-[#1e4d2b]/20'
+                    ? 'border-brand-primary bg-white shadow-2xs ring-1 ring-brand-primary/20'
                     : isCompleted
                       ? 'border-emerald-200 bg-emerald-50/60'
                       : 'border-slate-200/70 bg-white/70 opacity-70'
@@ -89,7 +89,7 @@ export function OrderTrackingStepper({
                   <span
                     className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
                       isCompleted
-                        ? 'bg-[#1e4d2b] text-white'
+                        ? 'bg-brand-primary text-white'
                         : 'bg-slate-200 text-slate-500'
                     }`}
                   >

@@ -164,7 +164,7 @@ export function AggregatorMatchesPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-heading text-2xl font-bold text-[#1E4D2B]">Matches</h1>
+        <h1 className="font-heading text-2xl font-bold text-brand-primary">Matches</h1>
         <p className="mt-0.5 text-xs text-slate-500">
           Track corporate buyer allocations, scheduled pickups, and handover QR tickets.
         </p>
@@ -177,7 +177,7 @@ export function AggregatorMatchesPage() {
           onClick={() => setTab('active')}
           className={`border-b-2 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
             tab === 'active'
-              ? 'border-[#1E4D2B] text-[#1E4D2B]'
+              ? 'border-brand-primary text-brand-primary'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -188,7 +188,7 @@ export function AggregatorMatchesPage() {
           onClick={() => setTab('history')}
           className={`border-b-2 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
             tab === 'history'
-              ? 'border-[#1E4D2B] text-[#1E4D2B]'
+              ? 'border-brand-primary text-brand-primary'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -197,7 +197,7 @@ export function AggregatorMatchesPage() {
       </div>
 
       {tab === 'history' && (
-        <div className="flex items-center justify-between rounded-2xl bg-[#1E4D2B] p-5 text-white shadow-sm">
+        <div className="flex items-center justify-between rounded-2xl bg-brand-primary p-5 text-white shadow-sm">
           <div>
             <p className="text-xs text-emerald-200">Total Completed Matched Volume</p>
             <p className="mt-1 font-heading text-2xl font-bold">
@@ -205,7 +205,7 @@ export function AggregatorMatchesPage() {
             </p>
           </div>
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
-            <TrendingUp className="h-5 w-5 text-[#63AF32]" />
+            <TrendingUp className="h-5 w-5 text-brand-leaf" />
           </span>
         </div>
       )}
@@ -245,7 +245,7 @@ export function AggregatorMatchesPage() {
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-heading text-lg font-bold text-[#1E4D2B]">
+                  <h3 className="mt-3 font-heading text-lg font-bold text-brand-primary">
                     {m.category}
                   </h3>
 
@@ -285,7 +285,7 @@ export function AggregatorMatchesPage() {
                     isLoading={loadingTicketId === m.id}
                     onClick={() => void handleShowQrTicket(m)}
                     leftIcon={<QrCode className="h-3.5 w-3.5" />}
-                    className="flex-1 bg-[#1E4D2B]"
+                    className="flex-1 bg-brand-primary"
                   >
                     QR Ticket
                   </Button>
@@ -308,7 +308,7 @@ export function AggregatorMatchesPage() {
             <div className="rounded-2xl border border-slate-200 bg-[#F9FAF6] p-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="font-heading text-xl font-bold text-[#1E4D2B]">
+                  <h3 className="font-heading text-xl font-bold text-brand-primary">
                     {selectedMatch.category}
                   </h3>
                   <p className="text-xs capitalize text-slate-500">
@@ -344,7 +344,7 @@ export function AggregatorMatchesPage() {
 
               <div className="mt-3 space-y-3 border-l-2 border-slate-200 pl-4 text-xs">
                 <div>
-                  <p className="flex items-center gap-1.5 font-semibold text-[#1E4D2B]">
+                  <p className="flex items-center gap-1.5 font-semibold text-brand-primary">
                     <CheckCircle2 className="h-3.5 w-3.5" /> Match Generated &amp; Allocated
                   </p>
                   <p className="text-slate-500">{formatDateTime(selectedMatch.createdAt)}</p>
@@ -354,7 +354,7 @@ export function AggregatorMatchesPage() {
                   <p
                     className={`font-semibold ${
                       selectedMatch.status === 'accepted' || selectedMatch.status === 'completed'
-                        ? 'text-[#1E4D2B]'
+                        ? 'text-brand-primary'
                         : 'text-slate-500'
                     }`}
                   >
@@ -373,7 +373,7 @@ export function AggregatorMatchesPage() {
                   <p
                     className={`font-semibold ${
                       selectedMatch.status === 'accepted' || selectedMatch.status === 'completed'
-                        ? 'text-[#1E4D2B]'
+                        ? 'text-brand-primary'
                         : 'text-slate-400'
                     }`}
                   >
@@ -387,7 +387,7 @@ export function AggregatorMatchesPage() {
                 <div>
                   <p
                     className={`font-semibold ${
-                      selectedMatch.status === 'completed' ? 'text-[#1E4D2B]' : 'text-slate-400'
+                      selectedMatch.status === 'completed' ? 'text-brand-primary' : 'text-slate-400'
                     }`}
                   >
                     Buyer Facility Arrival &amp; GRN Sign-Off
@@ -399,7 +399,7 @@ export function AggregatorMatchesPage() {
             {/* Corporate Buyer Card */}
             <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 text-xs">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F8F3] text-[#1E4D2B]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-light text-brand-primary">
                   <Building2 className="h-5 w-5" />
                 </span>
                 <div>
@@ -441,7 +441,7 @@ export function AggregatorMatchesPage() {
                 size="sm"
                 onClick={() => void handleShowQrTicket(selectedMatch)}
                 leftIcon={<QrCode className="h-3.5 w-3.5" />}
-                className="flex-1 bg-[#1E4D2B]"
+                className="flex-1 bg-brand-primary"
               >
                 Handover QR Ticket
               </Button>
@@ -473,7 +473,7 @@ export function AggregatorMatchesPage() {
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Describe the pickup delay, weight variance, or grading issue (min 10 characters)..."
-              className="w-full rounded-xl border border-slate-200 p-3 text-sm text-slate-900 focus:border-[#1E4D2B] focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 p-3 text-sm text-slate-900 focus:border-brand-primary focus:outline-none"
             />
             <Input
               label="Contact Phone"

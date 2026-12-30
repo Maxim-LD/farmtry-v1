@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Eye, EyeOff, Lock, Mail, ShieldCheck } from 'lucide-react';
 import { BrandLogo } from '@/components/auth/BrandLogo';
@@ -31,7 +31,7 @@ export function AdminLoginPage() {
     return <Navigate to="/admin" replace />;
   }
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMsg(null);
 
@@ -69,7 +69,7 @@ export function AdminLoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-[#F4F6F3] p-4 sm:p-6 lg:p-10">
       <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xl lg:grid-cols-12">
         {/* Left Dark Green Branded Panel */}
-        <section className="flex flex-col justify-between bg-[#0F2A1A] p-8 text-white sm:p-10 lg:col-span-5">
+        <section className="flex flex-col justify-between bg-brand-deep p-8 text-white sm:p-10 lg:col-span-5">
           <div>
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
@@ -77,7 +77,7 @@ export function AdminLoginPage() {
               </div>
               <div>
                 <p className="font-heading text-lg font-bold tracking-tight text-white">Farmtry</p>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold tracking-widest text-[#F9A825] uppercase">
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold tracking-widest text-brand-gold uppercase">
                   <ShieldCheck className="h-3 w-3" />
                   Admin Portal
                 </span>
@@ -97,7 +97,7 @@ export function AdminLoginPage() {
             <ul className="mt-8 space-y-3.5">
               {ADMIN_HIGHLIGHTS.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-emerald-50/90">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#63AF32]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-leaf" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -202,7 +202,7 @@ export function AdminLoginPage() {
                 type="submit"
                 fullWidth
                 isLoading={isSubmitting}
-                className="h-12 bg-[#164225] text-white hover:bg-[#0F2A1A]"
+                className="h-12 bg-[#164225] text-white hover:bg-brand-deep"
               >
                 Log In
               </Button>

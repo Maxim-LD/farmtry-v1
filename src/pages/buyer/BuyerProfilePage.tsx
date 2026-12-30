@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { Building2, CheckCircle2, Edit3, Store } from 'lucide-react';
 import { api, ApiClientError } from '@/lib/api';
 import { normalizeNigerianPhone } from '@/lib/format';
@@ -67,7 +67,7 @@ export function BuyerProfilePage() {
       .finally(() => setIsLoading(false));
   }, [showToast]);
 
-  const handleSave = async (e: FormEvent) => {
+  const handleSave = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const normalizedPhone = normalizeNigerianPhone(form.phone);
     if (normalizedPhone && !/^(?:\+234|234|0)[789][01]\d{8}$/.test(normalizedPhone)) {
@@ -127,7 +127,7 @@ export function BuyerProfilePage() {
             if (isEditing) syncForm(profile);
             setIsEditing((prev) => !prev);
           }}
-          className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#164225] px-4 text-xs font-semibold text-white hover:bg-[#0f2a1a] cursor-pointer"
+          className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#164225] px-4 text-xs font-semibold text-white hover:bg-brand-deep cursor-pointer"
         >
           <Edit3 className="h-3.5 w-3.5" />
           <span>{isEditing ? 'Cancel Editing' : 'Edit Profile'}</span>
@@ -137,7 +137,7 @@ export function BuyerProfilePage() {
       {/* Organization Summary Banner */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
         <div className="flex items-center gap-4">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-[#1e4d2b]">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-brand-primary">
             <Store className="h-7 w-7" />
           </span>
           <div className="space-y-1">
@@ -173,7 +173,7 @@ export function BuyerProfilePage() {
       >
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
           <div className="flex items-center gap-2">
-            <Building2 className="h-4 w-4 text-[#1e4d2b]" />
+            <Building2 className="h-4 w-4 text-brand-primary" />
             <h3 className="font-heading text-base font-bold text-slate-900">Company Information</h3>
           </div>
           <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
@@ -346,7 +346,7 @@ export function BuyerProfilePage() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="rounded-xl bg-[#164225] px-5 py-2 text-xs font-semibold text-white hover:bg-[#0f2a1a] disabled:opacity-60 cursor-pointer"
+                className="rounded-xl bg-[#164225] px-5 py-2 text-xs font-semibold text-white hover:bg-brand-deep disabled:opacity-60 cursor-pointer"
               >
                 {isSaving ? 'Saving...' : 'Save Changes'}
               </button>

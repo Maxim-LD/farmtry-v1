@@ -48,7 +48,7 @@ export function AggregatorEarningsPage() {
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-[#1E4D2B]">Earnings</h1>
+          <h1 className="font-heading text-2xl font-bold text-brand-primary">Earnings</h1>
           <p className="mt-0.5 text-xs text-slate-500">
             Manage your aggregation commissions and verified batch payouts.
           </p>
@@ -70,7 +70,7 @@ export function AggregatorEarningsPage() {
       )}
 
       {/* Signature Green Balance Card matching Earnings.png */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#0F2A1A] via-[#1E4D2B] to-[#3B7A2C] p-6 text-white shadow-lg">
+      <section className="rounded-3xl bg-gradient-to-br from-brand-deep via-brand-primary to-[#3B7A2C] p-6 text-white shadow-lg">
         <div className="flex items-start justify-between">
           <div>
             <p className="text-[11px] font-semibold tracking-widest text-emerald-200 uppercase">
@@ -81,13 +81,13 @@ export function AggregatorEarningsPage() {
             </p>
           </div>
           <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10">
-            <Wallet className="h-5 w-5 text-[#F9A825]" />
+            <Wallet className="h-5 w-5 text-brand-gold" />
           </span>
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium">
-            <TrendingUp className="h-3.5 w-3.5 text-[#63AF32]" />
+            <TrendingUp className="h-3.5 w-3.5 text-brand-leaf" />
             {earnings?.commissionRatePercent ?? 3.5}% Commission Tier
           </span>
         </div>
@@ -100,7 +100,7 @@ export function AggregatorEarningsPage() {
             disabled
             title="Bank withdrawal payouts are managed during scheduled settlement cycles"
             leftIcon={<Landmark className="h-4 w-4" />}
-            className="h-12 rounded-2xl bg-[#F9A825] font-bold text-[#0F2A1A] disabled:opacity-90"
+            className="h-12 rounded-2xl bg-brand-gold font-bold text-brand-deep disabled:opacity-90"
           >
             Withdraw to Bank
           </Button>
@@ -122,7 +122,7 @@ export function AggregatorEarningsPage() {
           </p>
         </Card>
 
-        <Card className="border-l-4 border-l-[#F9A825] p-5">
+        <Card className="border-l-4 border-l-brand-gold p-5">
           <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
             Pending Commission
           </p>
@@ -139,7 +139,7 @@ export function AggregatorEarningsPage() {
       {/* Monthly Breakdown */}
       <Card className="p-5">
         <div className="flex items-center gap-2">
-          <Calendar className="h-4 w-4 text-[#1E4D2B]" />
+          <Calendar className="h-4 w-4 text-brand-primary" />
           <h2 className="font-heading text-base font-bold text-slate-900">Monthly Breakdown</h2>
         </div>
 
@@ -157,7 +157,7 @@ export function AggregatorEarningsPage() {
                     {m.logsCount} verified log(s) • {formatWeightKg(m.totalWeight)}
                   </p>
                 </div>
-                <p className="font-heading font-bold text-[#1E4D2B]">{formatNgn(m.earnings)}</p>
+                <p className="font-heading font-bold text-brand-primary">{formatNgn(m.earnings)}</p>
               </div>
             ))}
           </div>
@@ -188,7 +188,7 @@ export function AggregatorEarningsPage() {
                   </div>
                   <p className="mt-0.5 text-xs text-slate-400">{formatDateTime(p.verifiedAt)}</p>
                 </div>
-                <p className="font-heading font-bold text-[#1E4D2B]">
+                <p className="font-heading font-bold text-brand-primary">
                   +{formatNgn(p.commissionEarned)}
                 </p>
               </div>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type SubmitEvent } from 'react';
 import { BarChart2, Plus, RefreshCw, ShieldCheck, Sparkles } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -90,7 +90,7 @@ export function AggregatorPromotionsPage() {
     void loadData();
   }, [loadData]);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const targetListingId = (
       selectedListingId === '__manual__' ? manualListingId : selectedListingId
@@ -170,7 +170,7 @@ export function AggregatorPromotionsPage() {
 
       {/* BRD Guardrail Banner */}
       <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-900">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1e4d2b]" />
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
         <p>
           <strong>Verification Guarantee:</strong> Only active, field-verified listings linked to your
           aggregator account are eligible for sponsorship. Admin approval activates campaign placement.
@@ -236,7 +236,7 @@ export function AggregatorPromotionsPage() {
                       Engagement
                     </span>
                     <p className="inline-flex items-center gap-1 font-semibold text-slate-800">
-                      <BarChart2 className="h-3 w-3 text-[#1e4d2b]" />
+                      <BarChart2 className="h-3 w-3 text-brand-primary" />
                       {c.impressions} / {c.clicks}
                     </p>
                   </div>

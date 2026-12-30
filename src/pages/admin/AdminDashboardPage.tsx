@@ -194,7 +194,7 @@ export function AdminDashboardPage() {
                 {formatNgn(analytics?.financials.gmv ?? analytics?.financials.totalOrderRevenue)}
               </p>
             </div>
-            <span className="rounded-xl bg-[#F2F8F3] p-2.5 text-[#164225]">
+            <span className="rounded-xl bg-brand-light p-2.5 text-[#164225]">
               <Wallet className="h-5 w-5" />
             </span>
           </div>
@@ -367,7 +367,7 @@ export function AdminDashboardPage() {
               </p>
               <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-200">
                 <div
-                  className="h-full rounded-full bg-[#F9A825] transition-all"
+                  className="h-full rounded-full bg-brand-gold transition-all"
                   style={{ width: `${recoveredWasteKg > 0 ? Math.max(6, wastePct) : 0}%` }}
                 />
               </div>
@@ -398,7 +398,7 @@ export function AdminDashboardPage() {
                       </div>
                       <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className="h-full rounded-full bg-[#63AF32]"
+                          className="h-full rounded-full bg-brand-leaf"
                           style={{ width: `${Math.max(4, pct)}%` }}
                         />
                       </div>
@@ -496,7 +496,7 @@ export function AdminDashboardPage() {
             </Link>
             <Link
               to="/admin/farmers"
-              className="inline-flex flex-1 items-center justify-center rounded-xl bg-[#164225] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0F2A1A]"
+              className="inline-flex flex-1 items-center justify-center rounded-xl bg-[#164225] px-3 py-2 text-xs font-semibold text-white hover:bg-brand-deep"
             >
               Farmer Registry
             </Link>
@@ -518,7 +518,7 @@ export function AdminDashboardPage() {
 
         {auditLogs.length === 0 ? (
           <div className="flex items-center gap-2 p-6 text-sm text-slate-500">
-            <CheckCircle2 className="h-4 w-4 text-[#63AF32]" />
+            <CheckCircle2 className="h-4 w-4 text-brand-leaf" />
             No administrative audit events logged yet.
           </div>
         ) : (

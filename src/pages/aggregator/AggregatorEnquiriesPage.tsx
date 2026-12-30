@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type SubmitEvent } from 'react';
 import { Calendar, MapPin, MessageSquare, RefreshCw, Send } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -79,7 +79,7 @@ export function AggregatorEnquiriesPage() {
     setSupplierResponse('');
   };
 
-  const handleSendQuote = async (e: FormEvent) => {
+  const handleSendQuote = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!respondTarget) return;
 

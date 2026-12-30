@@ -43,10 +43,10 @@ export function AccountVerifiedPage() {
     : 'Continue to Sign In';
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0f2a1a] px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-brand-deep px-4 py-12">
       <div className="w-full max-w-[672px] overflow-hidden rounded-xl bg-white shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)]">
         {/* Top Decorative Gradient Accent Bar */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-[#1e4d2b] via-[#fcab28] to-[#bbefc1]" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-brand-primary via-[#fcab28] to-[#bbefc1]" />
 
         <div className="flex flex-col items-center px-6 py-12 text-center sm:px-12 sm:py-20">
           {/* Brand Lockup */}
@@ -73,7 +73,7 @@ export function AccountVerifiedPage() {
               alt=""
               className="pointer-events-none absolute -bottom-1 -left-2 h-[15px] w-[9px]"
             />
-            <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#1e4d2b] shadow-md">
+            <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-brand-primary shadow-md">
               <img src={rosetteCheck} alt="" className="h-7 w-7" />
             </div>
           </div>
@@ -93,7 +93,7 @@ export function AccountVerifiedPage() {
           <Link
             to={ctaPath}
             state={!sessionUser && state.from ? { from: state.from, reason: state.reason } : undefined}
-            className="mt-8 flex h-12 w-full max-w-[576px] items-center justify-center gap-2 rounded-lg bg-[#1e4d2b] px-6 text-sm font-bold tracking-[0.14px] text-white shadow-xs transition-colors hover:bg-[#163e26]"
+            className="mt-8 flex h-12 w-full max-w-[576px] items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 text-sm font-bold tracking-[0.14px] text-white shadow-xs transition-colors hover:bg-[#163e26]"
           >
             <span>{ctaLabel}</span>
             <ArrowRight className="h-4 w-4" />

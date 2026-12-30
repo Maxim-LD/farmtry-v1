@@ -257,13 +257,13 @@ export function AggregatorNewLogPage() {
         <button
           type="button"
           onClick={() => (step > 1 && step < 4 ? setStep((s) => (s - 1) as 1 | 2 | 3) : navigate(-1))}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#1E4D2B] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-brand-primary cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
           Back
         </button>
 
-        <h1 className="font-heading text-lg font-bold text-[#1E4D2B]">
+        <h1 className="font-heading text-lg font-bold text-brand-primary">
           {step === 1
             ? pipeline === 'waste'
               ? 'Log Waste'
@@ -286,7 +286,7 @@ export function AggregatorNewLogPage() {
               <div
                 className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${
                   isDone || isCurrent
-                    ? 'bg-[#1E4D2B] text-white'
+                    ? 'bg-brand-primary text-white'
                     : 'bg-slate-200 text-slate-500'
                 }`}
               >
@@ -294,7 +294,7 @@ export function AggregatorNewLogPage() {
               </div>
               {idx < 3 && (
                 <div
-                  className={`mx-2 h-0.5 flex-1 ${step > num ? 'bg-[#1E4D2B]' : 'bg-slate-200'}`}
+                  className={`mx-2 h-0.5 flex-1 ${step > num ? 'bg-brand-primary' : 'bg-slate-200'}`}
                 />
               )}
             </div>
@@ -310,7 +310,7 @@ export function AggregatorNewLogPage() {
               type="button"
               onClick={() => handlePipelineChange('fresh-produce')}
               className={`rounded-lg py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                pipeline === 'fresh-produce' ? 'bg-[#1E4D2B] text-white' : 'text-slate-600'
+                pipeline === 'fresh-produce' ? 'bg-brand-primary text-white' : 'text-slate-600'
               }`}
             >
               Fresh Produce (100% Cash)
@@ -319,7 +319,7 @@ export function AggregatorNewLogPage() {
               type="button"
               onClick={() => handlePipelineChange('waste')}
               className={`rounded-lg py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                pipeline === 'waste' ? 'bg-[#1E4D2B] text-white' : 'text-slate-600'
+                pipeline === 'waste' ? 'bg-brand-primary text-white' : 'text-slate-600'
               }`}
             >
               Agro-Waste (70/30 Split)
@@ -335,7 +335,7 @@ export function AggregatorNewLogPage() {
                 id="quick-farmer"
                 value={farmerPhone}
                 onChange={(e) => setFarmerPhone(e.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-[#1E4D2B] focus:outline-none"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-brand-primary focus:outline-none"
               >
                 <option value="">-- Enter phone manually below --</option>
                 {storedFarmers.map((f) => (
@@ -379,7 +379,7 @@ export function AggregatorNewLogPage() {
               id="crop-select"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-[#1E4D2B] focus:outline-none"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-brand-primary focus:outline-none"
             >
               {categoryOptions.map((item) => (
                 <option key={item} value={item}>
@@ -429,7 +429,7 @@ export function AggregatorNewLogPage() {
                     onClick={() => setCondition(grade.value)}
                     className={`rounded-xl border px-3 py-2.5 text-center transition-colors cursor-pointer ${
                       active
-                        ? 'border-[#1E4D2B] bg-[#1E4D2B] text-white'
+                        ? 'border-brand-primary bg-brand-primary text-white'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -456,7 +456,7 @@ export function AggregatorNewLogPage() {
             fullWidth
             onClick={() => validateStep1() && setStep(2)}
             rightIcon={<ArrowRight className="h-4 w-4" />}
-            className="h-12 rounded-full bg-[#1E4D2B]"
+            className="h-12 rounded-full bg-brand-primary"
           >
             Next
           </Button>
@@ -502,7 +502,7 @@ export function AggregatorNewLogPage() {
                   onClick={() => setPhotoUrl(preset.url)}
                   className={`rounded-full border px-3 py-1 text-xs font-medium cursor-pointer ${
                     photoUrl === preset.url
-                      ? 'border-[#1E4D2B] bg-[#F2F8F3] text-[#1E4D2B]'
+                      ? 'border-brand-primary bg-brand-light text-brand-primary'
                       : 'border-slate-200 bg-white text-slate-600'
                   }`}
                 >
@@ -557,7 +557,7 @@ export function AggregatorNewLogPage() {
             fullWidth
             onClick={() => validateStep2() && setStep(3)}
             rightIcon={<ArrowRight className="h-4 w-4" />}
-            className="h-12 rounded-full bg-[#1E4D2B]"
+            className="h-12 rounded-full bg-brand-primary"
           >
             Next
           </Button>
@@ -586,7 +586,7 @@ export function AggregatorNewLogPage() {
             </div>
             <div className="flex items-center justify-between py-3">
               <dt className="text-slate-500">Quantity</dt>
-              <dd className="font-bold text-[#1E4D2B]">{formatWeightKg(Number(weightKg))}</dd>
+              <dd className="font-bold text-brand-primary">{formatWeightKg(Number(weightKg))}</dd>
             </div>
             <div className="flex items-center justify-between py-3">
               <dt className="text-slate-500">Quality Grade</dt>
@@ -617,7 +617,7 @@ export function AggregatorNewLogPage() {
               type="checkbox"
               checked={confirmed}
               onChange={(e) => setConfirmed(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded accent-[#1E4D2B]"
+              className="mt-0.5 h-4 w-4 rounded accent-brand-primary"
             />
             <span>
               <strong className="block text-slate-900">I confirm all details are correct</strong>
@@ -633,7 +633,7 @@ export function AggregatorNewLogPage() {
             isLoading={isSubmitting}
             onClick={handleSubmitLog}
             rightIcon={<Upload className="h-4 w-4" />}
-            className="h-12 rounded-full bg-[#1E4D2B]"
+            className="h-12 rounded-full bg-brand-primary"
           >
             Submit Verification
           </Button>
@@ -643,12 +643,12 @@ export function AggregatorNewLogPage() {
       {/* STEP 4: SUBMISSION SUCCESSFUL */}
       {step === 4 && createdLog && (
         <Card className="space-y-5 p-6 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#63AF32] text-white shadow-md">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-leaf text-white shadow-md">
             <CheckCircle2 className="h-9 w-9" />
           </div>
 
           <div>
-            <h2 className="font-heading text-2xl font-bold text-[#1E4D2B]">
+            <h2 className="font-heading text-2xl font-bold text-brand-primary">
               Submission Successful!
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-slate-600">
@@ -684,7 +684,7 @@ export function AggregatorNewLogPage() {
               View &amp; Share QR Ticket
             </Button>
             <Link to="/aggregator" className="block">
-              <Button variant="primary" fullWidth className="bg-[#1E4D2B]">
+              <Button variant="primary" fullWidth className="bg-brand-primary">
                 Go to Home
               </Button>
             </Link>

@@ -5,7 +5,7 @@ import { BrandLogo } from '@/components/auth/BrandLogo';
 export function MarketplaceFooter() {
   return (
     <footer className="bg-[#0b2014] text-emerald-50">
-      <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">

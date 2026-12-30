@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type SubmitEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, Clock, LogOut, ShieldCheck } from 'lucide-react';
 import { Badge, PublicIdBadge } from '@/components/ui/Badge';
@@ -60,7 +60,7 @@ export function AggregatorProfilePage() {
     void fetchProfileAndStatus();
   }, [fetchProfileAndStatus]);
 
-  const handleSubmitKyc = async (e: FormEvent) => {
+  const handleSubmitKyc = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (governmentIdType === 'nin' && !/^\d{11}$/.test(governmentIdNumber.trim())) {
@@ -120,7 +120,7 @@ export function AggregatorProfilePage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-heading text-2xl font-bold text-[#1E4D2B]">Profile &amp; KYC</h1>
+        <h1 className="font-heading text-2xl font-bold text-brand-primary">Profile &amp; KYC</h1>
         <p className="mt-0.5 text-xs text-slate-500">
           Your field aggregator credentials, verification checklist, and commission tier.
         </p>
@@ -148,9 +148,9 @@ export function AggregatorProfilePage() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#F2F8F3] px-4 py-3 text-right">
+          <div className="rounded-2xl bg-brand-light px-4 py-3 text-right">
             <p className="text-[11px] font-semibold text-slate-500 uppercase">Zone &amp; Tier</p>
-            <p className="mt-0.5 font-heading text-base font-bold text-[#1E4D2B]">
+            <p className="mt-0.5 font-heading text-base font-bold text-brand-primary">
               {profile?.zone || 'Default'}
             </p>
             <p className="text-xs text-slate-600">
@@ -165,7 +165,7 @@ export function AggregatorProfilePage() {
         <Card className="space-y-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-[#1E4D2B]" />
+              <ShieldCheck className="h-5 w-5 text-brand-primary" />
               <div>
                 <h2 className="font-heading text-base font-bold text-slate-900">
                   KYC Verification Status
@@ -192,8 +192,8 @@ export function AggregatorProfilePage() {
               >
                 <span className="font-medium text-slate-800">{step.label}</span>
                 {step.done ? (
-                  <span className="inline-flex items-center gap-1 font-semibold text-[#1E4D2B]">
-                    <CheckCircle2 className="h-4 w-4 text-[#63AF32]" /> Done
+                  <span className="inline-flex items-center gap-1 font-semibold text-brand-primary">
+                    <CheckCircle2 className="h-4 w-4 text-brand-leaf" /> Done
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 font-medium text-amber-700">
@@ -281,7 +281,7 @@ export function AggregatorProfilePage() {
               variant="primary"
               fullWidth
               isLoading={isSubmittingKyc}
-              className="h-11 bg-[#1E4D2B]"
+              className="h-11 bg-brand-primary"
             >
               Submit KYC for Admin Review
             </Button>

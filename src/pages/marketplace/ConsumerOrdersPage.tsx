@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type SubmitEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -111,7 +111,7 @@ export function ConsumerOrdersPage() {
     setQrPayload('');
   };
 
-  const handleConfirmDelivery = async (e: FormEvent) => {
+  const handleConfirmDelivery = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!confirmTarget) return;
 
@@ -159,7 +159,7 @@ export function ConsumerOrdersPage() {
     }
   };
 
-  const handleFileDispute = async (e: FormEvent) => {
+  const handleFileDispute = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!disputeTarget) return;
     if (disputeReason.trim().length < 10) {
@@ -201,7 +201,7 @@ export function ConsumerOrdersPage() {
       <main className="mx-auto w-full max-w-[1040px] flex-1 px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold tracking-wider text-[#1e4d2b] uppercase">
+            <p className="text-xs font-semibold tracking-wider text-brand-primary uppercase">
               Order Tracking &amp; Receipt
             </p>
             <h1 className="mt-1 font-heading text-2xl font-bold text-[#023616] sm:text-3xl">
@@ -229,7 +229,7 @@ export function ConsumerOrdersPage() {
                 onClick={() => setStatusFilter(tab.value)}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   statusFilter === tab.value
-                    ? 'bg-[#1e4d2b] text-white'
+                    ? 'bg-brand-primary text-white'
                     : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                 }`}
               >
@@ -356,7 +356,7 @@ export function ConsumerOrdersPage() {
                         onClick={() =>
                           setExpandedTrackId((prev) => (prev === order.id ? null : order.id))
                         }
-                        leftIcon={<Truck className="h-3.5 w-3.5 text-[#1e4d2b]" />}
+                        leftIcon={<Truck className="h-3.5 w-3.5 text-brand-primary" />}
                       >
                         {expandedTrackId === order.id ? 'Hide Tracking' : 'Track Order'}
                       </Button>
@@ -406,7 +406,7 @@ export function ConsumerOrdersPage() {
                           size="sm"
                           onClick={() => handleOpenConfirm(order)}
                           leftIcon={<CheckCircle2 className="h-4 w-4" />}
-                          className="bg-[#1e4d2b]"
+                          className="bg-brand-primary"
                         >
                           Confirm Delivery
                         </Button>
@@ -455,7 +455,7 @@ export function ConsumerOrdersPage() {
                 type="button"
                 onClick={() => setConfirmMode('direct')}
                 className={`rounded-lg py-2 font-semibold cursor-pointer ${
-                  confirmMode === 'direct' ? 'bg-[#1e4d2b] text-white' : 'text-slate-600'
+                  confirmMode === 'direct' ? 'bg-brand-primary text-white' : 'text-slate-600'
                 }`}
               >
                 Confirm Receipt
@@ -464,7 +464,7 @@ export function ConsumerOrdersPage() {
                 type="button"
                 onClick={() => setConfirmMode('qr')}
                 className={`inline-flex items-center justify-center gap-1 rounded-lg py-2 font-semibold cursor-pointer ${
-                  confirmMode === 'qr' ? 'bg-[#1e4d2b] text-white' : 'text-slate-600'
+                  confirmMode === 'qr' ? 'bg-brand-primary text-white' : 'text-slate-600'
                 }`}
               >
                 <QrCode className="h-3.5 w-3.5" />
@@ -473,7 +473,7 @@ export function ConsumerOrdersPage() {
             </div>
 
             {confirmMode === 'direct' ? (
-              <p className="rounded-xl border border-[#63af32]/30 bg-[#f2f8f3] p-3.5 text-xs leading-relaxed text-[#0f2a1a]">
+              <p className="rounded-xl border border-brand-leaf/30 bg-brand-light p-3.5 text-xs leading-relaxed text-brand-deep">
                 By confirming delivery, you acknowledge that all items in this order have arrived in
                 good condition.
               </p>
@@ -533,7 +533,7 @@ export function ConsumerOrdersPage() {
               value={disputeReason}
               onChange={(e) => setDisputeReason(e.target.value)}
               placeholder="Describe missing items, quality issues, or weight discrepancy (min 10 chars)..."
-              className="w-full rounded-xl border border-slate-200 p-3 text-sm text-slate-900 focus:border-[#1e4d2b] focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 p-3 text-sm text-slate-900 focus:border-brand-primary focus:outline-none"
               required
             />
             <Input

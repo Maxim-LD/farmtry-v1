@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Eye, EyeOff, KeyRound, Lock, ShieldCheck } from 'lucide-react';
 import { api, ApiClientError } from '@/lib/api';
@@ -105,7 +105,7 @@ export function AggregatorJoinPage() {
     };
   }, [searchParams]);
 
-  async function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setErrorMessage('');
 
@@ -236,7 +236,7 @@ export function AggregatorJoinPage() {
                 className={`h-11 w-full rounded-lg border border-[#dce4db] pl-10 pr-4 font-mono text-[13px] uppercase tracking-wider focus:outline-none ${
                   inviteCodeLocked
                     ? 'cursor-not-allowed bg-slate-100 text-slate-600'
-                    : 'bg-white text-slate-900 placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-[#1e4d2b] focus:ring-2 focus:ring-[#1e4d2b]/15'
+                    : 'bg-white text-slate-900 placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15'
                 }`}
               />
             </div>
@@ -258,7 +258,7 @@ export function AggregatorJoinPage() {
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="Amina"
                 required
-                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
               />
             </div>
 
@@ -276,7 +276,7 @@ export function AggregatorJoinPage() {
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Bello"
                 required
-                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
               />
             </div>
           </div>
@@ -293,7 +293,7 @@ export function AggregatorJoinPage() {
               id="aggregatorZone"
               value={zoneChoice}
               onChange={(e) => setZoneChoice(e.target.value)}
-              className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+              className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
             >
               {NIGERIA_ZONES.map((z) => (
                 <option key={z} value={z}>
@@ -309,7 +309,7 @@ export function AggregatorJoinPage() {
                 value={customZone}
                 onChange={(e) => setCustomZone(e.target.value)}
                 placeholder="e.g. Ogbomosho North, Oyo"
-                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
               />
             )}
           </div>
@@ -343,7 +343,7 @@ export function AggregatorJoinPage() {
               className={`h-11 w-full rounded-lg border border-[#dce4db] px-4 text-[13px] focus:outline-none ${
                 emailLocked
                   ? 'cursor-not-allowed bg-slate-100 text-slate-600'
-                  : 'bg-white text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:ring-2 focus:ring-[#1e4d2b]/15'
+                  : 'bg-white text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15'
               }`}
             />
           </div>
@@ -362,7 +362,7 @@ export function AggregatorJoinPage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="08160542190"
-              className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+              className="h-11 w-full rounded-lg border border-[#dce4db] bg-white px-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
             />
           </div>
 
@@ -382,7 +382,7 @@ export function AggregatorJoinPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Min. 8 characters"
                 required
-                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white pl-4 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                className="h-11 w-full rounded-lg border border-[#dce4db] bg-white pl-4 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
               />
               <button
                 type="button"
@@ -401,19 +401,19 @@ export function AggregatorJoinPage() {
               type="checkbox"
               checked={agreeTerms}
               onChange={(e) => setAgreeTerms(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#1e4d2b] focus:ring-[#1e4d2b]"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-primary focus:ring-brand-primary"
             />
             <span>
               I agree to Farmtry&apos;s{' '}
-              <span className="font-semibold text-[#1e4d2b]">Field Partner Terms</span> and{' '}
-              <span className="font-semibold text-[#1e4d2b]">Verification Guidelines</span>.
+              <span className="font-semibold text-brand-primary">Field Partner Terms</span> and{' '}
+              <span className="font-semibold text-brand-primary">Verification Guidelines</span>.
             </span>
           </label>
 
           <button
             type="submit"
             disabled={isSubmitting || isValidatingInvite || Boolean(inviteInvalidReason)}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#1e4d2b] px-4 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#163e26] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#163e26] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
           >
             <span>{isSubmitting ? 'Validating invite & creating account...' : 'Register Aggregator'}</span>
             <ArrowRight className="h-4 w-4" />
@@ -423,13 +423,13 @@ export function AggregatorJoinPage() {
         <div className="mt-6 space-y-2 border-t border-slate-100 pt-4 text-center text-xs text-slate-500">
           <p>
             Looking to buy fresh produce or bulk supply?{' '}
-            <Link to="/get-started" className="font-semibold text-[#1e4d2b] hover:underline">
+            <Link to="/get-started" className="font-semibold text-brand-primary hover:underline">
               Public Sign Up
             </Link>
           </p>
           <p>
             Already registered?{' '}
-            <Link to="/login" className="font-semibold text-[#1e4d2b] hover:underline">
+            <Link to="/login" className="font-semibold text-brand-primary hover:underline">
               Log In
             </Link>
           </p>

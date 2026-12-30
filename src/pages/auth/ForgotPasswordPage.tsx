@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Check, Mail, ShieldCheck, Smartphone } from 'lucide-react';
 import { api, ApiClientError } from '@/lib/api';
@@ -25,7 +25,7 @@ export function ForgotPasswordPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
 
@@ -74,7 +74,7 @@ export function ForgotPasswordPage() {
         {/* Left Branded Column */}
         <aside className="relative flex flex-col justify-between overflow-hidden bg-[#12361e] p-8 text-white sm:p-14 lg:col-span-5">
           <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#4ade80]/10 blur-3xl" />
-          <div className="pointer-events-none absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-[#1e4d2b]/40 blur-3xl" />
+          <div className="pointer-events-none absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-brand-primary/40 blur-3xl" />
 
           <div className="relative space-y-8">
             <Link to="/" className="inline-flex items-center gap-3">
@@ -167,7 +167,7 @@ export function ForgotPasswordPage() {
                     }}
                     className={`flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition-all cursor-pointer ${
                       method === 'email'
-                        ? 'bg-white text-[#1e4d2b] shadow-xs'
+                        ? 'bg-white text-brand-primary shadow-xs'
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
@@ -182,7 +182,7 @@ export function ForgotPasswordPage() {
                     }}
                     className={`flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition-all cursor-pointer ${
                       method === 'sms'
-                        ? 'bg-white text-[#1e4d2b] shadow-xs'
+                        ? 'bg-white text-brand-primary shadow-xs'
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
@@ -204,7 +204,7 @@ export function ForgotPasswordPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="h-12 w-full rounded-lg border border-gray-300 bg-white px-4 text-sm text-gray-900 shadow-2xs placeholder:text-gray-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                    className="h-12 w-full rounded-lg border border-gray-300 bg-white px-4 text-sm text-gray-900 shadow-2xs placeholder:text-gray-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
                   />
                 </div>
               ) : (
@@ -219,7 +219,7 @@ export function ForgotPasswordPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="08160542190"
-                    className="h-12 w-full rounded-lg border border-gray-300 bg-white px-4 text-sm text-gray-900 shadow-2xs placeholder:text-gray-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                    className="h-12 w-full rounded-lg border border-gray-300 bg-white px-4 text-sm text-gray-900 shadow-2xs placeholder:text-gray-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
                   />
                 </div>
               )}
@@ -227,18 +227,18 @@ export function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex min-h-12 w-full items-center justify-center rounded-lg bg-[#1e4d2b] px-6 py-3.5 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#163e26] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                className="flex min-h-12 w-full items-center justify-center rounded-lg bg-brand-primary px-6 py-3.5 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#163e26] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
               >
                 {isSubmitting ? 'Sending...' : 'Send Recovery Code'}
               </button>
 
               <div className="flex items-start gap-3 rounded-xl border border-[#064e3b]/10 bg-[#f9faf4] p-4 text-xs leading-5 text-gray-600">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1e4d2b]" />
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
                 <p>
                   If you no longer have access to this email, contact platform admin support at{' '}
                   <a
                     href="mailto:farmtry@gmail.com"
-                    className="font-semibold text-[#1e4d2b] underline"
+                    className="font-semibold text-brand-primary underline"
                   >
                     farmtry@gmail.com
                   </a>
@@ -250,7 +250,7 @@ export function ForgotPasswordPage() {
 
           <p className="text-center text-xs text-gray-600">
             Remember your password?{' '}
-            <Link to="/login" className="font-semibold text-[#1e4d2b] hover:underline">
+            <Link to="/login" className="font-semibold text-brand-primary hover:underline">
               Log In
             </Link>
           </p>

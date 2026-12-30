@@ -129,7 +129,7 @@ export function ProductDetailPage() {
     <div className="min-h-screen bg-[#faf7f3] text-[#191c19]">
       <MarketplaceHeader />
 
-      <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         {isLoading ? (
           <div className="flex min-h-[420px] items-center justify-center">
             <Spinner size="lg" label="Loading listing details..." />
@@ -143,7 +143,7 @@ export function ProductDetailPage() {
             <p className="mt-1 text-sm text-slate-600">{errorMessage || 'Listing not found.'}</p>
             <Link
               to="/"
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#1e4d2b] px-4 py-2.5 text-sm font-semibold text-white"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back to Marketplace</span>
@@ -153,11 +153,11 @@ export function ProductDetailPage() {
           <div className="space-y-8 pb-12">
             {/* Breadcrumb */}
             <nav className="flex flex-wrap items-center gap-2 text-xs text-gray-500">
-              <Link to="/" className="hover:text-[#1e4d2b]">
+              <Link to="/" className="hover:text-brand-primary">
                 Marketplace
               </Link>
               <span>/</span>
-              <Link to={`/?pipeline=${listing.pipeline}`} className="hover:text-[#1e4d2b]">
+              <Link to={`/?pipeline=${listing.pipeline}`} className="hover:text-brand-primary">
                 {isWaste ? 'Farm Waste' : 'Fresh Produce'}
               </Link>
               <span>/</span>
@@ -231,7 +231,7 @@ export function ProductDetailPage() {
                     <div>
                       <span className="block text-gray-400">Origin / Hub</span>
                       <span className="mt-0.5 inline-flex items-center gap-1 font-semibold text-gray-900">
-                        <MapPin className="h-3.5 w-3.5 text-[#1e4d2b]" />
+                        <MapPin className="h-3.5 w-3.5 text-brand-primary" />
                         {listing.locationZone}
                       </span>
                     </div>
@@ -309,7 +309,7 @@ export function ProductDetailPage() {
                       type="button"
                       disabled={isUpdatingCart || outOfStock}
                       onClick={() => void handleAddToCart(false)}
-                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#1e4d2b] px-5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#163e26] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#163e26] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                     >
                       <ShoppingCart className="h-4 w-4" />
                       <span>{outOfStock ? 'Out of Stock' : 'Add to Cart'}</span>
@@ -330,7 +330,7 @@ export function ProductDetailPage() {
                     <button
                       type="button"
                       onClick={() => void handleToggleWishlist()}
-                      className={`inline-flex items-center gap-1.5 font-medium hover:text-[#1e4d2b] cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 font-medium hover:text-brand-primary cursor-pointer ${
                         isSaved ? 'text-red-600' : ''
                       }`}
                     >
@@ -341,7 +341,7 @@ export function ProductDetailPage() {
                     <button
                       type="button"
                       onClick={() => void handleShare()}
-                      className="inline-flex items-center gap-1.5 font-medium hover:text-[#1e4d2b] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 font-medium hover:text-brand-primary cursor-pointer"
                     >
                       <Share2 className="h-4 w-4" />
                       <span>Copy Share Link</span>
@@ -353,7 +353,7 @@ export function ProductDetailPage() {
                 <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-2xs">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900">
-                      <Truck className="h-4 w-4 text-[#1e4d2b]" />
+                      <Truck className="h-4 w-4 text-brand-primary" />
                       <span>{isWaste ? '24-Hour Bulk Dispatch SLA' : '18-Hour Fresh Delivery SLA'}</span>
                     </span>
                     <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
@@ -391,7 +391,7 @@ export function ProductDetailPage() {
                     </div>
                     <div className="flex items-center justify-between border-t border-gray-100 pt-2 text-sm font-bold text-gray-900">
                       <span>Estimated Subtotal</span>
-                      <span className="text-[#1e4d2b]">{formatNgn(lineTotal)}</span>
+                      <span className="text-brand-primary">{formatNgn(lineTotal)}</span>
                     </div>
                   </div>
                 </div>
@@ -406,7 +406,7 @@ export function ProductDetailPage() {
                   onClick={() => setActiveTab('description')}
                   className={`pb-3 font-semibold transition-colors cursor-pointer ${
                     activeTab === 'description'
-                      ? 'border-b-2 border-[#1e4d2b] text-[#1e4d2b]'
+                      ? 'border-b-2 border-brand-primary text-brand-primary'
                       : 'text-gray-500 hover:text-gray-800'
                   }`}
                 >
@@ -417,7 +417,7 @@ export function ProductDetailPage() {
                   onClick={() => setActiveTab('specs')}
                   className={`pb-3 font-semibold transition-colors cursor-pointer ${
                     activeTab === 'specs'
-                      ? 'border-b-2 border-[#1e4d2b] text-[#1e4d2b]'
+                      ? 'border-b-2 border-brand-primary text-brand-primary'
                       : 'text-gray-500 hover:text-gray-800'
                   }`}
                 >
@@ -428,7 +428,7 @@ export function ProductDetailPage() {
                   onClick={() => setActiveTab('shipping')}
                   className={`pb-3 font-semibold transition-colors cursor-pointer ${
                     activeTab === 'shipping'
-                      ? 'border-b-2 border-[#1e4d2b] text-[#1e4d2b]'
+                      ? 'border-b-2 border-brand-primary text-brand-primary'
                       : 'text-gray-500 hover:text-gray-800'
                   }`}
                 >

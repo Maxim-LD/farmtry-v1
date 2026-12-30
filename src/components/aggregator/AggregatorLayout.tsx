@@ -152,7 +152,7 @@ export function AggregatorLayout() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#1E4D2B] text-white shadow-xs'
+                      ? 'bg-brand-primary text-white shadow-xs'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                   }`
                 }
@@ -226,7 +226,7 @@ export function AggregatorLayout() {
               <Menu className="h-5 w-5" />
             </button>
 
-            <span className="font-heading text-sm font-bold text-[#1E4D2B]">
+            <span className="font-heading text-sm font-bold text-brand-primary">
               Field Aggregator Portal
             </span>
           </div>
@@ -269,8 +269,8 @@ export function AggregatorLayout() {
                 className={({ isActive }) =>
                   `flex flex-col items-center justify-center rounded-full px-3 py-1.5 text-[10px] font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#1E4D2B] text-white shadow-xs'
-                      : 'text-slate-600 hover:text-[#1E4D2B]'
+                      ? 'bg-brand-primary text-white shadow-xs'
+                      : 'text-slate-600 hover:text-brand-primary'
                   }`
                 }
               >

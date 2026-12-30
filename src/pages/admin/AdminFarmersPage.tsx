@@ -224,7 +224,7 @@ export function AdminFarmersPage() {
                 {analytics?.users.totalFarmers ?? total}
               </p>
             </div>
-            <span className="rounded-xl bg-[#F2F8F3] p-2.5 text-[#164225]">
+            <span className="rounded-xl bg-brand-light p-2.5 text-[#164225]">
               <Sprout className="h-5 w-5" />
             </span>
           </div>
@@ -358,7 +358,7 @@ export function AdminFarmersPage() {
                     <tr key={farmer.id} className="hover:bg-slate-50/70">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2F8F3] text-xs font-bold text-[#164225]">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-light text-xs font-bold text-[#164225]">
                             {getInitials(farmer.firstName, farmer.lastName)}
                           </div>
                           <div>

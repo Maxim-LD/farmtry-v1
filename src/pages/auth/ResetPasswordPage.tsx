@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { api, ApiClientError } from '@/lib/api';
@@ -108,7 +108,7 @@ export function ResetPasswordPage() {
     }
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
 
@@ -154,7 +154,7 @@ export function ResetPasswordPage() {
     <div className="flex min-h-screen items-center justify-center bg-[#faf7f3] p-4 sm:p-8">
       <div className="grid w-full max-w-[1360px] overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] lg:grid-cols-12">
         {/* Left Branded Panel */}
-        <aside className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#0f2a1a] via-[#133522] to-[#0f2a1a] p-8 text-white sm:p-14 lg:col-span-5">
+        <aside className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-b from-brand-deep via-[#133522] to-brand-deep p-8 text-white sm:p-14 lg:col-span-5">
           <div className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#2a663b]/20 blur-2xl" />
           <div className="pointer-events-none absolute -right-20 top-1/3 h-80 w-80 rounded-full bg-[#439c5e]/15 blur-2xl" />
 
@@ -187,7 +187,7 @@ export function ResetPasswordPage() {
             <ul className="space-y-3.5">
               {PASSWORD_TIPS.map((tip) => (
                 <li key={tip} className="flex items-center gap-3 text-sm text-emerald-100">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-emerald-400/40 bg-[#1e4d2b]/80 text-[#34d399] shadow-2xs">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-emerald-400/40 bg-brand-primary/80 text-[#34d399] shadow-2xs">
                     <Check className="h-3.5 w-3.5" />
                   </span>
                   <span>{tip}</span>
@@ -249,7 +249,7 @@ export function ResetPasswordPage() {
                     value={identityInput}
                     onChange={(e) => setIdentityInput(e.target.value)}
                     placeholder="you@company.com or 08160542190"
-                    className="h-11 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                    className="h-11 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
                   />
                 </div>
               )}
@@ -263,14 +263,14 @@ export function ResetPasswordPage() {
                   {countdown > 0 ? (
                     <span className="text-xs text-slate-500">
                       Resend code in{' '}
-                      <span className="font-bold text-[#1e4d2b]">{formatTimer(countdown)}</span>
+                      <span className="font-bold text-brand-primary">{formatTimer(countdown)}</span>
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={handleResend}
                       disabled={isResending}
-                      className="text-xs font-bold text-[#1e4d2b] hover:underline cursor-pointer"
+                      className="text-xs font-bold text-brand-primary hover:underline cursor-pointer"
                     >
                       {isResending ? 'Sending...' : 'Resend code'}
                     </button>
@@ -301,7 +301,7 @@ export function ResetPasswordPage() {
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Enter new password"
-                    className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-4 pr-11 text-sm text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                    className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-4 pr-11 text-sm text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
                   />
                   <button
                     type="button"
@@ -370,7 +370,7 @@ export function ResetPasswordPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter new password"
-                    className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-4 pr-11 text-sm text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none focus:ring-2 focus:ring-[#1e4d2b]/15"
+                    className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-4 pr-11 text-sm text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15"
                   />
                   <button
                     type="button"
@@ -390,7 +390,7 @@ export function ResetPasswordPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex h-13 w-full items-center justify-center gap-2 rounded-lg bg-[#1e4d2b] px-6 text-base font-bold text-white shadow-md transition-colors hover:bg-[#163e26] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                className="flex h-13 w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 text-base font-bold text-white shadow-md transition-colors hover:bg-[#163e26] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
               >
                 <span>{isSubmitting ? 'Updating...' : 'Update Password & Sign In'}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -403,7 +403,7 @@ export function ResetPasswordPage() {
               Need direct assistance?{' '}
               <a
                 href="mailto:farmtry@gmail.com"
-                className="font-bold text-[#1e4d2b] underline"
+                className="font-bold text-brand-primary underline"
               >
                 Contact Farmtry Security Team
               </a>

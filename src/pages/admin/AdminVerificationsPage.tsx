@@ -466,7 +466,7 @@ export function AdminVerificationsPage() {
             </div>
           ) : logs.length === 0 ? (
             <Card className="p-10 text-center">
-              <CheckCircle2 className="mx-auto h-9 w-9 text-[#63AF32]" />
+              <CheckCircle2 className="mx-auto h-9 w-9 text-brand-leaf" />
               <p className="mt-2 text-sm font-semibold text-slate-800">
                 No intake logs match these filters
               </p>
@@ -661,7 +661,7 @@ export function AdminVerificationsPage() {
               {kycQueue === 'aggregators' &&
                 (aggKyc.length === 0 ? (
                   <Card className="p-10 text-center">
-                    <CheckCircle2 className="mx-auto h-8 w-8 text-[#63AF32]" />
+                    <CheckCircle2 className="mx-auto h-8 w-8 text-brand-leaf" />
                     <p className="mt-2 text-sm font-medium text-slate-700">
                       No pending Aggregator KYC applications
                     </p>
@@ -763,7 +763,7 @@ export function AdminVerificationsPage() {
               {kycQueue === 'buyers' &&
                 (buyerKyc.length === 0 ? (
                   <Card className="p-10 text-center">
-                    <CheckCircle2 className="mx-auto h-8 w-8 text-[#63AF32]" />
+                    <CheckCircle2 className="mx-auto h-8 w-8 text-brand-leaf" />
                     <p className="mt-2 text-sm font-medium text-slate-700">
                       No pending Corporate Buyer KYC applications
                     </p>
@@ -852,7 +852,7 @@ export function AdminVerificationsPage() {
               {kycQueue === 'dealers' &&
                 (dealerKyc.length === 0 ? (
                   <Card className="p-10 text-center">
-                    <CheckCircle2 className="mx-auto h-8 w-8 text-[#63AF32]" />
+                    <CheckCircle2 className="mx-auto h-8 w-8 text-brand-leaf" />
                     <p className="mt-2 text-sm font-medium text-slate-700">
                       No pending Agro-Input Dealer KYC applications
                     </p>
@@ -966,7 +966,7 @@ export function AdminVerificationsPage() {
                 onClick={() => setPricingMode('ratePerKg')}
                 className={`flex-1 rounded-xl border py-2 text-xs font-semibold cursor-pointer ${
                   pricingMode === 'ratePerKg'
-                    ? 'border-[#164225] bg-[#F2F8F3] text-[#164225]'
+                    ? 'border-[#164225] bg-brand-light text-[#164225]'
                     : 'border-slate-200 text-slate-600'
                 }`}
               >
@@ -977,7 +977,7 @@ export function AdminVerificationsPage() {
                 onClick={() => setPricingMode('amount')}
                 className={`flex-1 rounded-xl border py-2 text-xs font-semibold cursor-pointer ${
                   pricingMode === 'amount'
-                    ? 'border-[#164225] bg-[#F2F8F3] text-[#164225]'
+                    ? 'border-[#164225] bg-brand-light text-[#164225]'
                     : 'border-slate-200 text-slate-600'
                 }`}
               >
@@ -1016,7 +1016,7 @@ export function AdminVerificationsPage() {
             </div>
 
             {/* Dual Wallet Settlement Preview */}
-            <div className="rounded-xl border border-[#63AF32]/30 bg-[#F2F8F3] p-4 text-xs">
+            <div className="rounded-xl border border-brand-leaf/30 bg-brand-light p-4 text-xs">
               <p className="font-semibold text-[#164225]">Dual-Wallet Settlement Preview</p>
               <div className="mt-2 grid grid-cols-3 gap-2">
                 <div>

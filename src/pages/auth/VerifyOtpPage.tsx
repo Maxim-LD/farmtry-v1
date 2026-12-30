@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Info, Mail, MessageSquare, Smartphone, Timer } from 'lucide-react';
 import { api, ApiClientError } from '@/lib/api';
@@ -64,7 +64,7 @@ export function VerifyOtpPage() {
     };
   };
 
-  const handleVerify = async (e: FormEvent) => {
+  const handleVerify = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
 
@@ -148,10 +148,10 @@ export function VerifyOtpPage() {
     ROLE_PILL_LABEL[state.role ?? 'consumer'] ?? ROLE_PILL_LABEL.consumer;
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#0f2a1a]">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-brand-deep">
       {/* Ambient blurs matching Figma */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
-        <div className="h-[600px] w-[600px] rounded-full bg-[#1e4d2b]/20 blur-[60px]" />
+        <div className="h-[600px] w-[600px] rounded-full bg-brand-primary/20 blur-[60px]" />
         <div className="h-[450px] w-[450px] rounded-full bg-[#fcab28]/10 blur-[45px]" />
       </div>
 
@@ -304,7 +304,7 @@ export function VerifyOtpPage() {
             <button
               type="submit"
               disabled={isVerifying}
-              className="flex h-14 w-full items-center justify-center rounded-xl bg-[#023616] px-6 font-heading text-base font-semibold text-white shadow-lg transition-colors hover:bg-[#0f2a1a] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+              className="flex h-14 w-full items-center justify-center rounded-xl bg-[#023616] px-6 font-heading text-base font-semibold text-white shadow-lg transition-colors hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
             >
               {isVerifying ? 'Verifying...' : 'Verify'}
             </button>

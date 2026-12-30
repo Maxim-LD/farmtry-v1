@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   ClipboardList,
@@ -65,7 +65,7 @@ export function BuyerLayout() {
     .slice(0, 2)
     .toUpperCase();
 
-  const handleSearch = (e: FormEvent) => {
+  const handleSearch = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const q = searchTerm.trim();
     navigate(q ? `/buyer/listings?search=${encodeURIComponent(q)}` : '/buyer/listings');
@@ -78,7 +78,7 @@ export function BuyerLayout() {
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#0f2a1a] px-4 py-5 text-white">
+    <div className="flex h-full flex-col justify-between bg-brand-deep px-4 py-5 text-white">
       <div>
         {/* Brand Lockup */}
         <Link
@@ -92,9 +92,9 @@ export function BuyerLayout() {
           <div>
             <p className="font-sans text-xl font-bold leading-5 tracking-[-0.5px]">
               <span className="text-white">Farm</span>
-              <span className="text-[#63af32]">try</span>
+              <span className="text-brand-leaf">try</span>
             </p>
-            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#63af32]">
+            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand-leaf">
               CORPORATE BUYER
             </p>
           </div>
@@ -113,7 +113,7 @@ export function BuyerLayout() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#1e4d2b] text-white shadow-2xs'
+                      ? 'bg-brand-primary text-white shadow-2xs'
                       : 'text-emerald-100/80 hover:bg-white/5 hover:text-white'
                   }`
                 }
@@ -147,10 +147,10 @@ export function BuyerLayout() {
         </button>
 
         <div className="flex items-start gap-2 px-3 pt-2 text-[11px] leading-snug">
-          <Sprout className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#63af32]" />
+          <Sprout className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-leaf" />
           <div>
             <p className="font-semibold text-white">Sustainable today.</p>
-            <p className="text-[#63af32]">Food secure tomorrow.</p>
+            <p className="text-brand-leaf">Food secure tomorrow.</p>
           </div>
         </div>
       </div>
@@ -241,7 +241,7 @@ export function BuyerLayout() {
               <PublicIdBadge publicId={user?.publicId} />
             </div>
             <Link to="/buyer/profile" className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0f2a1a] text-xs font-bold text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-deep text-xs font-bold text-white">
                 {initials || 'CB'}
               </span>
               <div className="hidden text-left md:block">
@@ -253,7 +253,7 @@ export function BuyerLayout() {
         </header>
 
         {/* Page Body */}
-        <main className="mx-auto w-full max-w-[1280px] flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>
@@ -275,7 +275,7 @@ export function BuyerLayout() {
               end={item.end}
               className={({ isActive }) =>
                 `flex flex-col items-center gap-0.5 py-1 text-[10px] font-medium ${
-                  isActive ? 'text-[#1e4d2b] font-semibold' : 'text-slate-500'
+                  isActive ? 'text-brand-primary font-semibold' : 'text-slate-500'
                 }`
               }
             >

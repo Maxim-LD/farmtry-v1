@@ -140,7 +140,7 @@ export function AggregatorHomePage() {
   return (
     <div className="space-y-5">
       {/* Deep Green Top Hero Banner matching Home.png */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#0F2A1A] via-[#164225] to-[#1E4D2B] p-5 text-white shadow-lg sm:p-6">
+      <section className="rounded-3xl bg-gradient-to-br from-brand-deep via-[#164225] to-brand-primary p-5 text-white shadow-lg sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -168,14 +168,14 @@ export function AggregatorHomePage() {
         {/* Tier & Status Card */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#63AF32] bg-[#0F2A1A] text-xs font-bold text-white">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-brand-leaf bg-brand-deep text-xs font-bold text-white">
               {profile?.commissionRatePercent ?? 3.5}%
             </div>
             <div>
               <p className="text-[11px] font-semibold tracking-wider text-emerald-200 uppercase">
                 Commission Tier &amp; Standing
               </p>
-              <span className="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#F9A825]">
+              <span className="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[11px] font-semibold text-brand-gold">
                 {isKycApproved ? 'VERIFIED AGGREGATOR' : `KYC: ${kycStatus.toUpperCase()}`}
               </span>
             </div>
@@ -223,7 +223,7 @@ export function AggregatorHomePage() {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <Link to="/aggregator/farmers" className="block">
           <Card className="h-full p-4 transition-shadow hover:shadow-md">
-            <span className="inline-flex rounded-xl bg-[#F2F8F3] p-2 text-[#1E4D2B]">
+            <span className="inline-flex rounded-xl bg-brand-light p-2 text-brand-primary">
               <Sprout className="h-4 w-4" />
             </span>
             <p className="mt-3 font-heading text-2xl font-bold text-slate-900">{enrolledCount}</p>
@@ -259,7 +259,7 @@ export function AggregatorHomePage() {
 
         <Link to="/aggregator/verifications?view=verified" className="block">
           <Card className="h-full p-4 transition-shadow hover:shadow-md">
-            <span className="inline-flex rounded-xl bg-[#F2F8F3] p-2 text-[#63AF32]">
+            <span className="inline-flex rounded-xl bg-brand-light p-2 text-brand-leaf">
               <CheckCircle2 className="h-4 w-4" />
             </span>
             <p className="mt-3 font-heading text-2xl font-bold text-slate-900">
@@ -275,7 +275,7 @@ export function AggregatorHomePage() {
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-xs font-bold">
                 ₦
               </span>
-              <span className="rounded-full bg-[#63AF32]/25 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">
+              <span className="rounded-full bg-brand-leaf/25 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">
                 EARNED
               </span>
             </div>
@@ -304,8 +304,8 @@ export function AggregatorHomePage() {
         {isKycApproved ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Link to="/aggregator/farmers?add=1">
-              <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-[#1E4D2B]/40 hover:bg-[#F2F8F3]">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1E4D2B] text-white">
+              <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-brand-primary/40 hover:bg-brand-light">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-primary text-white">
                   <UserPlus className="h-4 w-4" />
                 </span>
                 <div>
@@ -316,7 +316,7 @@ export function AggregatorHomePage() {
             </Link>
 
             <Link to="/aggregator/verifications/new">
-              <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-[#1E4D2B]/40 hover:bg-[#F2F8F3]">
+              <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-brand-primary/40 hover:bg-brand-light">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-amber-800">
                   <PlusCircle className="h-4 w-4" />
                 </span>
@@ -328,8 +328,8 @@ export function AggregatorHomePage() {
             </Link>
 
             <Link to="/aggregator/matches">
-              <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-[#1E4D2B]/40 hover:bg-[#F2F8F3]">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-[#1E4D2B]">
+              <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-brand-primary/40 hover:bg-brand-light">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-brand-primary">
                   <Truck className="h-4 w-4" />
                 </span>
                 <div>
@@ -340,8 +340,8 @@ export function AggregatorHomePage() {
             </Link>
 
             <Link to="/aggregator/verifications?view=verified">
-              <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-[#1E4D2B]/40 hover:bg-[#F2F8F3]">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F8F3] text-[#1E4D2B]">
+              <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center transition-colors hover:border-brand-primary/40 hover:bg-brand-light">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-light text-brand-primary">
                   <QrCode className="h-4 w-4" />
                 </span>
                 <div>
@@ -396,7 +396,7 @@ export function AggregatorHomePage() {
           </div>
           <Link
             to="/aggregator/matches"
-            className="text-xs font-semibold text-[#1E4D2B] hover:underline"
+            className="text-xs font-semibold text-brand-primary hover:underline"
           >
             View All ({matches.length})
           </Link>
@@ -408,7 +408,7 @@ export function AggregatorHomePage() {
               <Handshake className="h-4 w-4 text-slate-400" />
               <span>No active buyer matches queued right now.</span>
             </div>
-            <Link to="/aggregator/verifications/new" className="font-semibold text-[#1E4D2B]">
+            <Link to="/aggregator/verifications/new" className="font-semibold text-brand-primary">
               Log New Batch →
             </Link>
           </Card>
@@ -435,7 +435,7 @@ export function AggregatorHomePage() {
                 </div>
                 <Link
                   to="/aggregator/matches"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1E4D2B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0F2A1A]"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-primary px-3 py-2 text-xs font-semibold text-white hover:bg-brand-deep"
                 >
                   Open Match &amp; Handover QR <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -456,7 +456,7 @@ export function AggregatorHomePage() {
           </div>
           <Link
             to="/aggregator/verifications"
-            className="text-xs font-semibold text-[#1E4D2B] hover:underline"
+            className="text-xs font-semibold text-brand-primary hover:underline"
           >
             See History →
           </Link>

@@ -234,7 +234,7 @@ export function AdminTransactionsPage() {
                 {formatNgn(analytics?.financials.platformRevenue)}
               </p>
             </div>
-            <span className="rounded-xl bg-[#F2F8F3] p-2.5 text-[#164225]">
+            <span className="rounded-xl bg-brand-light p-2.5 text-[#164225]">
               <Wallet className="h-5 w-5" />
             </span>
           </div>
@@ -447,7 +447,7 @@ export function AdminTransactionsPage() {
                         </Badge>
                         {order.qrVerifiedAt && (
                           <span title={`QR verified ${formatDateTime(order.qrVerifiedAt)}`}>
-                            <QrCode className="h-3.5 w-3.5 text-[#63AF32]" />
+                            <QrCode className="h-3.5 w-3.5 text-brand-leaf" />
                           </span>
                         )}
                       </div>
@@ -609,7 +609,7 @@ export function AdminTransactionsPage() {
                     <select
                       value={nextTrackingStatus}
                       onChange={(e) => setNextTrackingStatus(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 focus:border-[#1e4d2b] focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900 focus:border-brand-primary focus:outline-none"
                     >
                       <option value="pending">Pending Confirmation</option>
                       {ORDER_TRACKING_STAGES.filter((s) => s.key !== 'delivered').map((stage) => (
@@ -628,7 +628,7 @@ export function AdminTransactionsPage() {
                       value={trackingLocation}
                       onChange={(e) => setTrackingLocation(e.target.value)}
                       placeholder="e.g. Ibadan Aggregation Hub"
-                      className="h-9 w-full rounded-lg border border-slate-200 px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-slate-200 px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none"
                     />
                   </div>
                   <div className="sm:col-span-2">
@@ -640,7 +640,7 @@ export function AdminTransactionsPage() {
                       value={trackingNote}
                       onChange={(e) => setTrackingNote(e.target.value)}
                       placeholder="e.g. Produce quality-checked and loaded onto truck"
-                      className="h-9 w-full rounded-lg border border-slate-200 px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#1e4d2b] focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-slate-200 px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none"
                     />
                   </div>
                 </div>

@@ -299,13 +299,13 @@ export function AdminMatchesPage() {
                 {metrics.successRatePercent}%
               </p>
             </div>
-            <span className="rounded-xl bg-[#F2F8F3] p-2.5 text-[#164225]">
+            <span className="rounded-xl bg-brand-light p-2.5 text-[#164225]">
               <GitCompareArrows className="h-5 w-5" />
             </span>
           </div>
           <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100">
             <div
-              className="h-full rounded-full bg-[#63AF32]"
+              className="h-full rounded-full bg-brand-leaf"
               style={{ width: `${metrics.successRatePercent}%` }}
             />
           </div>
@@ -719,7 +719,7 @@ export function AdminMatchesPage() {
                         onClick={() => setTargetBuyerId(id)}
                         className={`rounded-lg border px-2.5 py-1 font-mono text-xs cursor-pointer ${
                           targetBuyerId === id
-                            ? 'border-[#164225] bg-[#F2F8F3] font-semibold text-[#164225]'
+                            ? 'border-[#164225] bg-brand-light font-semibold text-[#164225]'
                             : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                         }`}
                       >

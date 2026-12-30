@@ -71,7 +71,7 @@ export function AggregatorWelcomePage() {
             <div className="flex items-center gap-2.5">
               <BrandLogo size="md" />
               <div>
-                <p className="font-heading text-base font-bold leading-none text-[#1E4D2B]">
+                <p className="font-heading text-base font-bold leading-none text-brand-primary">
                   FarmTry
                 </p>
                 <p className="mt-0.5 text-[10px] font-medium text-slate-500">
@@ -83,7 +83,7 @@ export function AggregatorWelcomePage() {
             {!isLast && (
               <Link
                 to="/login"
-                className="text-xs font-semibold text-slate-500 transition-colors hover:text-[#1E4D2B]"
+                className="text-xs font-semibold text-slate-500 transition-colors hover:text-brand-primary"
               >
                 Skip
               </Link>
@@ -91,23 +91,23 @@ export function AggregatorWelcomePage() {
           </div>
 
           {/* Slide Visual Card */}
-          <div className="relative mt-6 overflow-hidden rounded-3xl border border-[#63AF32]/20 bg-[#F2F8F3]">
+          <div className="relative mt-6 overflow-hidden rounded-3xl border border-brand-leaf/20 bg-brand-light">
             <img
               src={current.image}
               alt={current.title}
               className="h-64 w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0F2A1A]/85 via-[#0F2A1A]/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-deep/85 via-brand-deep/20 to-transparent" />
 
             <div className="absolute right-4 bottom-4 left-4 text-white">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold backdrop-blur-sm">
-                {stepIndex === 0 && <Sprout className="h-3.5 w-3.5 text-[#F9A825]" />}
-                {stepIndex === 1 && <Wallet className="h-3.5 w-3.5 text-[#F9A825]" />}
-                {stepIndex === 2 && <QrCode className="h-3.5 w-3.5 text-[#F9A825]" />}
+                {stepIndex === 0 && <Sprout className="h-3.5 w-3.5 text-brand-gold" />}
+                {stepIndex === 1 && <Wallet className="h-3.5 w-3.5 text-brand-gold" />}
+                {stepIndex === 2 && <QrCode className="h-3.5 w-3.5 text-brand-gold" />}
                 {current.badge}
               </span>
               <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-emerald-100">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#63AF32]" />
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brand-leaf" />
                 {current.highlight}
               </p>
             </div>
@@ -115,7 +115,7 @@ export function AggregatorWelcomePage() {
 
           {/* Copy */}
           <div className="mt-6 text-left">
-            <h1 className="font-heading text-2xl font-bold leading-tight text-[#1E4D2B]">
+            <h1 className="font-heading text-2xl font-bold leading-tight text-brand-primary">
               {current.title}
             </h1>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{current.description}</p>
@@ -130,7 +130,7 @@ export function AggregatorWelcomePage() {
                 aria-label={`Slide ${idx + 1}`}
                 onClick={() => setStepIndex(idx)}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
-                  idx === stepIndex ? 'w-6 bg-[#1E4D2B]' : 'w-2 bg-slate-300'
+                  idx === stepIndex ? 'w-6 bg-brand-primary' : 'w-2 bg-slate-300'
                 }`}
               />
             ))}
@@ -142,21 +142,21 @@ export function AggregatorWelcomePage() {
               variant="primary"
               fullWidth
               onClick={handleNext}
-              className="h-12 rounded-full bg-[#1E4D2B] text-white hover:bg-[#0F2A1A]"
+              className="h-12 rounded-full bg-brand-primary text-white hover:bg-brand-deep"
             >
               {isLast ? 'Create Account' : 'Next'}
             </Button>
 
             <p className="text-center text-xs text-slate-500">
               Have an account already?{' '}
-              <Link to="/login" className="font-semibold text-[#F9A825] hover:underline">
+              <Link to="/login" className="font-semibold text-brand-gold hover:underline">
                 Login
               </Link>
             </p>
           </div>
 
           <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#63AF32]" />
+            <ShieldCheck className="h-3.5 w-3.5 text-brand-leaf" />
             <span>Authorized Field Aggregator Portal</span>
           </div>
         </div>

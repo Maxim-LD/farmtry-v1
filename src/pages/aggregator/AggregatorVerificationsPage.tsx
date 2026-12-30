@@ -167,7 +167,7 @@ export function AggregatorVerificationsPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-[#1E4D2B]">
+          <h1 className="font-heading text-2xl font-bold text-brand-primary">
             {viewMode === 'verified' ? 'Verified History' : 'Verifications'}
           </h1>
           <p className="mt-0.5 text-xs text-slate-500">
@@ -180,7 +180,7 @@ export function AggregatorVerificationsPage() {
             variant="primary"
             size="sm"
             leftIcon={<Plus className="h-4 w-4" />}
-            className="bg-[#1E4D2B]"
+            className="bg-brand-primary"
           >
             Log Produce / Waste
           </Button>
@@ -193,7 +193,7 @@ export function AggregatorVerificationsPage() {
           type="button"
           onClick={() => switchMode('all')}
           className={`rounded-xl py-2 text-xs font-semibold transition-colors cursor-pointer ${
-            viewMode === 'all' ? 'bg-[#1E4D2B] text-white' : 'text-slate-600 hover:text-slate-900'
+            viewMode === 'all' ? 'bg-brand-primary text-white' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           Submitted &amp; Pending Logs
@@ -203,7 +203,7 @@ export function AggregatorVerificationsPage() {
           onClick={() => switchMode('verified')}
           className={`rounded-xl py-2 text-xs font-semibold transition-colors cursor-pointer ${
             viewMode === 'verified'
-              ? 'bg-[#1E4D2B] text-white'
+              ? 'bg-brand-primary text-white'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -221,7 +221,7 @@ export function AggregatorVerificationsPage() {
             }
             className={`rounded-2xl border p-4 text-left transition-colors cursor-pointer ${
               pipelineFilter === 'fresh-produce'
-                ? 'border-[#1E4D2B] bg-[#1E4D2B] text-white'
+                ? 'border-brand-primary bg-brand-primary text-white'
                 : 'border-slate-200 bg-white text-slate-900'
             }`}
           >
@@ -239,15 +239,15 @@ export function AggregatorVerificationsPage() {
             onClick={() => setPipelineFilter((prev) => (prev === 'waste' ? 'all' : 'waste'))}
             className={`rounded-2xl border p-4 text-left transition-colors cursor-pointer ${
               pipelineFilter === 'waste'
-                ? 'border-[#1E4D2B] bg-[#1E4D2B] text-white'
+                ? 'border-brand-primary bg-brand-primary text-white'
                 : 'border-slate-200 bg-white text-slate-900'
             }`}
           >
             <div className="flex items-center gap-2 text-xs font-semibold">
-              <Recycle className="h-4 w-4 text-[#F9A825]" />
+              <Recycle className="h-4 w-4 text-brand-gold" />
               <span>Agri-Waste</span>
             </div>
-            <p className="mt-2 font-heading text-2xl font-bold text-[#F9A825]">
+            <p className="mt-2 font-heading text-2xl font-bold text-brand-gold">
               {formatWeightKg(totalsByPipeline.wasteKg)}
             </p>
           </button>
@@ -269,7 +269,7 @@ export function AggregatorVerificationsPage() {
             onClick={() => setPipelineFilter(pill.value)}
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               pipelineFilter === pill.value
-                ? 'bg-[#1E4D2B] text-white'
+                ? 'bg-brand-primary text-white'
                 : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
             }`}
           >
@@ -350,7 +350,7 @@ export function AggregatorVerificationsPage() {
                   <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-3 text-xs">
                     <div>
                       <span className="text-slate-400">Quantity</span>
-                      <p className="font-bold text-[#1E4D2B]">{formatWeightKg(log.weightKg)}</p>
+                      <p className="font-bold text-brand-primary">{formatWeightKg(log.weightKg)}</p>
                     </div>
                     <div>
                       <span className="text-slate-400">Condition</span>
@@ -381,7 +381,7 @@ export function AggregatorVerificationsPage() {
                     size="sm"
                     onClick={() => void handleOpenQrTicket(log)}
                     leftIcon={<QrCode className="h-3.5 w-3.5" />}
-                    className="flex-1 bg-[#1E4D2B]"
+                    className="flex-1 bg-brand-primary"
                   >
                     QR Ticket
                   </Button>
@@ -429,7 +429,7 @@ export function AggregatorVerificationsPage() {
                 value={disputeReason}
                 onChange={(e) => setDisputeReason(e.target.value)}
                 placeholder="e.g. Weighbridge discrepancy during buyer pickup loading..."
-                className="w-full rounded-xl border border-slate-200 p-3 text-sm text-slate-900 focus:border-[#1E4D2B] focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 p-3 text-sm text-slate-900 focus:border-brand-primary focus:outline-none"
               />
             </div>
 

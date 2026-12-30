@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   BarChart3,
@@ -76,7 +76,7 @@ export function AdminLayout() {
   const displayName = getDisplayName(user);
   const roleLabel = (user?.role ?? 'ADMIN').replace(/_/g, ' ');
 
-  const handleGlobalSearch = (e: FormEvent) => {
+  const handleGlobalSearch = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmed = searchInput.trim();
     setDrawerOpen(false);
@@ -144,11 +144,11 @@ export function AdminLayout() {
       </div>
 
       <div className="space-y-3 pt-4">
-        <div className="rounded-xl border border-[#63AF32]/30 bg-[#F2F8F3] p-3">
+        <div className="rounded-xl border border-brand-leaf/30 bg-brand-light p-3">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#63AF32] opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#63AF32]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-leaf opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-leaf" />
             </span>
             <p className="text-xs font-semibold text-[#164225]">Engine Live v2.4</p>
           </div>

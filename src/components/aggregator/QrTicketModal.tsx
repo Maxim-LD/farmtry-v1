@@ -64,7 +64,7 @@ export function QrTicketModal({ isOpen, onClose, log }: QrTicketModalProps) {
       maxWidthClass="max-w-md"
     >
       <div className="space-y-4 text-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#63AF32]/30 bg-[#F2F8F3] px-3.5 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-leaf/30 bg-brand-light px-3.5 py-2.5">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#164225]">
             <QrCode className="h-4 w-4" />
             <span>Share with Buyer / Driver for Delivery Scan</span>

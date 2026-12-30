@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -33,7 +33,7 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
   const { cart, wishlistCount } = useCart();
   const { showToast } = useToast();
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmed = searchValue.trim();
     if (onSearch) {
@@ -52,8 +52,8 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
   return (
     <header className="w-full">
       {/* Top Announcement Strip */}
-      <div className="bg-[#1e4d2b] text-white">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-2 px-4 py-2 text-[11px] sm:px-6 sm:text-xs lg:px-8">
+      <div className="bg-brand-primary text-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 text-[11px] sm:px-6 sm:text-xs lg:px-8">
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#a6f872]" />
             <span className="truncate font-medium text-emerald-50">
@@ -79,7 +79,7 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
 
       {/* Main Brand + Search + Commerce Bar */}
       <div className="border-b border-slate-200/80 bg-white">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-3.5">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-3.5">
           {/* Logo + Mobile Quick Actions */}
           <div className="flex items-center justify-between gap-3">
             <Link to="/" className="inline-flex items-center gap-2.5 shrink-0">
@@ -87,8 +87,8 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
                 <BrandLogo size="sm" />
               </span>
               <span className="font-sans text-xl font-bold tracking-[-0.6px] sm:text-2xl">
-                <span className="text-[#1e4d2b]">Farm</span>
-                <span className="text-[#63af32]">try</span>
+                <span className="text-brand-primary">Farm</span>
+                <span className="text-brand-leaf">try</span>
               </span>
             </Link>
 
@@ -96,11 +96,11 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
               <Link
                 to="/wishlist"
                 aria-label="Wishlist"
-                className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#1e4d2b]"
+                className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-brand-primary"
               >
                 <Heart className="h-4 w-4" />
                 {wishlistCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-bold text-[#0f2a1a]">
+                  <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-bold text-brand-deep">
                     {wishlistCount}
                   </span>
                 )}
@@ -108,7 +108,7 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
 
               <Link
                 to="/cart"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#1e4d2b] px-3 text-xs font-semibold text-white"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-primary px-3 text-xs font-semibold text-white"
               >
                 <ShoppingCart className="h-4 w-4" />
                 <span>{cart.totalItems}</span>
@@ -141,7 +141,7 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
             />
             <button
               type="submit"
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#1e4d2b] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#163e26] sm:px-4 sm:text-sm cursor-pointer"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-brand-primary px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#163e26] sm:px-4 sm:text-sm cursor-pointer"
             >
               <span>Search</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -156,7 +156,7 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
                   to={getDefaultRouteForRole(user.role)}
                   className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100"
                 >
-                  <User className="h-3.5 w-3.5 text-[#1e4d2b]" />
+                  <User className="h-3.5 w-3.5 text-brand-primary" />
                   <span className="max-w-[110px] truncate">{getDisplayName(user)}</span>
                   <PublicIdBadge publicId={user.publicId} />
                 </Link>
@@ -176,12 +176,12 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
                   to="/login"
                   className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-[#191c19] hover:bg-slate-100"
                 >
-                  <User className="h-4 w-4 text-[#1e4d2b]" />
+                  <User className="h-4 w-4 text-brand-primary" />
                   <span>Account</span>
                 </Link>
                 <Link
                   to="/get-started"
-                  className="rounded-lg border border-[#1e4d2b]/30 px-3 py-1.5 text-xs font-semibold text-[#1e4d2b] hover:bg-brand-light"
+                  className="rounded-lg border border-brand-primary/30 px-3 py-1.5 text-xs font-semibold text-brand-primary hover:bg-brand-light"
                 >
                   Get Started
                 </Link>
@@ -192,7 +192,7 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
               to="/orders"
               className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-[#191c19] hover:bg-slate-100"
             >
-              <Package className="h-4 w-4 text-[#1e4d2b]" />
+              <Package className="h-4 w-4 text-brand-primary" />
               <span>My Orders</span>
             </Link>
 
@@ -200,7 +200,7 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
               to="/wishlist"
               className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-[#191c19] hover:bg-slate-100"
             >
-              <Heart className="h-4 w-4 text-[#1e4d2b]" />
+              <Heart className="h-4 w-4 text-brand-primary" />
               <span>Wishlist</span>
               <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-100 px-1.5 text-[11px] font-bold text-amber-900">
                 {wishlistCount}
@@ -209,11 +209,11 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
 
             <Link
               to="/cart"
-              className="hidden items-center gap-2 rounded-xl bg-[#1e4d2b] px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#163e26] lg:inline-flex"
+              className="hidden items-center gap-2 rounded-xl bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#163e26] lg:inline-flex"
             >
               <ShoppingCart className="h-4 w-4" />
               <span>{formatNgn(cart.totalAmount)}</span>
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#63af32] px-1.5 text-xs font-bold text-[#0f2a1a]">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-leaf px-1.5 text-xs font-bold text-brand-deep">
                 {cart.totalItems}
               </span>
             </Link>
@@ -229,7 +229,7 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
                     onClick={() => setMobileMenuOpen(false)}
                     className="inline-flex min-w-0 items-center gap-2 text-xs font-semibold text-slate-800"
                   >
-                    <User className="h-4 w-4 shrink-0 text-[#1e4d2b]" />
+                    <User className="h-4 w-4 shrink-0 text-brand-primary" />
                     <span className="truncate">{getDisplayName(user)}</span>
                     <PublicIdBadge publicId={user.publicId} />
                   </Link>
@@ -252,13 +252,13 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
                     onClick={() => setMobileMenuOpen(false)}
                     className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#191c19]"
                   >
-                    <User className="h-4 w-4 text-[#1e4d2b]" />
+                    <User className="h-4 w-4 text-brand-primary" />
                     <span>Sign In</span>
                   </Link>
                   <Link
                     to="/get-started"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="inline-flex h-10 items-center justify-center rounded-xl bg-[#1e4d2b] text-xs font-semibold text-white"
+                    className="inline-flex h-10 items-center justify-center rounded-xl bg-brand-primary text-xs font-semibold text-white"
                   >
                     Get Started
                   </Link>
@@ -271,7 +271,7 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
                   onClick={() => setMobileMenuOpen(false)}
                   className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#f3f4ef] text-xs font-semibold text-[#191c19]"
                 >
-                  <Package className="h-4 w-4 text-[#1e4d2b]" />
+                  <Package className="h-4 w-4 text-brand-primary" />
                   <span>My Orders</span>
                 </Link>
                 <Link
@@ -279,7 +279,7 @@ export function MarketplaceHeader({ initialSearch = '', onSearch }: MarketplaceH
                   onClick={() => setMobileMenuOpen(false)}
                   className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#f3f4ef] text-xs font-semibold text-[#191c19]"
                 >
-                  <Heart className="h-4 w-4 text-[#1e4d2b]" />
+                  <Heart className="h-4 w-4 text-brand-primary" />
                   <span>Wishlist ({wishlistCount})</span>
                 </Link>
               </div>

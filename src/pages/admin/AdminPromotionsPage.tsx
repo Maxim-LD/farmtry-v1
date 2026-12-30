@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type SubmitEvent } from 'react';
 import { CheckCircle2, RefreshCw, Sparkles, XCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -84,7 +84,7 @@ export function AdminPromotionsPage() {
     }
   };
 
-  const handleRejectSubmit = async (e: FormEvent) => {
+  const handleRejectSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!rejectTarget) return;
     if (rejectReason.trim().length < 5) {

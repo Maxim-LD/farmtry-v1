@@ -305,7 +305,7 @@ export function AdminDisputesPage() {
                 {stats.resolvedCount}
               </p>
             </div>
-            <span className="rounded-xl bg-[#F2F8F3] p-2.5 text-[#164225]">
+            <span className="rounded-xl bg-brand-light p-2.5 text-[#164225]">
               <CheckCircle2 className="h-5 w-5" />
             </span>
           </div>
@@ -380,7 +380,7 @@ export function AdminDisputesPage() {
             </div>
           ) : filteredDisputes.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 p-10 text-center">
-              <CheckCircle2 className="mx-auto h-8 w-8 text-[#63AF32]" />
+              <CheckCircle2 className="mx-auto h-8 w-8 text-brand-leaf" />
               <p className="mt-2 text-sm font-medium text-slate-700">
                 No disputes match these filters
               </p>
@@ -395,7 +395,7 @@ export function AdminDisputesPage() {
                     type="button"
                     onClick={() => setSelectedId(d.id)}
                     className={`flex w-full items-start justify-between gap-4 p-4 text-left transition-colors cursor-pointer ${
-                      isSelected ? 'bg-[#F2F8F3]' : 'bg-white hover:bg-slate-50'
+                      isSelected ? 'bg-brand-light' : 'bg-white hover:bg-slate-50'
                     }`}
                   >
                     <div className="min-w-0 flex-1 space-y-1">
@@ -630,7 +630,7 @@ export function AdminDisputesPage() {
                   </div>
                 </div>
               ) : (
-                <div className="rounded-xl border border-[#63AF32]/30 bg-[#F2F8F3] p-3.5 text-xs text-[#164225]">
+                <div className="rounded-xl border border-brand-leaf/30 bg-brand-light p-3.5 text-xs text-[#164225]">
                   This case has been finalized ({selectedDispute.status}) and recorded in the audit
                   ledger.
                 </div>

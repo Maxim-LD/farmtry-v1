@@ -377,12 +377,12 @@ export function AggregatorFarmersPage() {
             <button
               type="button"
               onClick={() => (wizardStep === 0 ? closeWizard() : setWizardStep((s) => (s - 1) as 0 | 1 | 2 | 3))}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#1E4D2B] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-brand-primary cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" />
               Back
             </button>
-            <span className="text-xs font-semibold tracking-wider text-[#1E4D2B] uppercase">
+            <span className="text-xs font-semibold tracking-wider text-brand-primary uppercase">
               {wizardStep === 0 ? 'Add New Farmer' : `Step ${wizardStep} of 4`}
             </span>
             {wizardStep === 4 ? (
@@ -390,7 +390,7 @@ export function AggregatorFarmersPage() {
                 type="button"
                 disabled={isSubmitting}
                 onClick={() => void submitOnboarding(false)}
-                className="text-xs font-semibold text-[#63AF32] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-brand-leaf hover:underline cursor-pointer"
               >
                 Skip to register
               </button>
@@ -406,7 +406,7 @@ export function AggregatorFarmersPage() {
               <div
                 key={num}
                 className={`h-1.5 rounded-full ${
-                  wizardStep >= num ? 'bg-[#1E4D2B]' : 'bg-slate-200'
+                  wizardStep >= num ? 'bg-brand-primary' : 'bg-slate-200'
                 }`}
               />
             ))}
@@ -416,7 +416,7 @@ export function AggregatorFarmersPage() {
         {/* Intro Step (Add Farmer.png) */}
         {wizardStep === 0 && (
           <Card className="space-y-5 p-6 text-center">
-            <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-emerald-100 text-[#1E4D2B]">
+            <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-emerald-100 text-brand-primary">
               <Sprout className="h-12 w-12" />
             </div>
             <div>
@@ -428,15 +428,15 @@ export function AggregatorFarmersPage() {
             </div>
             <ul className="space-y-2.5 text-left text-sm text-slate-700">
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[#63AF32]" />
+                <CheckCircle2 className="h-4 w-4 text-brand-leaf" />
                 Enable direct B2B &amp; retail market access
               </li>
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[#63AF32]" />
+                <CheckCircle2 className="h-4 w-4 text-brand-leaf" />
                 Receive SMS wallet &amp; voucher receipts
               </li>
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[#63AF32]" />
+                <CheckCircle2 className="h-4 w-4 text-brand-leaf" />
                 Secure verified settlements
               </li>
             </ul>
@@ -444,7 +444,7 @@ export function AggregatorFarmersPage() {
               variant="primary"
               fullWidth
               onClick={() => setWizardStep(1)}
-              className="h-12 rounded-2xl bg-[#1E4D2B]"
+              className="h-12 rounded-2xl bg-brand-primary"
             >
               Get Started
             </Button>
@@ -455,7 +455,7 @@ export function AggregatorFarmersPage() {
         {wizardStep === 1 && (
           <Card className="space-y-4 p-6">
             <div>
-              <h2 className="font-heading text-xl font-bold text-[#1E4D2B]">Farmer Information</h2>
+              <h2 className="font-heading text-xl font-bold text-brand-primary">Farmer Information</h2>
               <p className="text-xs text-slate-500">Provide farmer contact details to begin.</p>
             </div>
 
@@ -491,7 +491,7 @@ export function AggregatorFarmersPage() {
                       key={lang.value}
                       className={`flex items-center gap-2.5 rounded-xl border p-3 text-xs font-semibold cursor-pointer ${
                         active
-                          ? 'border-[#1E4D2B] bg-[#F2F8F3] text-[#1E4D2B]'
+                          ? 'border-brand-primary bg-brand-light text-brand-primary'
                           : 'border-slate-200 bg-white text-slate-700'
                       }`}
                     >
@@ -501,7 +501,7 @@ export function AggregatorFarmersPage() {
                         value={lang.value}
                         checked={active}
                         onChange={() => setPreferredLanguage(lang.value)}
-                        className="accent-[#1E4D2B]"
+                        className="accent-brand-primary"
                       />
                       {lang.label}
                     </label>
@@ -515,7 +515,7 @@ export function AggregatorFarmersPage() {
               fullWidth
               onClick={() => validateStep1() && setWizardStep(2)}
               rightIcon={<ArrowRight className="h-4 w-4" />}
-              className="h-12 rounded-2xl bg-[#1E4D2B]"
+              className="h-12 rounded-2xl bg-brand-primary"
             >
               Next Step
             </Button>
@@ -526,7 +526,7 @@ export function AggregatorFarmersPage() {
         {wizardStep === 2 && (
           <Card className="space-y-4 p-6">
             <div>
-              <h2 className="font-heading text-xl font-bold text-[#1E4D2B]">Farmer Location</h2>
+              <h2 className="font-heading text-xl font-bold text-brand-primary">Farmer Location</h2>
               <p className="text-xs text-slate-500">Record farm address and aggregation zone.</p>
             </div>
 
@@ -560,7 +560,7 @@ export function AggregatorFarmersPage() {
               fullWidth
               onClick={() => validateStep2() && setWizardStep(3)}
               rightIcon={<ArrowRight className="h-4 w-4" />}
-              className="h-12 rounded-2xl bg-[#1E4D2B]"
+              className="h-12 rounded-2xl bg-brand-primary"
             >
               Next Step
             </Button>
@@ -571,7 +571,7 @@ export function AggregatorFarmersPage() {
         {wizardStep === 3 && (
           <Card className="space-y-5 p-6">
             <div>
-              <h2 className="font-heading text-xl font-bold text-[#1E4D2B]">Select Crops Grown</h2>
+              <h2 className="font-heading text-xl font-bold text-brand-primary">Select Crops Grown</h2>
               <p className="text-xs text-slate-500">Choose primary produce or waste streams.</p>
             </div>
 
@@ -585,12 +585,12 @@ export function AggregatorFarmersPage() {
                     onClick={() => toggleCrop(crop)}
                     className={`relative flex flex-col items-center justify-center rounded-2xl border p-4 text-sm font-semibold transition-colors cursor-pointer ${
                       selected
-                        ? 'border-[#1E4D2B] bg-[#F2F8F3] text-[#1E4D2B]'
+                        ? 'border-brand-primary bg-brand-light text-brand-primary'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     {selected && (
-                      <span className="absolute top-2.5 right-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#63AF32] text-white">
+                      <span className="absolute top-2.5 right-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand-leaf text-white">
                         <Check className="h-3 w-3" />
                       </span>
                     )}
@@ -606,7 +606,7 @@ export function AggregatorFarmersPage() {
               fullWidth
               onClick={() => setWizardStep(4)}
               rightIcon={<ArrowRight className="h-4 w-4" />}
-              className="h-12 rounded-2xl bg-[#1E4D2B]"
+              className="h-12 rounded-2xl bg-brand-primary"
             >
               Continue
             </Button>
@@ -617,7 +617,7 @@ export function AggregatorFarmersPage() {
         {wizardStep === 4 && (
           <Card className="space-y-4 p-6">
             <div>
-              <h2 className="font-heading text-xl font-bold text-[#1E4D2B]">
+              <h2 className="font-heading text-xl font-bold text-brand-primary">
                 Verify Initial Produce (Optional)
               </h2>
               <p className="text-xs text-slate-500">
@@ -668,7 +668,7 @@ export function AggregatorFarmersPage() {
                     onClick={() => setInitialCondition(g.value)}
                     className={`rounded-xl border py-2 text-xs font-semibold cursor-pointer ${
                       initialCondition === g.value
-                        ? 'border-[#1E4D2B] bg-[#1E4D2B] text-white'
+                        ? 'border-brand-primary bg-brand-primary text-white'
                         : 'border-slate-200 bg-white text-slate-700'
                     }`}
                   >
@@ -684,7 +684,7 @@ export function AggregatorFarmersPage() {
                 fullWidth
                 isLoading={isSubmitting}
                 onClick={() => void submitOnboarding(true)}
-                className="h-12 rounded-2xl bg-[#1E4D2B]"
+                className="h-12 rounded-2xl bg-brand-primary"
               >
                 Complete Registration &amp; Log Batch
               </Button>
@@ -703,12 +703,12 @@ export function AggregatorFarmersPage() {
         {/* Step 5: Registration Completed! */}
         {wizardStep === 5 && createdFarmer && (
           <Card className="space-y-5 p-6 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#63AF32] text-white">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-leaf text-white">
               <CheckCircle2 className="h-9 w-9" />
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-bold text-[#1E4D2B]">
+              <h2 className="font-heading text-2xl font-bold text-brand-primary">
                 Registration Completed!
               </h2>
               <p className="mt-1 text-xs text-slate-500">
@@ -730,7 +730,7 @@ export function AggregatorFarmersPage() {
                     )}`,
                   )
                 }
-                className="h-11 bg-[#1E4D2B]"
+                className="h-11 bg-brand-primary"
               >
                 Log Produce or Waste for Farmer
               </Button>
@@ -749,7 +749,7 @@ export function AggregatorFarmersPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-[#1E4D2B]">Farmers</h1>
+          <h1 className="font-heading text-2xl font-bold text-brand-primary">Farmers</h1>
           <p className="mt-0.5 text-xs text-slate-500">
             Manage farmers you&apos;ve registered and growers seen in your field intake logs.
           </p>
@@ -759,7 +759,7 @@ export function AggregatorFarmersPage() {
           size="sm"
           onClick={openWizard}
           leftIcon={<Plus className="h-4 w-4" />}
-          className="bg-[#1E4D2B]"
+          className="bg-brand-primary"
         >
           Add Farmer
         </Button>
@@ -774,7 +774,7 @@ export function AggregatorFarmersPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by name, phone, location, or crop..."
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E4D2B] focus:outline-none"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-white pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-primary focus:outline-none"
           />
         </div>
 
@@ -792,7 +792,7 @@ export function AggregatorFarmersPage() {
               onClick={() => setSourceFilter(pill.value)}
               className={`rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                 sourceFilter === pill.value
-                  ? 'bg-[#1E4D2B] text-white'
+                  ? 'bg-brand-primary text-white'
                   : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
               }`}
             >
@@ -814,7 +814,7 @@ export function AggregatorFarmersPage() {
             Tap &quot;Add Farmer&quot; to onboard smallholder farmers into FarmTry SMS &amp;
             dual-wallet settlements.
           </p>
-          <Button variant="primary" size="sm" onClick={openWizard} className="mt-4 bg-[#1E4D2B]">
+          <Button variant="primary" size="sm" onClick={openWizard} className="mt-4 bg-brand-primary">
             Add First Farmer
           </Button>
         </Card>
@@ -830,7 +830,7 @@ export function AggregatorFarmersPage() {
                 className="flex w-full items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-left transition-shadow hover:shadow-md cursor-pointer"
               >
                 <div className="flex min-w-0 flex-1 items-start gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-[#1E4D2B]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-brand-primary">
                     {getInitials(f.firstName, f.lastName)}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -846,7 +846,7 @@ export function AggregatorFarmersPage() {
                     </div>
 
                     {f.farmName && (
-                      <p className="mt-0.5 text-xs font-semibold text-[#1E4D2B]">{f.farmName}</p>
+                      <p className="mt-0.5 text-xs font-semibold text-brand-primary">{f.farmName}</p>
                     )}
 
                     <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
@@ -968,7 +968,7 @@ export function AggregatorFarmersPage() {
                     size="sm"
                     isLoading={isSavingFarmerEdit}
                     onClick={() => void handleSaveFarmerEdit()}
-                    className="bg-[#1E4D2B]"
+                    className="bg-brand-primary"
                   >
                     Save Farmer Profile
                   </Button>
@@ -978,7 +978,7 @@ export function AggregatorFarmersPage() {
               <>
                 <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#F9FAF6] p-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1E4D2B] text-sm font-bold text-white">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-primary text-sm font-bold text-white">
                       {getInitials(selectedFarmer.firstName, selectedFarmer.lastName)}
                     </div>
                     <div>
@@ -986,7 +986,7 @@ export function AggregatorFarmersPage() {
                         {selectedFarmer.firstName} {selectedFarmer.lastName}
                       </p>
                       {selectedFarmer.farmName && (
-                        <p className="text-xs font-semibold text-[#1E4D2B]">
+                        <p className="text-xs font-semibold text-brand-primary">
                           {selectedFarmer.farmName}
                         </p>
                       )}
@@ -1038,7 +1038,7 @@ export function AggregatorFarmersPage() {
                     )}`}
                     className="block"
                   >
-                    <Button variant="primary" fullWidth className="h-11 bg-[#1E4D2B]">
+                    <Button variant="primary" fullWidth className="h-11 bg-brand-primary">
                       Log Batch
                     </Button>
                   </Link>
