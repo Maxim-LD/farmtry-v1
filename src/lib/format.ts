@@ -1,4 +1,4 @@
-import * as XLSX from 'xlsx';
+import writeXlsxFile, { type Row } from 'write-excel-file/browser';
 import type { AggregatorLog } from '@/types/api';
 
 export const DEFAULT_PLATFORM_FEE_PERCENT = 5;
@@ -84,23 +84,37 @@ export function exportRowsToExcel(
   rows: Array<Array<string | number | boolean | null | undefined>>,
   sheetName = 'Report',
 ): void {
-  const normalizedRows = rows.map((row) =>
-    row.map((cell) => (cell === null || cell === undefined ? '' : cell)),
+  const headerRow: Row = headers.map((h) => ({
+    value: h,
+    fontWeight: 'bold',
+  }));
+
+  const dataRows: Row[] = rows.map((row) =>
+    row.map((cell) => {
+      if (typeof cell === 'number' && Number.isFinite(cell)) {
+        return { type: Number, value: cell };
+      }
+      if (typeof cell === 'boolean') {
+        return { type: Boolean, value: cell };
+      }
+      return { type: String, value: cell === null || cell === undefined ? '' : String(cell) };
+    }),
   );
-  const aoa = [headers, ...normalizedRows];
-  const worksheet = XLSX.utils.aoa_to_sheet(aoa);
-  worksheet['!cols'] = headers.map((header, colIdx) => {
-    const maxLen = aoa.reduce((acc, row) => {
+
+  const columns = headers.map((header, colIdx) => {
+    const maxLen = rows.reduce((acc, row) => {
       const val = row[colIdx];
       return Math.max(acc, String(val ?? '').length);
     }, header.length);
-    return { wch: Math.min(48, Math.max(12, maxLen + 3)) };
+    return { width: Math.min(48, Math.max(12, maxLen + 3)) };
   });
 
-  const workbook = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
   const targetFilename = filename.replace(/\.csv$/i, '.xlsx');
-  XLSX.writeFile(workbook, targetFilename.endsWith('.xlsx') ? targetFilename : `${targetFilename}.xlsx`);
+  const finalName = targetFilename.endsWith('.xlsx') ? targetFilename : `${targetFilename}.xlsx`;
+  void writeXlsxFile([headerRow, ...dataRows], {
+    columns,
+    sheet: sheetName,
+  }).toFile(finalName);
 }
 
 export interface FarmerDirectoryRecord {
