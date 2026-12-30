@@ -20,8 +20,6 @@ import {
 } from 'lucide-react';
 import { api, getSoftErrorMessage } from '@/lib/api';
 import {
-  calculatePlatformFee,
-  DEFAULT_PLATFORM_FEE_PERCENT,
   formatNgn,
   getDisplayName,
 } from '@/lib/format';
@@ -137,8 +135,8 @@ export function CheckoutPage() {
     }
   };
 
-  const platformFeeAmount = calculatePlatformFee(cart.totalAmount);
-  const grandTotal = cart.totalAmount + platformFeeAmount;
+  // BRD default: commissionPayer defaults to 'supplier', so buyer pays subtotal
+  const grandTotal = cart.totalAmount;
 
   return (
     <div className="min-h-screen bg-[#f9faf4] text-[#191c19]">
@@ -608,12 +606,6 @@ export function CheckoutPage() {
                       </span>
                     </div>
                     <div className="flex justify-between text-[#414941]">
-                      <span>FarmTry Service Fee ({DEFAULT_PLATFORM_FEE_PERCENT}%)</span>
-                      <span className="font-semibold text-[#191c19]">
-                        {formatNgn(platformFeeAmount)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between text-[#414941]">
                       <span>Federal Agro-Levy &amp; Interstate Toll</span>
                       <span className="font-semibold text-emerald-700">&#8358;0 (WAIVED)</span>
                     </div>
@@ -621,7 +613,7 @@ export function CheckoutPage() {
                       <div>
                         <span className="block font-bold text-[#191c19]">Total Landed Due</span>
                         <span className="text-[10px] text-[#717970]">
-                          Includes {DEFAULT_PLATFORM_FEE_PERCENT}% platform service fee
+                          Final checkout total &mdash; no hidden buyer fees
                         </span>
                       </div>
                       <span className="font-heading text-2xl font-bold text-[#023616]">

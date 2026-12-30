@@ -11,6 +11,7 @@ import {
   Package,
   RefreshCw,
   ShoppingCart,
+  Sparkles,
   Star,
   Store,
   Tag,
@@ -40,6 +41,15 @@ const QUICK_SEARCHES = [
   'Peppers',
   'Yam Tubers',
   'Rice Husks',
+];
+
+const HERO_PRODUCE_CAROUSEL = [
+  { label: 'Fresh Vegetables', query: 'Tomatoes', image: catVegetablesImg },
+  { label: 'Grains & Maize', query: 'Yellow Maize', image: catGrainsImg },
+  { label: 'Cassava & Peels', query: 'Cassava', image: catCassavaImg },
+  { label: 'Peppers & Spices', query: 'Peppers', image: catPeppersImg },
+  { label: 'Melons & Fruits', query: 'Watermelon', image: catWatermelonImg },
+  { label: 'Rice Husks', query: 'Rice Husks', image: catRiceHuskImg },
 ];
 
 const FEATURE_HIGHLIGHTS = [
@@ -170,6 +180,7 @@ export function MarketplaceHomePage() {
 
   const search = searchParams.get('search') ?? '';
   const pipeline = searchParams.get('pipeline') ?? '';
+  const featured = searchParams.get('featured') === 'true';
   const page = Math.max(1, Number(searchParams.get('page') ?? '1') || 1);
   const limit = 12;
 
@@ -178,6 +189,14 @@ export function MarketplaceHomePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [busyListingId, setBusyListingId] = useState<string | null>(null);
+  const [activeCarouselIdx, setActiveCarouselIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveCarouselIdx((prev) => (prev + 1) % HERO_PRODUCE_CAROUSEL.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const fetchListings = useCallback(async () => {
     setIsLoading(true);
@@ -187,6 +206,7 @@ export function MarketplaceHomePage() {
         query: {
           search: search || undefined,
           pipeline: pipeline || undefined,
+          featured: featured ? true : undefined,
           page,
           limit,
         },
@@ -203,13 +223,18 @@ export function MarketplaceHomePage() {
     } finally {
       setIsLoading(false);
     }
-  }, [search, pipeline, page]);
+  }, [search, pipeline, featured, page]);
 
   useEffect(() => {
     void fetchListings();
   }, [fetchListings]);
 
-  const updateFilters = (next: { search?: string; pipeline?: string; page?: number }) => {
+  const updateFilters = (next: {
+    search?: string;
+    pipeline?: string;
+    featured?: boolean;
+    page?: number;
+  }) => {
     const params = new URLSearchParams(searchParams);
     if (next.search !== undefined) {
       if (next.search) params.set('search', next.search);
@@ -218,6 +243,10 @@ export function MarketplaceHomePage() {
     if (next.pipeline !== undefined) {
       if (next.pipeline) params.set('pipeline', next.pipeline);
       else params.delete('pipeline');
+    }
+    if (next.featured !== undefined) {
+      if (next.featured) params.set('featured', 'true');
+      else params.delete('featured');
     }
     if (next.page !== undefined && next.page > 1) {
       params.set('page', String(next.page));
@@ -323,12 +352,24 @@ export function MarketplaceHomePage() {
               <Leaf className="h-3.5 w-3.5 text-[#63af32]" />
               <span>Farm Waste Byproducts</span>
             </button>
-          </div>
-
-          {(search || pipeline) && (
             <button
               type="button"
-              onClick={() => updateFilters({ search: '', pipeline: '', page: 1 })}
+              onClick={() => updateFilters({ featured: !featured, page: 1 })}
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 sm:py-2 cursor-pointer ${
+                featured
+                  ? 'bg-amber-500 text-white'
+                  : 'bg-[#f3f4ef] text-[#414941] hover:bg-slate-200/80'
+              }`}
+            >
+              <Sparkles className={`h-3.5 w-3.5 ${featured ? 'text-white' : 'text-amber-500'}`} />
+              <span>Featured</span>
+            </button>
+          </div>
+
+          {(search || pipeline || featured) && (
+            <button
+              type="button"
+              onClick={() => updateFilters({ search: '', pipeline: '', featured: false, page: 1 })}
               className="shrink-0 text-xs font-semibold text-[#1e4d2b] hover:underline cursor-pointer"
             >
               Reset
@@ -351,7 +392,7 @@ export function MarketplaceHomePage() {
                 Farm-Fresh Produce &amp; Farm Waste, Delivered Direct to Your Door.
               </h1>
               <p className="max-w-xl text-xs leading-relaxed text-[#414941] sm:text-base">
-                Browse agricultural produce and farm byproducts from verified regional suppliers.
+                Browse agricultural produce and farm byproducts from verified regional aggregators.
                 Check current listing details before placing your order.
               </p>
             </div>
@@ -392,12 +433,52 @@ export function MarketplaceHomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-slate-100 shadow-sm">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-100 shadow-sm">
               <img
                 src={heroMarketImg}
                 alt="Fresh agricultural produce market"
-                className="h-52 w-full object-cover sm:h-80 lg:h-[360px]"
+                className="h-60 w-full object-cover sm:h-80 lg:h-[360px]"
               />
+              {/* Produce Carousel Overlay Strip (kept strictly over visual card so headline stays legible) */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-3 pt-8">
+                <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-white/90">
+                  <span className="truncate">
+                    Now Highlighting: <strong className="text-amber-300">{HERO_PRODUCE_CAROUSEL[activeCarouselIdx].label}</strong>
+                  </span>
+                  <span className="text-[10px] text-white/70">Click to filter</span>
+                </div>
+                <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+                  {HERO_PRODUCE_CAROUSEL.map((item, idx) => {
+                    const isActive = idx === activeCarouselIdx;
+                    return (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={() => {
+                          setActiveCarouselIdx(idx);
+                          updateFilters({ search: item.query, page: 1 });
+                          scrollToListings();
+                        }}
+                        title={item.label}
+                        className={`group flex shrink-0 items-center gap-1.5 rounded-lg border px-1.5 py-1 text-left transition-all cursor-pointer ${
+                          isActive
+                            ? 'scale-[1.03] border-amber-300 bg-white text-slate-900 shadow-sm'
+                            : 'border-white/25 bg-black/40 text-white hover:bg-black/65'
+                        }`}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.label}
+                          className="h-7 w-7 rounded-md object-cover"
+                        />
+                        <span className="whitespace-nowrap pr-1 text-[10px] font-semibold">
+                          {item.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -553,10 +634,10 @@ export function MarketplaceHomePage() {
                   Try clearing your search terms or switching between Fresh Produce and Farm Waste.
                 </p>
               </div>
-              {(search || pipeline) && (
+              {(search || pipeline || featured) && (
                 <button
                   type="button"
-                  onClick={() => updateFilters({ search: '', pipeline: '', page: 1 })}
+                  onClick={() => updateFilters({ search: '', pipeline: '', featured: false, page: 1 })}
                   className="rounded-lg bg-[#1e4d2b] px-4 py-2 text-xs font-semibold text-white cursor-pointer"
                 >
                   Show all listings
@@ -596,6 +677,18 @@ export function MarketplaceHomePage() {
 
                           {/* Top-left Badges */}
                           <div className="absolute top-2.5 left-2.5 flex flex-col gap-1">
+                            {listing.isSponsored && (
+                              <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-950 shadow-2xs">
+                                <Sparkles className="h-2.5 w-2.5" />
+                                Sponsored
+                              </span>
+                            )}
+                            {!listing.isSponsored && listing.isFeatured && (
+                              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-2xs">
+                                <Star className="h-2.5 w-2.5 fill-current" />
+                                Featured
+                              </span>
+                            )}
                             <span
                               className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
                                 isWaste

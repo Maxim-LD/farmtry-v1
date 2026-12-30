@@ -13,6 +13,7 @@ import {
 import { MarketplaceFooter } from '@/components/marketplace/MarketplaceFooter';
 import { MarketplaceHeader } from '@/components/marketplace/MarketplaceHeader';
 import { OrderPaymentModal } from '@/components/orders/OrderPaymentModal';
+import { OrderTrackingStepper, formatOrderStatusLabel } from '@/components/orders/OrderTrackingStepper';
 import { QrCodeScannerBox } from '@/components/qr/QrCodeScannerBox';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -28,6 +29,7 @@ import type { BuyerOrdersResponse, Order, VerifyQrResponse } from '@/types/api';
 const STATUS_TABS = [
   { label: 'All Orders', value: '' },
   { label: 'Pending', value: 'pending' },
+  { label: 'In Transit', value: 'in_transit' },
   { label: 'Dispatched', value: 'dispatched' },
   { label: 'Delivered', value: 'delivered' },
   { label: 'Cancelled', value: 'cancelled' },
@@ -36,7 +38,15 @@ const STATUS_TABS = [
 function getStatusTone(status: string): 'green' | 'gold' | 'red' | 'blue' | 'neutral' {
   const s = status.toLowerCase();
   if (s === 'delivered') return 'green';
-  if (s === 'confirmed' || s === 'processing' || s === 'dispatched') return 'blue';
+  if (
+    s === 'confirmed' ||
+    s === 'processing' ||
+    s === 'arrived_at_warehouse' ||
+    s === 'dispatched' ||
+    s === 'in_transit'
+  ) {
+    return 'blue';
+  }
   if (s === 'pending') return 'gold';
   if (s === 'cancelled') return 'red';
   return 'neutral';
@@ -51,6 +61,7 @@ export function ConsumerOrdersPage() {
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [expandedTrackId, setExpandedTrackId] = useState<string | null>(null);
 
   // Confirm Delivery modal
   const [confirmTarget, setConfirmTarget] = useState<Order | null>(null);
@@ -275,7 +286,7 @@ export function ConsumerOrdersPage() {
                           #{order.orderNumber || order.id.slice(-8).toUpperCase()}
                         </span>
                         <Badge tone={getStatusTone(order.status)}>
-                          {order.status.toUpperCase()}
+                          {formatOrderStatusLabel(order.status).toUpperCase()}
                         </Badge>
                         <Badge tone={order.paymentStatus === 'paid' ? 'green' : 'neutral'}>
                           {(order.paymentStatus || 'pending').toUpperCase()}
@@ -339,6 +350,17 @@ export function ConsumerOrdersPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() =>
+                          setExpandedTrackId((prev) => (prev === order.id ? null : order.id))
+                        }
+                        leftIcon={<Truck className="h-3.5 w-3.5 text-[#1e4d2b]" />}
+                      >
+                        {expandedTrackId === order.id ? 'Hide Tracking' : 'Track Order'}
+                      </Button>
+
                       {canCancel && (
                         <Button
                           variant="outline"
@@ -391,6 +413,15 @@ export function ConsumerOrdersPage() {
                       )}
                     </div>
                   </div>
+
+                  {expandedTrackId === order.id && (
+                    <div className="mt-4">
+                      <OrderTrackingStepper
+                        status={order.status}
+                        trackingHistory={order.trackingHistory}
+                      />
+                    </div>
+                  )}
                 </div>
               );
             })}
