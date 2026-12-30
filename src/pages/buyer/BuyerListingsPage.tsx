@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Bookmark, MapPin, Package, SlidersHorizontal, X } from 'lucide-react';
+import { Bookmark, MapPin, Package, SlidersHorizontal, Sparkles, Star, X } from 'lucide-react';
 import { api, getSoftErrorMessage } from '@/lib/api';
 import { formatNgn } from '@/lib/format';
 import { useCart } from '@/context/CartContext';
@@ -23,6 +23,9 @@ export function BuyerListingsPage() {
   const zone = searchParams.get('zone') ?? '';
   const minPrice = searchParams.get('minPrice') ?? '';
   const maxPrice = searchParams.get('maxPrice') ?? '';
+  const urlMinQty = searchParams.get('minQty') ?? '';
+  const urlCondition = searchParams.get('condition') ?? '';
+  const featuredOnly = searchParams.get('featured') === 'true';
   const page = Math.max(1, Number(searchParams.get('page') ?? '1') || 1);
   const limit = 10;
 
@@ -39,9 +42,10 @@ export function BuyerListingsPage() {
   const [draftZone, setDraftZone] = useState(zone);
   const [draftMinPrice, setDraftMinPrice] = useState(minPrice);
   const [draftMaxPrice, setDraftMaxPrice] = useState(maxPrice);
-  const [minQty, setMinQty] = useState('');
+  const [minQty, setMinQty] = useState(urlMinQty);
   const [maxQty, setMaxQty] = useState('');
-  const [qualityFilter, setQualityFilter] = useState('');
+  const [qualityFilter, setQualityFilter] = useState(urlCondition);
+  const [draftFeatured, setDraftFeatured] = useState(featuredOnly);
 
   useEffect(() => {
     setDraftPipeline(pipeline);
@@ -49,7 +53,10 @@ export function BuyerListingsPage() {
     setDraftZone(zone);
     setDraftMinPrice(minPrice);
     setDraftMaxPrice(maxPrice);
-  }, [pipeline, category, zone, minPrice, maxPrice]);
+    setMinQty(urlMinQty);
+    setQualityFilter(urlCondition);
+    setDraftFeatured(featuredOnly);
+  }, [pipeline, category, zone, minPrice, maxPrice, urlMinQty, urlCondition, featuredOnly]);
 
   const fetchListings = useCallback(async () => {
     setIsLoading(true);
@@ -63,6 +70,9 @@ export function BuyerListingsPage() {
           zone: zone || undefined,
           minPrice: minPrice ? Number(minPrice) : undefined,
           maxPrice: maxPrice ? Number(maxPrice) : undefined,
+          minQuantity: urlMinQty ? Number(urlMinQty) : undefined,
+          condition: urlCondition || undefined,
+          featured: featuredOnly ? true : undefined,
           page,
           limit,
         },
@@ -76,7 +86,7 @@ export function BuyerListingsPage() {
     } finally {
       setIsLoading(false);
     }
-  }, [search, pipeline, category, zone, minPrice, maxPrice, page]);
+  }, [search, pipeline, category, zone, minPrice, maxPrice, urlMinQty, urlCondition, featuredOnly, page]);
 
   useEffect(() => {
     void fetchListings();
@@ -119,6 +129,9 @@ export function BuyerListingsPage() {
       zone: draftZone.trim() || undefined,
       minPrice: draftMinPrice || undefined,
       maxPrice: draftMaxPrice || undefined,
+      minQty: minQty || undefined,
+      condition: qualityFilter || undefined,
+      featured: draftFeatured ? 'true' : undefined,
       page: undefined,
     });
     setDrawerOpen(false);
@@ -133,6 +146,7 @@ export function BuyerListingsPage() {
     setMinQty('');
     setMaxQty('');
     setQualityFilter('');
+    setDraftFeatured(false);
     setSearchParams({});
     setDrawerOpen(false);
   };
@@ -203,7 +217,20 @@ export function BuyerListingsPage() {
           </button>
         ))}
 
-        {(search || category || zone || minPrice || maxPrice || qualityFilter || minQty || maxQty) && (
+        <button
+          type="button"
+          onClick={() => updateQuery({ featured: featuredOnly ? undefined : 'true', page: undefined })}
+          className={`inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            featuredOnly
+              ? 'bg-amber-500 text-white'
+              : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+          }`}
+        >
+          <Sparkles className="h-3.5 w-3.5" />
+          <span>Featured</span>
+        </button>
+
+        {(search || category || zone || minPrice || maxPrice || qualityFilter || minQty || maxQty || featuredOnly) && (
           <button
             type="button"
             onClick={clearAllFilters}
@@ -281,6 +308,18 @@ export function BuyerListingsPage() {
                       >
                         {isWaste ? 'Agri-Waste' : 'Fresh Produce'}
                       </span>
+                      {listing.isSponsored && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-bold text-slate-950">
+                          <Sparkles className="h-3 w-3" />
+                          Sponsored
+                        </span>
+                      )}
+                      {!listing.isSponsored && listing.isFeatured && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
+                          <Star className="h-3 w-3 fill-current" />
+                          Featured
+                        </span>
+                      )}
                     </div>
 
                     <p className="text-xs text-slate-500">
@@ -506,6 +545,22 @@ export function BuyerListingsPage() {
                     <span>{q}</span>
                   </label>
                 ))}
+              </div>
+
+              {/* Promoted / Featured */}
+              <div className="space-y-2">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  PROMOTED SUPPLY
+                </p>
+                <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={draftFeatured}
+                    onChange={(e) => setDraftFeatured(e.target.checked)}
+                    className="h-4 w-4 rounded border-slate-300 text-[#0f2a1a]"
+                  />
+                  <span>Featured &amp; Sponsored Only</span>
+                </label>
               </div>
             </div>
 

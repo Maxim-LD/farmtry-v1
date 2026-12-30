@@ -13,6 +13,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { OrderPaymentModal } from '@/components/orders/OrderPaymentModal';
+import { OrderTrackingStepper, formatOrderStatusLabel } from '@/components/orders/OrderTrackingStepper';
 import { api, downloadCsv, getSoftErrorMessage } from '@/lib/api';
 import { formatDate, formatDateTime, formatNgn, normalizeNigerianPhone } from '@/lib/format';
 import { useToast } from '@/components/ui/Toast';
@@ -286,9 +287,11 @@ export function BuyerOrdersPage() {
             {orders.map((order) => {
               const isInProgress =
                 order.status === 'pending' ||
+                order.status === 'confirmed' ||
                 order.status === 'processing' ||
+                order.status === 'arrived_at_warehouse' ||
                 order.status === 'dispatched' ||
-                order.status === 'confirmed';
+                order.status === 'in_transit';
               const isDelivered = order.status === 'delivered';
 
               return (
@@ -332,7 +335,7 @@ export function BuyerOrdersPage() {
                                 : 'bg-red-50 text-red-700'
                           }`}
                         >
-                          {order.status}
+                          {formatOrderStatusLabel(order.status)}
                         </span>
                         {order.status !== 'cancelled' && (
                           <span
@@ -440,7 +443,9 @@ export function BuyerOrdersPage() {
             <div className="grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3.5">
               <div>
                 <span className="text-slate-400">Status</span>
-                <p className="font-bold capitalize text-slate-900">{selectedOrder.status}</p>
+                <p className="font-bold capitalize text-slate-900">
+                  {formatOrderStatusLabel(selectedOrder.status)}
+                </p>
               </div>
               <div>
                 <span className="text-slate-400">Payment Status</span>
@@ -459,6 +464,11 @@ export function BuyerOrdersPage() {
                 </p>
               </div>
             </div>
+
+            <OrderTrackingStepper
+              status={selectedOrder.status}
+              trackingHistory={selectedOrder.trackingHistory}
+            />
 
             {/* Line Items */}
             <div className="divide-y divide-slate-100 rounded-xl border border-slate-200/80 px-4">

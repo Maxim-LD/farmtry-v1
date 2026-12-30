@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
   Bookmark,
+  Calendar,
   CheckCircle2,
   CreditCard,
   FlaskConical,
@@ -11,22 +12,25 @@ import {
   MessageSquare,
   Share2,
   ShoppingCart,
+  Sparkles,
+  Star,
   UserCheck,
   Zap,
 } from 'lucide-react';
 import { OrderPaymentModal } from '@/components/orders/OrderPaymentModal';
 import { api, getSoftErrorMessage } from '@/lib/api';
 import {
-  calculatePlatformFee,
-  DEFAULT_PLATFORM_FEE_PERCENT,
+  formatDate,
   formatNgn,
 } from '@/lib/format';
 import { useCart } from '@/context/CartContext';
+import { Button } from '@/components/ui/Button';
+import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
 import { Spinner } from '@/components/ui/Spinner';
 import fallbackProduceImg from '@/assets/marketplace/fallback-produce.png';
 import fallbackWasteImg from '@/assets/marketplace/fallback-waste.png';
-import type { BuyerProfile, Listing, Order } from '@/types/api';
+import type { BuyerProfile, EnquiryItem, Listing, Order } from '@/types/api';
 
 export function BuyerListingDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -44,6 +48,14 @@ export function BuyerListingDetailPage() {
   const [isOrdering, setIsOrdering] = useState(false);
   const [isAddingCart, setIsAddingCart] = useState(false);
   const [paymentOrder, setPaymentOrder] = useState<Order | null>(null);
+
+  // Request Quote / Enquiry modal state
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  const [quoteQty, setQuoteQty] = useState('1');
+  const [quotePrice, setQuotePrice] = useState('');
+  const [quoteCollectionDate, setQuoteCollectionDate] = useState('');
+  const [quoteMessage, setQuoteMessage] = useState('');
+  const [isSubmittingQuote, setIsSubmittingQuote] = useState(false);
 
   const loadListing = () => {
     if (!id) return;
@@ -139,6 +151,55 @@ export function BuyerListingDetailPage() {
       showToast('Listing link copied.', 'success');
     } catch {
       showToast('Copy the URL from your browser address bar.', 'info');
+    }
+  };
+
+  const openQuoteModal = () => {
+    if (!listing) return;
+    setQuoteQty(String(Math.max(listing.minOrderQuantity || 1, orderQty)));
+    setQuotePrice(String(listing.pricePerUnit));
+    setQuoteCollectionDate(
+      listing.availabilityDate ? listing.availabilityDate.slice(0, 10) : '',
+    );
+    setQuoteMessage('');
+    setQuoteOpen(true);
+  };
+
+  const handleRequestQuote = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!listing) return;
+
+    const qty = Number(quoteQty);
+    const price = quotePrice ? Number(quotePrice) : undefined;
+    if (!Number.isFinite(qty) || qty < 1 || qty > listing.quantityAvailable) {
+      showToast(
+        `Requested quantity must be between 1 and ${listing.quantityAvailable} ${listing.unit}.`,
+        'error',
+      );
+      return;
+    }
+    if (deliveryAddress.trim().length < 5) {
+      showToast('Enter a valid delivery address (min 5 characters).', 'error');
+      return;
+    }
+
+    setIsSubmittingQuote(true);
+    try {
+      await api.post<EnquiryItem>('/buyer/enquiries', {
+        listingId: listing.id,
+        requestedQuantity: Math.round(qty),
+        proposedPricePerUnit: price && Number.isFinite(price) && price > 0 ? price : undefined,
+        deliveryAddress: deliveryAddress.trim(),
+        collectionDate: quoteCollectionDate || undefined,
+        buyerMessage: quoteMessage.trim() || undefined,
+      });
+      showToast('Quote enquiry sent to the supplier!', 'success');
+      setQuoteOpen(false);
+      navigate('/buyer/enquiries');
+    } catch (err) {
+      showToast(getSoftErrorMessage(err, 'Unable to submit quote enquiry.'), 'error');
+    } finally {
+      setIsSubmittingQuote(false);
     }
   };
 
@@ -246,6 +307,18 @@ export function BuyerListingDetailPage() {
                 >
                   {isWaste ? 'Agri-Waste' : 'Fresh Produce'}
                 </span>
+                {listing.isSponsored && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-bold text-slate-950">
+                    <Sparkles className="h-3 w-3" />
+                    Sponsored
+                  </span>
+                )}
+                {!listing.isSponsored && listing.isFeatured && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                    <Star className="h-3 w-3 fill-current" />
+                    Featured
+                  </span>
+                )}
               </div>
               <p className="text-xs text-slate-500">
                 {listing.category} &bull; {listing.condition || 'Verified'}
@@ -283,7 +356,7 @@ export function BuyerListingDetailPage() {
                 </span>
                 <div className="text-xs">
                   <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                    SUPPLIER
+                    FIELD AGGREGATOR
                   </span>
                   <span className="font-semibold text-slate-900">Aggregator Verified</span>
                 </div>
@@ -309,6 +382,12 @@ export function BuyerListingDetailPage() {
                 <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-3 py-1 font-medium text-emerald-800">
                   <FlaskConical className="h-3.5 w-3.5" />
                   Moisture {listing.moistureLevelPercent}%
+                </span>
+              )}
+              {listing.availabilityDate && (
+                <span className="inline-flex items-center gap-1 rounded-lg bg-sky-50 px-3 py-1 font-medium text-sky-800">
+                  <Calendar className="h-3.5 w-3.5" />
+                  Available {formatDate(listing.availabilityDate)}
                 </span>
               )}
               {listing.certificates?.map((cert) => (
@@ -380,22 +459,23 @@ export function BuyerListingDetailPage() {
 
                 {(() => {
                   const sub = listing.pricePerUnit * Math.max(1, orderQty);
-                  const fee = calculatePlatformFee(sub);
                   return (
                     <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 text-xs border border-slate-200/80">
                       <div className="space-y-0.5 text-slate-600">
                         <p>Subtotal: <strong className="text-slate-900">{formatNgn(sub)}</strong></p>
-                        <p>Platform Service Fee ({DEFAULT_PLATFORM_FEE_PERCENT}%): <strong className="text-slate-900">{formatNgn(fee)}</strong></p>
+                        <p className="text-[11px] text-slate-500">
+                          All-inclusive price &mdash; no hidden buyer fees
+                        </p>
                       </div>
                       <div className="text-right">
                         <span className="block text-[10px] font-semibold uppercase text-slate-400">Total Payable</span>
-                        <span className="font-heading text-lg font-bold text-[#164225]">{formatNgn(sub + fee)}</span>
+                        <span className="font-heading text-lg font-bold text-[#164225]">{formatNgn(sub)}</span>
                       </div>
                     </div>
                   );
                 })()}
 
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                   <button
                     type="button"
                     disabled={isAddingCart || isOrdering}
@@ -405,6 +485,16 @@ export function BuyerListingDetailPage() {
                     <ShoppingCart className="h-4 w-4" />
                     <span>{isAddingCart ? 'Adding...' : 'Add to Cart'}</span>
                   </button>
+                  {listing.priceNegotiable !== false && (
+                    <button
+                      type="button"
+                      onClick={openQuoteModal}
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#164225]/30 bg-emerald-50 px-4 text-xs font-semibold text-[#164225] hover:bg-emerald-100 cursor-pointer"
+                    >
+                      <MessageSquare className="h-4 w-4" />
+                      <span>Request Quote</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     disabled={isOrdering}
@@ -476,6 +566,98 @@ export function BuyerListingDetailPage() {
           navigate('/buyer/orders');
         }}
       />
+
+      {/* Request Bulk Quote Modal */}
+      <Modal
+        isOpen={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+        title="Request Bulk Quote / Negotiate"
+        maxWidthClass="max-w-md"
+      >
+        <form onSubmit={handleRequestQuote} className="space-y-4 text-xs">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="mb-1 block font-semibold text-slate-700">
+                Quantity ({listing.unit})
+              </label>
+              <input
+                type="number"
+                min={1}
+                max={listing.quantityAvailable}
+                value={quoteQty}
+                onChange={(e) => setQuoteQty(e.target.value)}
+                required
+                className="h-10 w-full rounded-lg border border-slate-200 px-3 text-xs text-slate-900 focus:border-[#164225] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block font-semibold text-slate-700">
+                Proposed Price / {listing.unit} (₦)
+              </label>
+              <input
+                type="number"
+                min={1}
+                value={quotePrice}
+                onChange={(e) => setQuotePrice(e.target.value)}
+                placeholder={String(listing.pricePerUnit)}
+                className="h-10 w-full rounded-lg border border-slate-200 px-3 text-xs text-slate-900 focus:border-[#164225] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1 block font-semibold text-slate-700">Delivery Address</label>
+            <input
+              type="text"
+              value={deliveryAddress}
+              onChange={(e) => setDeliveryAddress(e.target.value)}
+              required
+              placeholder="Factory / Warehouse delivery address"
+              className="h-10 w-full rounded-lg border border-slate-200 px-3 text-xs text-slate-900 focus:border-[#164225] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block font-semibold text-slate-700">
+              Preferred Collection Date{' '}
+              <span className="font-normal text-slate-400">(optional)</span>
+            </label>
+            <input
+              type="date"
+              value={quoteCollectionDate}
+              onChange={(e) => setQuoteCollectionDate(e.target.value)}
+              className="h-10 w-full rounded-lg border border-slate-200 px-3 text-xs text-slate-900 focus:border-[#164225] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block font-semibold text-slate-700">
+              Notes for Aggregator <span className="font-normal text-slate-400">(optional)</span>
+            </label>
+            <textarea
+              rows={3}
+              value={quoteMessage}
+              onChange={(e) => setQuoteMessage(e.target.value)}
+              placeholder="Mention packaging, moisture tolerance, or recurring weekly demand..."
+              className="w-full rounded-lg border border-slate-200 p-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#164225] focus:outline-none"
+            />
+          </div>
+
+          <div className="flex justify-end gap-2 pt-1">
+            <Button
+              variant="outline"
+              size="sm"
+              type="button"
+              onClick={() => setQuoteOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button variant="primary" size="sm" type="submit" isLoading={isSubmittingQuote}>
+              Send Enquiry
+            </Button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }
