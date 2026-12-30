@@ -1,9 +1,8 @@
-import { useMemo, useState, type ChangeEvent } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
-  Camera,
   Check,
   CheckCircle2,
   LocateFixed,
@@ -15,12 +14,13 @@ import { QrTicketModal } from '@/components/aggregator/QrTicketModal';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { ImageUploadField } from '@/components/ui/ImageUploadField';
 import { Input } from '@/components/ui/Input';
 import { useToast } from '@/components/ui/Toast';
 import { useAuth } from '@/context/AuthContext';
 import { getStoredFarmers } from '@/lib/aggregatorFarmersStore';
 import { ApiClientError, api } from '@/lib/api';
-import { formatWeightKg, normalizeNigerianPhone } from '@/lib/format';
+import { formatWeightKg, normalizeNigerianPhone, resolveMediaUrl } from '@/lib/format';
 import type { AggregatorLog, CreateAggregatorLogPayload } from '@/types/api';
 
 const PRODUCE_CATEGORIES = [
@@ -106,7 +106,6 @@ export function AggregatorNewLogPage() {
   const [photoUrl, setPhotoUrl] = useState(
     initialPipeline === 'waste' ? VERIFIED_PHOTO_PRESETS[3].url : VERIFIED_PHOTO_PRESETS[0].url,
   );
-  const [localPreview, setLocalPreview] = useState<string | null>(null);
   const [latitude, setLatitude] = useState('7.3775');
   const [longitude, setLongitude] = useState('3.9470');
   const [gpsStatus, setGpsStatus] = useState<'default' | 'capturing' | 'captured'>('default');
@@ -145,18 +144,6 @@ export function AggregatorNewLogPage() {
       },
       { enableHighAccuracy: true, timeout: 8000 },
     );
-  };
-
-  const handleLocalFilePreview = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setLocalPreview(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
   };
 
   const validateStep1 = (): boolean => {
@@ -256,7 +243,6 @@ export function AggregatorNewLogPage() {
     setWeightKg('');
     setConfirmed(false);
     setCreatedLog(null);
-    setLocalPreview(null);
     setHarvestedAt(getTodayIsoLocal());
   };
 
@@ -491,23 +477,29 @@ export function AggregatorNewLogPage() {
 
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
             <img
-              src={localPreview || photoUrl}
+              src={resolveMediaUrl(photoUrl) || photoUrl}
               alt={category}
               className="h-52 w-full object-cover"
             />
           </div>
 
+          <ImageUploadField
+            label="Upload Batch Photo (Camera or Gallery)"
+            value={photoUrl}
+            onChange={(url) => setPhotoUrl(url || VERIFIED_PHOTO_PRESETS[0].url)}
+            folder="logs"
+            captureEnvironment
+            helperText="Uploads securely to FarmTry storage and links directly to the verified batch record."
+          />
+
           <div className="space-y-2">
-            <p className="text-xs font-semibold text-slate-700">Field Photo Presets (valid URI)</p>
+            <p className="text-xs font-semibold text-slate-700">Or Quick Sample Presets</p>
             <div className="flex flex-wrap gap-1.5">
               {VERIFIED_PHOTO_PRESETS.map((preset) => (
                 <button
                   key={preset.label}
                   type="button"
-                  onClick={() => {
-                    setLocalPreview(null);
-                    setPhotoUrl(preset.url);
-                  }}
+                  onClick={() => setPhotoUrl(preset.url)}
                   className={`rounded-full border px-3 py-1 text-xs font-medium cursor-pointer ${
                     photoUrl === preset.url
                       ? 'border-[#1E4D2B] bg-[#F2F8F3] text-[#1E4D2B]'
@@ -520,25 +512,8 @@ export function AggregatorNewLogPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <label className="inline-flex items-center gap-2 rounded-xl border border-dashed border-[#1E4D2B]/40 bg-[#F2F8F3] px-3.5 py-2 text-xs font-semibold text-[#1E4D2B] cursor-pointer">
-              <Camera className="h-4 w-4" />
-              Preview Camera / Photo
-              <input
-                type="file"
-                accept="image/*"
-                capture="environment"
-                onChange={handleLocalFilePreview}
-                className="hidden"
-              />
-            </label>
-            <span className="text-[11px] text-slate-400">
-              Submitted URI below is stored on the intake ledger.
-            </span>
-          </div>
-
           <Input
-            label="Photo URL (http/https)"
+            label="Or Photo URL"
             type="url"
             value={photoUrl}
             onChange={(e) => setPhotoUrl(e.target.value)}
@@ -627,7 +602,7 @@ export function AggregatorNewLogPage() {
 
           <div className="flex items-center gap-3">
             <img
-              src={localPreview || photoUrl}
+              src={resolveMediaUrl(photoUrl) || photoUrl}
               alt={category}
               className="h-20 w-24 rounded-xl border border-slate-200 object-cover"
             />

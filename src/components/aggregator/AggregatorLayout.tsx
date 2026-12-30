@@ -8,7 +8,9 @@ import {
   Lock,
   LogOut,
   Menu,
+  MessageSquare,
   PlusCircle,
+  Sparkles,
   Sprout,
   User,
   X,
@@ -22,17 +24,19 @@ import type { AggregatorStatusData } from '@/types/api';
 
 const DESKTOP_NAV = [
   { to: '/aggregator', label: 'Home', icon: Home, end: true },
-  { to: '/aggregator/verifications', label: 'Verifications', icon: ClipboardCheck },
+  { to: '/aggregator/verifications', label: 'Verifications', icon: ClipboardCheck, end: true },
   { to: '/aggregator/verifications/new', label: 'Log Harvest / Waste', icon: PlusCircle },
   { to: '/aggregator/farmers', label: 'Registered Farmers', icon: Sprout },
   { to: '/aggregator/matches', label: 'Buyer Matches', icon: Handshake },
+  { to: '/aggregator/enquiries', label: 'Buyer Enquiries', icon: MessageSquare },
+  { to: '/aggregator/promotions', label: 'Promotions', icon: Sparkles },
   { to: '/aggregator/earnings', label: 'Earnings', icon: Banknote },
   { to: '/aggregator/profile', label: 'Profile & KYC', icon: User },
 ];
 
 const MOBILE_BOTTOM_NAV = [
   { to: '/aggregator', label: 'Home', icon: Home, end: true },
-  { to: '/aggregator/verifications', label: 'Verifications', icon: ClipboardCheck },
+  { to: '/aggregator/verifications', label: 'Verifications', icon: ClipboardCheck, end: true },
   { to: '/aggregator/matches', label: 'Matches', icon: Handshake },
   { to: '/aggregator/earnings', label: 'Earnings', icon: Banknote },
   { to: '/aggregator/profile', label: 'Profile', icon: User },

@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CheckCircle2, Clock, LogOut, ShieldCheck, Upload } from 'lucide-react';
+import { CheckCircle2, Clock, LogOut, ShieldCheck } from 'lucide-react';
 import { Badge, PublicIdBadge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { ImageUploadField } from '@/components/ui/ImageUploadField';
 import { Input } from '@/components/ui/Input';
 import { Spinner } from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
@@ -33,7 +34,6 @@ export function AggregatorProfilePage() {
   const [guarantorPhone, setGuarantorPhone] = useState('');
   const [zoneInput, setZoneInput] = useState('');
   const [governmentIdPhotoUrl, setGovernmentIdPhotoUrl] = useState('');
-  const [idPhotoFile, setIdPhotoFile] = useState<File | null>(null);
   const [isSubmittingKyc, setIsSubmittingKyc] = useState(false);
 
   const fetchProfileAndStatus = useCallback(async () => {
@@ -60,11 +60,6 @@ export function AggregatorProfilePage() {
     void fetchProfileAndStatus();
   }, [fetchProfileAndStatus]);
 
-  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] ?? null;
-    setIdPhotoFile(file);
-  };
-
   const handleSubmitKyc = async (e: FormEvent) => {
     e.preventDefault();
 
@@ -79,38 +74,22 @@ export function AggregatorProfilePage() {
       return;
     }
 
-    if (!idPhotoFile && !governmentIdPhotoUrl.trim()) {
-      showToast('Upload your Government ID image or enter an ID photo URL.', 'error');
+    if (!governmentIdPhotoUrl.trim()) {
+      showToast('Please upload your Government ID image or PDF before submitting.', 'error');
       return;
     }
 
     setIsSubmittingKyc(true);
     try {
-      let res;
-      if (idPhotoFile) {
-        const formData = new FormData();
-        formData.append('governmentIdType', governmentIdType);
-        if (governmentIdNumber.trim()) {
-          formData.append('governmentIdNumber', governmentIdNumber.trim());
-        }
-        formData.append('guarantorPhone', cleanGuarantor);
-        if (zoneInput.trim().length >= 2) {
-          formData.append('zone', zoneInput.trim());
-        }
-        formData.append('governmentIdPhoto', idPhotoFile);
-        res = await api.post<SubmitAggregatorKycResponse>('/aggregator/kyc', formData);
-      } else {
-        res = await api.post<SubmitAggregatorKycResponse>('/aggregator/kyc', {
-          governmentIdType,
-          ...(governmentIdNumber.trim() ? { governmentIdNumber: governmentIdNumber.trim() } : {}),
-          guarantorPhone: cleanGuarantor,
-          ...(zoneInput.trim().length >= 2 ? { zone: zoneInput.trim() } : {}),
-          governmentIdPhotoUrl: governmentIdPhotoUrl.trim(),
-        });
-      }
+      const res = await api.post<SubmitAggregatorKycResponse>('/aggregator/kyc', {
+        governmentIdType,
+        ...(governmentIdNumber.trim() ? { governmentIdNumber: governmentIdNumber.trim() } : {}),
+        guarantorPhone: cleanGuarantor,
+        ...(zoneInput.trim().length >= 2 ? { zone: zoneInput.trim() } : {}),
+        governmentIdPhotoUrl: governmentIdPhotoUrl.trim(),
+      });
 
       showToast(res.data.message || 'KYC submitted successfully!', 'success');
-      setIdPhotoFile(null);
       await fetchProfileAndStatus();
     } catch (err) {
       showToast(
@@ -288,33 +267,14 @@ export function AggregatorProfilePage() {
               />
             </div>
 
-            <div className="space-y-2">
-              <label className="block text-sm font-medium text-slate-700">
-                Upload Government ID Photo
-              </label>
-              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-dashed border-[#1E4D2B]/40 bg-[#F2F8F3] px-4 py-3 text-xs font-medium text-[#1E4D2B]">
-                <span className="flex items-center gap-2">
-                  <Upload className="h-4 w-4" />
-                  {idPhotoFile ? idPhotoFile.name : 'Choose JPG/PNG ID image file'}
-                </span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleFileChange}
-                  className="hidden"
-                />
-              </label>
-            </div>
-
-            {!idPhotoFile && (
-              <Input
-                label="Or Government ID Photo URL"
-                type="url"
-                placeholder="https://..."
-                value={governmentIdPhotoUrl}
-                onChange={(e) => setGovernmentIdPhotoUrl(e.target.value)}
-              />
-            )}
+            <ImageUploadField
+              label="Upload Government ID Document"
+              value={governmentIdPhotoUrl}
+              onChange={setGovernmentIdPhotoUrl}
+              folder="kyc"
+              allowPdf
+              helperText="Clear photo or scan of your valid ID for Admin verification."
+            />
 
             <Button
               type="submit"
